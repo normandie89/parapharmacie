@@ -1,0 +1,92 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useCart, type CartItem } from "./cart";
+import type { Locale } from "@/i18n/config";
+import { href } from "@/lib/routes";
+
+export function CartLink({ locale, label }: { locale: Locale; label: string }) {
+  const { count, ready } = useCart();
+  return (
+    <Link href={href(locale, "/panier")} className="cart-button" aria-label={label}>
+      <span aria-hidden>🛍</span>
+      <span className="label">{label}</span>
+      <span className="count">{ready ? count : 0}</span>
+    </Link>
+  );
+}
+
+/** Same page in the other language: /x <-> /ar/x */
+export function LanguageSwitch({ locale, label }: { locale: Locale; label: string }) {
+  const pathname = usePathname();
+  const target =
+    locale === "ar" ? pathname.replace(/^\/ar(?=\/|$)/, "") || "/" : pathname === "/" ? "/ar" : `/ar${pathname}`;
+  return (
+    <a href={target} className="icon-link" lang={locale === "ar" ? "fr" : "ar"}>
+      {label}
+    </a>
+  );
+}
+
+/** Small "added to cart" message at the bottom of the screen */
+export function CartToast({ locale, labels }: { locale: Locale; labels: { added: string; viewCart: string } }) {
+  const { lastAdded } = useCart();
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    if (!lastAdded) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setVisible(true);
+    const t = setTimeout(() => setVisible(false), 3500);
+    return () => clearTimeout(t);
+  }, [lastAdded]);
+  if (!visible || !lastAdded) return null;
+  return (
+    <div className="toast" role="status">
+      <span>✓ {labels.added}</span>
+      <Link href={href(locale, "/panier")}>{labels.viewCart}</Link>
+    </div>
+  );
+}
+
+export function QuickAdd({ item, label }: { item: Omit<CartItem, "quantity">; label: string }) {
+  const { add } = useCart();
+  return (
+    <button
+      type="button"
+      className="quick-add"
+      aria-label={label}
+      disabled={item.maxQuantity <= 0}
+      onClick={() => add(item, 1)}
+    >
+      ＋
+    </button>
+  );
+}
+
+/** Horizontal product rail with ← → buttons */
+export function Rail({ children, labels }: { children: React.ReactNode; labels: { previous: string; next: string } }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const scroll = (dir: 1 | -1) => {
+    const el = ref.current;
+    if (!el) return;
+    const rtl = getComputedStyle(el).direction === "rtl";
+    el.scrollBy({ left: dir * (rtl ? -1 : 1) * el.clientWidth * 0.8, behavior: "smooth" });
+  };
+  return (
+    <>
+      <div className="collection-controls">
+        <button type="button" aria-label={labels.previous} onClick={() => scroll(-1)}>
+          <span className="rtl:inline-block rtl:rotate-180">←</span>
+        </button>
+        <button type="button" aria-label={labels.next} onClick={() => scroll(1)}>
+          <span className="rtl:inline-block rtl:rotate-180">→</span>
+        </button>
+      </div>
+      <div className="product-rail" ref={ref}>
+        {children}
+      </div>
+    </>
+  );
+}

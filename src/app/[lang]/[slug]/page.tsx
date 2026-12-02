@@ -1,0 +1,296 @@
+import Link from "next/link";
+import { Suspense } from "react";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { getI18n } from "@/i18n/current";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries/fr";
+import { getCollection, getProduct, resolveSlug } from "@/lib/store";
+import { href } from "@/lib/routes";
+import { formatPrice, localized } from "@/lib/utils";
+import { CatalogueView, GridSkeleton, parseFilters } from "@/components/store/catalogue-view";
+import { ProductRail } from "@/components/store/product-card";
+import { BuyLine, ProductGallery } from "@/components/store/product-detail";
+import { RichText } from "@/components/store/rich-text";
+
+type Props = PageProps<"/[lang]/[slug]">;
+
+// x.com/{slug}: a collection page or a product page
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const { locale } = await getI18n();
+  const kind = await resolveSlug(slug);
+  const languages = { "fr-MA": `/${slug}`, "ar-MA": `/ar/${slug}` };
+  if (kind === "collection") {
+    const c = (await getCollection(slug))!;
+    const name = localized(c, "name", locale);
+    return {
+      title: (locale === "fr" && c.metaTitle) || name,
+      description: (locale === "fr" && c.metaDescription) || localized(c, "description", locale) || undefined,
+      alternates: { canonical: href(locale, `/${slug}`), languages },
+      openGraph: c.image ? { images: [c.image] } : undefined,
+    };
+  }
+  if (kind === "product") {
+    const p = (await getProduct(slug))!;
+    const name = localized(p, "name", locale);
+    return {
+      title: (locale === "fr" && p.metaTitle) || (p.brand ? `${p.brand.name} ${name}` : name),
+      description: (locale === "fr" && p.metaDescription) || localized(p, "shortDesc", locale) || undefined,
+      alternates: { canonical: href(locale, `/${slug}`), languages },
+      openGraph: p.image ? { images: [p.image] } : undefined,
+    };
+  }
+  return {};
+}
+
+export default function SlugPage({ params, searchParams }: Props) {
+  return (
+    <Suspense fallback={<GridSkeleton />}>
+      <SlugContent params={params} searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function SlugContent({ params, searchParams }: Props) {
+  const { slug } = await params;
+  const { locale, t } = await getI18n();
+  const kind = await resolveSlug(slug);
+  if (kind === "collection") return <CollectionPage slug={slug} locale={locale} t={t} searchParams={await searchParams} />;
+  if (kind === "product") return <ProductPage slug={slug} locale={locale} t={t} />;
+  notFound();
+}
+
+// ─────────────── Collection ───────────────
+
+async function CollectionPage({
+  slug,
+  locale,
+  t,
+  searchParams,
+}: {
+  slug: string;
+  locale: Locale;
+  t: Dictionary;
+  searchParams: Record<string, string | string[] | undefined>;
+}) {
+  const c = await getCollection(slug);
+  if (!c) notFound();
+  const name = localized(c, "name", locale);
+  const description = localized(c, "description", locale);
+  return (
+    <CatalogueView
+      locale={locale}
+      t={t}
+      filters={parseFilters(searchParams)}
+      basePath={href(locale, `/${slug}`)}
+      fixedCollection={slug}
+      header={
+        <div className={c.image ? "collection-hero has-image" : "collection-hero"}>
+          <div>
+            <p className="eyebrow">
+              {c.parent ? (
+                <Link href={href(locale, `/${c.parent.slug}`)}>{localized(c.parent, "name", locale)}</Link>
+              ) : (
+                <Link href={href(locale, "/catalogue")}>{t.catalogue.eyebrow}</Link>
+              )}
+            </p>
+            <h1 className="mt-2 text-[clamp(38px,6vw,76px)] font-extrabold leading-[.98]">{name}.</h1>
+            {description && <p className="muted mt-4 max-w-xl text-base">{description}</p>}
+            {c.children.length > 0 && (
+              <div className="sub-collections">
+                {c.children.map((s) => (
+                  <Link key={s.slug} href={href(locale, `/${s.slug}`)} className="chip">{localized(s, "name", locale)}</Link>
+                ))}
+              </div>
+            )}
+          </div>
+          {c.image && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={c.image} alt={name} />
+          )}
+        </div>
+      }
+    />
+  );
+}
+
+// ─────────────── Product ───────────────
+
+async function ProductPage({ slug, locale, t }: { slug: string; locale: Locale; t: Dictionary }) {
+  const p = await getProduct(slug);
+  if (!p) notFound();
+  const name = localized(p, "name", locale);
+  const shortDesc = localized(p, "shortDesc", locale);
+  const description = localized(p, "description", locale);
+  const howToUse = localized(p, "howToUse", locale);
+  const price = p.salePrice ?? p.price;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name,
+    image: p.images.map((i) => i.url),
+    description: shortDesc || undefined,
+    sku: p.sku ?? undefined,
+    brand: p.brand ? { "@type": "Brand", name: p.brand.name } : undefined,
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "MAD",
+      price: price.toFixed(2),
+      availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+    },
+  };
+
+  return (
+    <div className="wrap">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <div className="product-breadcrumb">
+        <Link href={href(locale, "/catalogue")}>{t.product.back}</Link>
+        <span>
+          {p.collections[0] && (
+            <>
+              <Link href={href(locale, `/${p.collections[0].slug}`)} className="!font-normal !text-inherit hover:underline">
+                {localized(p.collections[0], "name", locale)}
+              </Link>
+              {" / "}
+            </>
+          )}
+          {name}
+        </span>
+      </div>
+
+      <section className="product-layout pb-16">
+        <ProductGallery images={p.images.map((i) => i.url)} alt={name} caption={p.volume ? `${t.product.volume} : ${p.volume}` : undefined} />
+        <div className="detail-copy">
+          {p.brand && (
+            <p className="eyebrow">
+              <Link href={`${href(locale, "/catalogue")}?brand=${p.brand.slug}`}>{p.brand.name}</Link>
+            </p>
+          )}
+          <h1>
+            {name}
+            {p.volume && <span>{p.volume}</span>}
+          </h1>
+          <p className="detail-reference">
+            {p.sku && <>{p.sku} · </>}
+            {p.stock > 0 ? (
+              <span className="stock-ok">
+                ✓ {p.stock <= p.lowStockThreshold ? t.product.lowStock.replace("{n}", String(p.stock)) : t.product.inStock}
+              </span>
+            ) : (
+              <span className="stock-ko">{t.product.outOfStock}</span>
+            )}
+          </p>
+          <p className={p.salePrice ? "detail-price sale" : "detail-price"}>
+            {formatPrice(price, locale)}
+            {p.salePrice && <del>{formatPrice(p.price, locale)}</del>}
+          </p>
+          {shortDesc && <p className="detail-short">{shortDesc}</p>}
+          <BuyLine
+            item={{ productId: p.id, slug: p.slug, nameFr: p.nameFr, nameAr: p.nameAr, price, image: p.image, maxQuantity: p.stock }}
+            labels={{ add: t.product.addToCart, outOfStock: t.product.outOfStock, quantity: t.product.quantity }}
+          />
+          <p className="muted mt-4">{t.product.codNote}</p>
+          <Link className="detail-advice" href={href(locale, "/contact")}>
+            {t.product.advice}
+            <span>{t.product.adviceCta}</span>
+          </Link>
+          <div className="product-service">
+            {t.product.services.map((s) => (
+              <span key={s}>{s}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="product-specs section">
+        <div>
+          <p className="eyebrow">{t.product.specsEyebrow}</p>
+          <h2>
+            {t.product.specsTitle[0]}
+            <br />
+            {t.product.specsTitle[1]}
+          </h2>
+        </div>
+        <div>
+          <dl>
+            {p.brand && (
+              <div>
+                <dt>{t.product.brand}</dt>
+                <dd>{p.brand.name}</dd>
+              </div>
+            )}
+            {p.volume && (
+              <div>
+                <dt>{t.product.volume}</dt>
+                <dd>{p.volume}</dd>
+              </div>
+            )}
+            {p.sku && (
+              <div>
+                <dt>{t.product.reference}</dt>
+                <dd dir="ltr">{p.sku}</dd>
+              </div>
+            )}
+            {p.collections.length > 0 && (
+              <div>
+                <dt>{t.product.collections}</dt>
+                <dd>
+                  {p.collections.map((c, i) => (
+                    <span key={c.id}>
+                      {i > 0 && ", "}
+                      <Link className="underline" href={href(locale, `/${c.slug}`)}>{localized(c, "name", locale)}</Link>
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            )}
+          </dl>
+          {description && (
+            <div className="prose-block">
+              <h3>{t.product.description}</h3>
+              <RichText text={description} />
+            </div>
+          )}
+          {howToUse && (
+            <div className="prose-block">
+              <h3>{t.product.howToUse}</h3>
+              <RichText text={howToUse} />
+            </div>
+          )}
+          {p.ingredients && (
+            <div className="prose-block">
+              <h3>{t.product.ingredients}</h3>
+              <p className="muted" dir="ltr">{p.ingredients}</p>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="product-faq section">
+        <p className="eyebrow">{t.product.faqEyebrow}</p>
+        <h2>{t.product.faqTitle}</h2>
+        <div className="product-faq-list">
+          {t.product.faq.map((f) => (
+            <details key={f.q}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+        <Link className="button primary" href={href(locale, "/contact")}>{t.product.askAdvice} <span>↗</span></Link>
+      </section>
+
+      {p.related.length > 0 && (
+        <section className="section">
+          <div className="section-heading">
+            <h2>{t.product.related}</h2>
+            <Link className="text-link" href={href(locale, "/catalogue")}>{t.home.allCatalogue}</Link>
+          </div>
+          <ProductRail products={p.related} locale={locale} t={t} />
+        </section>
+      )}
+    </div>
+  );
+}

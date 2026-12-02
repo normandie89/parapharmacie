@@ -1,0 +1,134 @@
+"use server";
+
+import { updateTag } from "next/cache";
+import { z } from "zod";
+import { db } from "@/lib/db";
+import { TAGS } from "@/lib/cache-tags";
+import { isLocale, type Locale } from "@/i18n/config";
+import fr from "@/i18n/dictionaries/fr";
+import ar from "@/i18n/dictionaries/ar";
+import { normalizeMoroccanPhone, toNumber } from "@/lib/utils";
+
+export type StoreFormState =
+  | { ok: true; orderNumber?: number }
+  | { ok: false; error: string; fieldErrors?: Partial<Record<"name" | "phone" | "message", string>>; refresh?: boolean }
+  | undefined;
+
+const dicts = { fr, ar };
+
+function localeOf(fd: FormData): Locale {
+  const l = String(fd.get("locale") ?? "");
+  return isLocale(l) ? l : "fr";
+}
+
+/** Spam trap: a hidden field humans never fill */
+function isBot(fd: FormData) {
+  return String(fd.get("website") ?? "") !== "";
+}
+
+const cartSchema = z
+  .array(z.object({ productId: z.string().min(1).max(50), quantity: z.number().int().min(1).max(50) }))
+  .min(1)
+  .max(50);
+
+// ─────────────── Place an order (cash on delivery) ───────────────
+
+export async function placeOrder(_prev: StoreFormState, fd: FormData): Promise<StoreFormState> {
+  const locale = localeOf(fd);
+  const t = dicts[locale];
+  if (isBot(fd)) return { ok: true, orderNumber: 0 };
+
+  const name = String(fd.get("name") ?? "").trim().slice(0, 120);
+  const phone = normalizeMoroccanPhone(String(fd.get("phone") ?? ""));
+  const message = String(fd.get("message") ?? "").trim().slice(0, 2000) || null;
+
+  const fieldErrors: NonNullable<Extract<StoreFormState, { ok: false }>["fieldErrors"]> = {};
+  if (!name) fieldErrors.name = t.errors.required;
+  if (!phone) fieldErrors.phone = t.errors.phone;
+  if (Object.keys(fieldErrors).length) return { ok: false, error: t.errors.generic, fieldErrors };
+
+  let cart: z.infer<typeof cartSchema>;
+  try {
+    cart = cartSchema.parse(JSON.parse(String(fd.get("cart") ?? "[]")));
+  } catch {
+    return { ok: false, error: t.errors.cartEmpty };
+  }
+
+  // Prices and stock always come from the database, never from the browser
+  const products = await db.product.findMany({
+    where: { id: { in: cart.map((c) => c.productId) }, status: "PUBLISHED" },
+    select: { id: true, nameFr: true, price: true, salePrice: true, stock: true },
+  });
+  const lines = cart.map((c) => ({ ...c, product: products.find((p) => p.id === c.productId) }));
+  if (lines.some((l) => !l.product || l.product.stock < l.quantity)) {
+    return { ok: false, error: t.errors.unavailable, refresh: true };
+  }
+
+  const items = lines.map(({ product, quantity }) => {
+    const unit = toNumber(product!.salePrice ?? product!.price);
+    return {
+      productId: product!.id,
+      productName: product!.nameFr,
+      unitPrice: unit,
+      quantity,
+      lineTotal: Math.round(unit * quantity * 100) / 100,
+    };
+  });
+  const subtotal = items.reduce((n, i) => n + i.lineTotal, 0);
+
+  try {
+    const order = await db.$transaction(async (tx) => {
+      // Decrement stock only if enough is left (protects against two simultaneous orders)
+      for (const item of items) {
+        const res = await tx.product.updateMany({
+          where: { id: item.productId, stock: { gte: item.quantity } },
+          data: { stock: { decrement: item.quantity } },
+        });
+        if (res.count === 0) throw new Error("OUT_OF_STOCK");
+      }
+      return tx.order.create({
+        data: {
+          customerName: name,
+          phone: phone!,
+          message,
+          locale,
+          subtotal,
+          total: subtotal,
+          items: { create: items },
+          history: { create: { status: "NEW", note: "Commande passée sur le site" } },
+        },
+      });
+    });
+    updateTag(TAGS.products);
+    return { ok: true, orderNumber: order.number };
+  } catch (e) {
+    if (e instanceof Error && e.message === "OUT_OF_STOCK") {
+      return { ok: false, error: t.errors.unavailable, refresh: true };
+    }
+    console.error(e);
+    return { ok: false, error: t.errors.generic };
+  }
+}
+
+// ─────────────── Contact form ───────────────
+
+export async function submitContact(_prev: StoreFormState, fd: FormData): Promise<StoreFormState> {
+  const t = dicts[localeOf(fd)];
+  if (isBot(fd)) return { ok: true };
+
+  const name = String(fd.get("name") ?? "").trim().slice(0, 120);
+  const phone = normalizeMoroccanPhone(String(fd.get("phone") ?? ""));
+  const message = String(fd.get("message") ?? "").trim().slice(0, 3000);
+  const emailRaw = String(fd.get("email") ?? "").trim();
+  const email = z.email().safeParse(emailRaw).success ? emailRaw : null;
+  const type = fd.get("type") === "PRODUCT_REQUEST" ? "PRODUCT_REQUEST" : "CONTACT";
+
+  const fieldErrors: NonNullable<Extract<StoreFormState, { ok: false }>["fieldErrors"]> = {};
+  if (!name) fieldErrors.name = t.errors.required;
+  if (!phone) fieldErrors.phone = t.errors.phone;
+  if (!message) fieldErrors.message = t.errors.required;
+  if (Object.keys(fieldErrors).length) return { ok: false, error: t.errors.generic, fieldErrors };
+
+  await db.formSubmission.create({ data: { type, name, phone: phone!, email, message } });
+  return { ok: true };
+}

@@ -1,0 +1,258 @@
+// Parapharmacie — database schema
+// Text fields ending in Fr / Ar hold the French / Arabic version of the content.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────── Admin users ───────────────────────────
+
+enum AdminRole {
+  SUPER_ADMIN // everything, incl. managing admin users
+  ORDER_MANAGER // orders + form submissions
+  EDITOR // catalog + blog
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         AdminRole @default(EDITOR)
+  active       Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  posts         BlogPost[]
+  statusChanges OrderStatusHistory[]
+}
+
+// ─────────────────────────── Catalog ───────────────────────────
+
+model Brand {
+  id            String    @id @default(cuid())
+  name          String
+  slug          String    @unique
+  logo          String?
+  descriptionFr String?
+  descriptionAr String?
+  featured      Boolean   @default(false)
+  active        Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  products      Product[]
+}
+
+// A collection is a group of products with its own page: x.com/{slug}
+model Collection {
+  id              String       @id @default(cuid())
+  nameFr          String
+  nameAr          String
+  slug            String       @unique
+  descriptionFr   String?
+  descriptionAr   String?
+  image           String?
+  sortOrder       Int          @default(0)
+  active          Boolean      @default(true)
+  showOnHome      Boolean      @default(false) // shown as a product rail on the home page
+  metaTitle       String?
+  metaDescription String?
+  parentId        String?
+  parent          Collection?  @relation("CollectionTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children        Collection[] @relation("CollectionTree")
+  products        Product[]
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+}
+
+enum ProductStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model Product {
+  id                String        @id @default(cuid())
+  nameFr            String
+  nameAr            String
+  slug              String        @unique
+  sku               String?       @unique
+  price             Decimal       @db.Decimal(10, 2) // MAD
+  salePrice         Decimal?      @db.Decimal(10, 2) // MAD, optional promo price
+  stock             Int           @default(0)
+  lowStockThreshold Int           @default(5)
+  volume            String? // e.g. "50 ml", "200 g"
+  shortDescFr       String?
+  shortDescAr       String?
+  descriptionFr     String?
+  descriptionAr     String?
+  howToUseFr        String?
+  howToUseAr        String?
+  ingredients       String?
+  status            ProductStatus @default(DRAFT)
+  featured          Boolean       @default(false)
+  isNew             Boolean       @default(false)
+  metaTitle         String?
+  metaDescription   String?
+  brandId           String?
+  brand             Brand?        @relation(fields: [brandId], references: [id], onDelete: SetNull)
+  collections       Collection[]
+  images            ProductImage[]
+  orderItems        OrderItem[]
+  blogPosts         BlogPost[]
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  @@index([status])
+  @@index([brandId])
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  url       String
+  sortOrder Int     @default(0)
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+}
+
+// ─────────────────────────── Blog ───────────────────────────
+
+model BlogCategory {
+  id     String     @id @default(cuid())
+  nameFr String
+  nameAr String
+  slug   String     @unique
+  posts  BlogPost[]
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model BlogPost {
+  id              String        @id @default(cuid())
+  slug            String        @unique
+  titleFr         String
+  titleAr         String
+  excerptFr       String?
+  excerptAr       String?
+  contentFr       String
+  contentAr       String
+  coverImage      String?
+  status          PostStatus    @default(DRAFT)
+  publishedAt     DateTime?
+  metaTitle       String?
+  metaDescription String?
+  categoryId      String?
+  category        BlogCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  authorId        String?
+  author          AdminUser?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  products        Product[] // products recommended in the article
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([status, publishedAt])
+}
+
+// ─────────────────────────── Orders (cash on delivery) ───────────────────────────
+
+enum OrderStatus {
+  NEW // just placed by the customer
+  CONFIRMED // confirmed by phone
+  SHIPPED // handed to the delivery company
+  DELIVERED // delivered and paid (COD)
+  CANCELLED // cancelled / customer unreachable
+  RETURNED // refused at delivery
+}
+
+model Order {
+  id           String               @id @default(cuid())
+  number       Int                  @unique @default(autoincrement())
+  customerName String
+  phone        String
+  message      String?
+  locale       String               @default("fr")
+  status       OrderStatus          @default(NEW)
+  subtotal     Decimal              @db.Decimal(10, 2)
+  total        Decimal              @db.Decimal(10, 2)
+  adminNotes   String?
+  items        OrderItem[]
+  history      OrderStatusHistory[]
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
+
+  @@index([status, createdAt])
+  @@index([phone])
+}
+
+model OrderItem {
+  id          String   @id @default(cuid())
+  orderId     String
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   String?
+  product     Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productName String // snapshot, so the order stays readable if the product changes
+  unitPrice   Decimal  @db.Decimal(10, 2)
+  quantity    Int
+  lineTotal   Decimal  @db.Decimal(10, 2)
+
+  @@index([orderId])
+}
+
+model OrderStatusHistory {
+  id          String      @id @default(cuid())
+  orderId     String
+  order       Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status      OrderStatus
+  note        String?
+  adminUserId String?
+  adminUser   AdminUser?  @relation(fields: [adminUserId], references: [id], onDelete: SetNull)
+  createdAt   DateTime    @default(now())
+
+  @@index([orderId])
+}
+
+// ─────────────────────────── Form submissions ───────────────────────────
+
+enum SubmissionType {
+  CONTACT
+  PRODUCT_REQUEST
+}
+
+enum SubmissionStatus {
+  NEW
+  READ
+  ANSWERED
+  ARCHIVED
+}
+
+model FormSubmission {
+  id         String           @id @default(cuid())
+  type       SubmissionType   @default(CONTACT)
+  name       String
+  phone      String
+  email      String?
+  message    String
+  status     SubmissionStatus @default(NEW)
+  adminNotes String?
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+
+  @@index([status, createdAt])
+}
+
+// ─────────────────────────── Site settings (robots.txt, sitemap…) ───────────────────────────
+
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}

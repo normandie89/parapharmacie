@@ -1,0 +1,245 @@
+// Storefront data access. Every function is cached and tagged:
+// admin actions call updateTag(...) so changes appear on the site immediately.
+import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
+import type { Prisma } from "@prisma/client";
+import { db } from "./db";
+import { TAGS } from "./cache-tags";
+import { toNumber } from "./utils";
+
+const productCard = {
+  id: true,
+  slug: true,
+  nameFr: true,
+  nameAr: true,
+  price: true,
+  salePrice: true,
+  stock: true,
+  isNew: true,
+  volume: true,
+  brand: { select: { name: true, slug: true } },
+  images: { select: { url: true }, orderBy: { sortOrder: "asc" }, take: 1 },
+} satisfies Prisma.ProductSelect;
+
+type RawCard = Prisma.ProductGetPayload<{ select: typeof productCard }>;
+
+// Prisma Decimal objects can't be cached / sent to the browser: convert to numbers
+function toCard(p: RawCard) {
+  return {
+    id: p.id,
+    slug: p.slug,
+    nameFr: p.nameFr,
+    nameAr: p.nameAr,
+    price: toNumber(p.price),
+    salePrice: p.salePrice ? toNumber(p.salePrice) : null,
+    stock: p.stock,
+    isNew: p.isNew,
+    volume: p.volume,
+    brand: p.brand,
+    image: p.images[0]?.url ?? null,
+  };
+}
+export type ProductCardData = ReturnType<typeof toCard>;
+
+const visibleProduct: Prisma.ProductWhereInput = { status: "PUBLISHED" };
+
+export async function getFeaturedProducts(limit = 8) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAGS.products);
+  const rows = await db.product.findMany({
+    where: { ...visibleProduct, featured: true },
+    orderBy: { updatedAt: "desc" },
+    take: limit,
+    select: productCard,
+  });
+  if (rows.length > 0) return rows.map(toCard);
+  // No featured product yet: show the latest ones
+  const latest = await db.product.findMany({ where: visibleProduct, orderBy: { createdAt: "desc" }, take: limit, select: productCard });
+  return latest.map(toCard);
+}
+
+export type SortOption = "featured" | "price-asc" | "price-desc" | "name" | "newest";
+export type ProductFilters = { q?: string; collection?: string; brand?: string; sort?: SortOption; page?: number };
+export const PRODUCTS_PER_PAGE = 24;
+
+const ORDER: Record<SortOption, Prisma.ProductOrderByWithRelationInput[]> = {
+  featured: [{ featured: "desc" }, { createdAt: "desc" }],
+  newest: [{ createdAt: "desc" }],
+  "price-asc": [{ price: "asc" }],
+  "price-desc": [{ price: "desc" }],
+  name: [{ nameFr: "asc" }],
+};
+
+export async function searchProducts({ q, collection, brand, sort = "featured", page = 1 }: ProductFilters) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAGS.products);
+  const where: Prisma.ProductWhereInput = {
+    ...visibleProduct,
+    ...(brand && { brand: { slug: brand, active: true } }),
+    ...(collection && {
+      collections: { some: { OR: [{ slug: collection }, { parent: { slug: collection } }] } },
+    }),
+    ...(q && {
+      OR: [
+        { nameFr: { contains: q, mode: "insensitive" } },
+        { nameAr: { contains: q } },
+        { brand: { name: { contains: q, mode: "insensitive" } } },
+      ],
+    }),
+  };
+  const [rows, total] = await Promise.all([
+    db.product.findMany({
+      where,
+      orderBy: ORDER[sort] ?? ORDER.featured,
+      skip: (page - 1) * PRODUCTS_PER_PAGE,
+      take: PRODUCTS_PER_PAGE,
+      select: productCard,
+    }),
+    db.product.count({ where }),
+  ]);
+  return { products: rows.map(toCard), total, pageCount: Math.ceil(total / PRODUCTS_PER_PAGE) };
+}
+
+export async function getProduct(slug: string) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAGS.products);
+  const p = await db.product.findFirst({
+    where: { slug, ...visibleProduct },
+    include: {
+      brand: { select: { name: true, slug: true } },
+      images: { orderBy: { sortOrder: "asc" }, select: { url: true } },
+      collections: { where: { active: true }, select: { id: true, slug: true, nameFr: true, nameAr: true } },
+    },
+  });
+  if (!p) return null;
+  const related = await db.product.findMany({
+    where: {
+      ...visibleProduct,
+      id: { not: p.id },
+      OR: [
+        { collections: { some: { id: { in: p.collections.map((c) => c.id) } } } },
+        ...(p.brandId ? [{ brandId: p.brandId }] : []),
+      ],
+    },
+    take: 10,
+    select: productCard,
+  });
+  return {
+    ...p,
+    price: toNumber(p.price),
+    salePrice: p.salePrice ? toNumber(p.salePrice) : null,
+    image: p.images[0]?.url ?? null,
+    related: related.map(toCard),
+  };
+}
+
+export async function getCollections() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAGS.collections);
+  return db.collection.findMany({
+    where: { active: true },
+    orderBy: [{ sortOrder: "asc" }, { nameFr: "asc" }],
+    select: { id: true, slug: true, nameFr: true, nameAr: true, image: true, parentId: true },
+  });
+}
+
+/** Collections marked "show on home", each with its first products (home page rails). */
+export async function getHomeCollections() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAGS.collections, TAGS.products);
+  const rows = await db.collection.findMany({
+    where: { active: true, showOnHome: true },
+    orderBy: [{ sortOrder: "asc" }, { nameFr: "asc" }],
+    select: {
+      id: true,
+      slug: true,
+      nameFr: true,
+      nameAr: true,
+      descriptionFr: true,
+      descriptionAr: true,
+      products: { where: visibleProduct, take: 12, orderBy: [{ featured: "desc" }, { createdAt: "desc" }], select: productCard },
+    },
+  });
+  return rows.filter((r) => r.products.length > 0).map((r) => ({ ...r, products: r.products.map(toCard) }));
+}
+
+export async function getCollection(slug: string) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAGS.collections);
+  return db.collection.findFirst({
+    where: { slug, active: true },
+    include: {
+      parent: { select: { slug: true, nameFr: true, nameAr: true } },
+      children: { where: { active: true }, orderBy: { sortOrder: "asc" }, select: { slug: true, nameFr: true, nameAr: true } },
+    },
+  });
+}
+
+/** x.com/{slug} can be a collection or a product. */
+export async function resolveSlug(slug: string): Promise<"collection" | "product" | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAGS.collections, TAGS.products);
+  const [c, p] = await Promise.all([
+    db.collection.findFirst({ where: { slug, active: true }, select: { id: true } }),
+    db.product.findFirst({ where: { slug, ...visibleProduct }, select: { id: true } }),
+  ]);
+  return c ? "collection" : p ? "product" : null;
+}
+
+export async function getBrands(featuredOnly = false) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAGS.brands);
+  return db.brand.findMany({
+    where: { active: true, ...(featuredOnly && { featured: true }) },
+    orderBy: { name: "asc" },
+    select: { id: true, slug: true, name: true, logo: true, descriptionFr: true, descriptionAr: true },
+  });
+}
+
+// Scheduled posts appear once their date has passed (within the cache lifetime: max ~1 hour)
+const visiblePost = (): Prisma.BlogPostWhereInput => ({ status: "PUBLISHED", publishedAt: { lte: new Date() } });
+
+export async function getPosts(limit?: number) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAGS.blog);
+  return db.blogPost.findMany({
+    where: visiblePost(),
+    orderBy: { publishedAt: "desc" },
+    take: limit,
+    select: {
+      id: true,
+      slug: true,
+      titleFr: true,
+      titleAr: true,
+      excerptFr: true,
+      excerptAr: true,
+      coverImage: true,
+      publishedAt: true,
+      category: { select: { nameFr: true, nameAr: true } },
+    },
+  });
+}
+
+export async function getPost(slug: string) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAGS.blog, TAGS.products);
+  const post = await db.blogPost.findFirst({
+    where: { slug, ...visiblePost() },
+    include: {
+      category: { select: { nameFr: true, nameAr: true } },
+      products: { where: visibleProduct, select: productCard },
+    },
+  });
+  if (!post) return null;
+  return { ...post, products: post.products.map(toCard) };
+}

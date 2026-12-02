@@ -1,0 +1,62 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { lang } from "next/root-params";
+import { Inter, Noto_Sans_Arabic } from "next/font/google";
+import { dir, isLocale, locales } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
+import { getCollections } from "@/lib/store";
+import { siteUrl } from "@/lib/seo";
+import { localized } from "@/lib/utils";
+import { site } from "@/config/site";
+import { CartProvider } from "@/components/store/cart";
+import { Footer, Header } from "@/components/store/header";
+import { CartToast } from "@/components/store/header-client";
+import "../globals.css";
+import "./store.css";
+
+const latin = Inter({ subsets: ["latin"], variable: "--font-latin" });
+const arabic = Noto_Sans_Arabic({ subsets: ["arabic"], variable: "--font-arabic" });
+
+export function generateStaticParams() {
+  return locales.map((l) => ({ lang: l }));
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await lang();
+  if (!isLocale(locale)) return {};
+  const t = getDictionary(locale);
+  return {
+    metadataBase: new URL(siteUrl()),
+    title: { default: `${t.meta.siteName} — ${t.meta.tagline}`, template: `%s — ${t.meta.siteName}` },
+    description: t.meta.description,
+    applicationName: t.meta.siteName,
+    other: { "theme-color": "#091e29" },
+  };
+}
+
+export default async function StoreLayout({ children }: LayoutProps<"/[lang]">) {
+  const locale = await lang();
+  if (!isLocale(locale)) notFound();
+  const t = getDictionary(locale);
+  const collections = (await getCollections())
+    .filter((c) => !c.parentId)
+    .map((c) => ({ slug: c.slug, name: localized(c, "name", locale) }));
+
+  return (
+    <html lang={locale} dir={dir(locale)} className={`store ${latin.variable} ${arabic.variable}`}>
+      <body className="store flex min-h-screen flex-col">
+        <CartProvider>
+          <Header locale={locale} t={t} />
+          <main id="main" className="flex-1">{children}</main>
+          <Footer locale={locale} t={t} collections={collections} />
+          <CartToast locale={locale} labels={{ added: t.product.added, viewCart: t.product.viewCart }} />
+          <a className="whatsapp-float" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden>
+              <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z" />
+            </svg>
+          </a>
+        </CartProvider>
+      </body>
+    </html>
+  );
+}
