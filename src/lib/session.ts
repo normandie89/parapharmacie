@@ -1,17 +1,31 @@
 // Session token helpers (no DB access, safe to import from proxy.ts)
 import { SignJWT, jwtVerify } from "jose";
+import { createHash } from "node:crypto";
+import { findDatabaseUrl } from "./database-url.mjs";
 
 export const SESSION_COOKIE = "admin_session";
 export const SESSION_MAX_AGE = 60 * 60 * 24 * 7; // 7 days
 
 export type SessionPayload = { userId: string };
 
+let cachedKey: Uint8Array | null = null;
+
+/**
+ * Signing key for admin sessions: AUTH_SECRET when set (recommended).
+ * Otherwise it is derived from the database connection string, which contains the
+ * database password and is only known to the server.
+ */
 function key() {
+  if (cachedKey) return cachedKey;
   const secret = process.env.AUTH_SECRET;
-  if (!secret || secret.length < 32) {
-    throw new Error("AUTH_SECRET must be set and at least 32 characters long");
+  if (secret && secret.length >= 32) {
+    cachedKey = new TextEncoder().encode(secret);
+  } else {
+    const dbUrl = process.env.DATABASE_URL || findDatabaseUrl(process.env)?.value;
+    if (!dbUrl) throw new Error("Set AUTH_SECRET (32+ characters) or a database URL");
+    cachedKey = new Uint8Array(createHash("sha256").update(`admin-session:${dbUrl}`).digest());
   }
-  return new TextEncoder().encode(secret);
+  return cachedKey;
 }
 
 export async function signSession(payload: SessionPayload): Promise<string> {
