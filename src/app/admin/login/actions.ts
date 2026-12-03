@@ -15,7 +15,7 @@ export async function login(_prev: ActionState, fd: FormData): Promise<ActionSta
   const password = str(fd, "password");
   const user = await db.adminUser.findUnique({ where: { email } });
   const ok = await bcrypt.compare(password, user?.passwordHash ?? DUMMY_HASH);
-  if (!user || !ok || !user.active) return { error: "E-mail ou mot de passe incorrect." };
+  if (!user || !ok || !user.active) return { error: "Identifiant ou mot de passe incorrect." };
   await createSession(user.id);
   redirect("/admin");
 }

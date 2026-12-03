@@ -17,7 +17,7 @@ export default function LoginPage() {
           <p className="text-sm text-slate-500">Connectez-vous pour continuer</p>
         </div>
         <ActionForm action={login} className="space-y-4">
-          <TextField label="E-mail" name="email" type="email" autoComplete="email" required />
+          <TextField label="Identifiant ou e-mail" name="email" autoComplete="username" autoCapitalize="none" spellCheck={false} required />
           <TextField label="Mot de passe" name="password" type="password" autoComplete="current-password" required />
           <SubmitButton className="btn-primary w-full" pendingText="Connexion…">
             Se connecter

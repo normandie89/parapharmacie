@@ -14,7 +14,7 @@ export default async function UsersPage() {
   return (
     <>
       <PageHeader title="Utilisateurs" description="Personnes ayant accès au back-office." actions={<Link href="/admin/users/new" className="btn-primary">+ Nouvel utilisateur</Link>} />
-      <Table head={["Nom", "E-mail", "Rôle", "Statut", "Créé le"]}>
+      <Table head={["Nom", "Identifiant", "Rôle", "Statut", "Créé le"]}>
         {users.map((u) => (
           <tr key={u.id} className="hover:bg-slate-50">
             <Td><Link href={`/admin/users/${u.id}`} className="font-medium hover:underline">{u.name}</Link></Td>

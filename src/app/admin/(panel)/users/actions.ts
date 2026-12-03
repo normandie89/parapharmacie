@@ -17,10 +17,10 @@ export async function saveUser(_prev: ActionState, fd: FormData): Promise<Action
   const role = str(fd, "role") as AdminRole;
   const active = bool(fd, "active");
 
-  if (!name || !email) return { error: "Nom et e-mail obligatoires." };
+  if (!name || !email) return { error: "Nom et identifiant obligatoires." };
   if (!Object.values(AdminRole).includes(role)) return { error: "Rôle invalide." };
-  if (!id && password.length < 8) return { error: "Le mot de passe doit contenir au moins 8 caractères." };
-  if (id && password && password.length < 8) return { error: "Le mot de passe doit contenir au moins 8 caractères." };
+  if (!id && password.length < 5) return { error: "Le mot de passe doit contenir au moins 5 caractères." };
+  if (id && password && password.length < 5) return { error: "Le mot de passe doit contenir au moins 5 caractères." };
   if (id === me.id && (role !== "SUPER_ADMIN" || !active)) {
     return { error: "Vous ne pouvez pas retirer vos propres droits de super admin." };
   }

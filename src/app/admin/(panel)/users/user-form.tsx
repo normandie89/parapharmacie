@@ -10,15 +10,15 @@ export function UserForm({ user }: { user?: Pick<AdminUser, "id" | "name" | "ema
       {user && <input type="hidden" name="id" value={user.id} />}
       <FormSection title="Utilisateur">
         <TextField label="Nom" name="name" required defaultValue={user?.name} />
-        <TextField label="E-mail" name="email" type="email" required defaultValue={user?.email} />
+        <TextField label="Identifiant ou e-mail" name="email" required autoCapitalize="none" spellCheck={false} defaultValue={user?.email} hint="Ce que la personne tape pour se connecter, par ex. admin." />
         <TextField
           label={user ? "Nouveau mot de passe" : "Mot de passe"}
           name="password"
           type="password"
           autoComplete="new-password"
           required={!user}
-          minLength={8}
-          hint={user ? "Laisser vide pour ne pas le changer." : "8 caractères minimum."}
+          minLength={5}
+          hint={user ? "Laisser vide pour ne pas le changer." : "5 caractères minimum."}
         />
         <SelectField
           label="Rôle"
