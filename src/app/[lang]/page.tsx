@@ -1,14 +1,20 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getI18n } from "@/i18n/current";
-import { getBrands, getCollections, getFeaturedProducts, getHomeCollections } from "@/lib/store";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries/fr";
+import { getBlockProducts, getBrands, getFeaturedProducts } from "@/lib/store";
 import { href } from "@/lib/routes";
 import { localized } from "@/lib/utils";
 import { site } from "@/config/site";
 import { homeContent } from "@/content/home";
 import { ProductRail } from "@/components/store/product-card";
 import { ContactForm } from "@/components/store/contact-form";
-import { Inline, RichText } from "@/components/store/rich-text";
+import { Inline } from "@/components/store/rich-text";
+
+// Home page — same structure as the reference design:
+// hero + brand band · showcase · selection rail · editorial · collection rails ·
+// atelier (story + compact rail) · engagements · delivery · FAQ · advice studio
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale } = await getI18n();
@@ -20,28 +26,56 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+function TwoLines({ lines }: { lines: [string, string] }) {
+  return (
+    <>
+      {lines[0]}
+      <br />
+      {lines[1]}
+    </>
+  );
+}
+
+/** Section with a two-line heading, a short text, a link and the products of a collection */
+async function CollectionRail({
+  rail,
+  locale,
+  t,
+}: {
+  rail: (typeof homeContent)["fr"]["homeCare"];
+  locale: Locale;
+  t: Dictionary;
+}) {
+  const products = await getBlockProducts("collection", rail.collection, 10);
+  return (
+    <section className="collection section extra-collection wrap">
+      <div className="section-heading">
+        <h2><TwoLines lines={rail.title} /></h2>
+        <div>
+          <p>{rail.text}</p>
+          <Link className="text-link mt-3" href={href(locale, rail.link.href)}>{rail.link.label} <span>↗</span></Link>
+        </div>
+      </div>
+      {products.length > 0 && <ProductRail products={products} locale={locale} t={t} />}
+    </section>
+  );
+}
+
 export default async function HomePage() {
   const { locale, t } = await getI18n();
   const c = homeContent[locale];
-  const [featured, brands, rails, collections] = await Promise.all([
+  const [featured, brands, atelierProducts] = await Promise.all([
     getFeaturedProducts(10),
     getBrands(),
-    getHomeCollections(),
-    getCollections(),
+    getBlockProducts("collection", c.atelier.collection, 10),
   ]);
-  const categories = collections.filter((col) => !col.parentId).slice(0, 8);
-  // Image of a collection, used to illustrate the sections that link to it
-  const imageOf = (path: string) => collections.find((col) => `/${col.slug}` === path)?.image ?? null;
+  const showcase = featured.filter((p) => p.image).slice(0, 3);
+  const band = brands.length > 0 ? brands : c.brandsFallback.map((name) => ({ id: name, slug: "", name, logo: null as string | null }));
+  const brandHref = (b: { slug: string; name: string }) =>
+    b.slug ? `${href(locale, "/catalogue")}?brand=${b.slug}` : `${href(locale, "/catalogue")}?q=${encodeURIComponent(b.name)}`;
 
-  // Contact placeholders in the texts
-  const phoneLink = `[${site.phone}](https://wa.me/${site.whatsapp})`;
-  const emailLink = `[${site.email}](mailto:${site.email})`;
   const fill = (text: string) =>
-    text
-      .replace("{whatsapp}", `[${c.howTo.whatsappText.replace("{phone}", site.phone)}](https://wa.me/${site.whatsapp})`)
-      .replace("{phone}", phoneLink)
-      .replace("{email}", emailLink);
-
+    text.replace("{phone}", `[${site.phone}](https://wa.me/${site.whatsapp})`).replace("{email}", `[${site.email}](mailto:${site.email})`);
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -50,20 +84,15 @@ export default async function HomePage() {
       name: f.q,
       acceptedAnswer: {
         "@type": "Answer",
-        text: f.a
-          .replace("{phone}", site.phone)
-          .replace("{email}", site.email)
-          .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"),
+        text: f.a.replace("{phone}", site.phone).replace("{email}", site.email).replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"),
       },
     })),
   };
 
-  const brandNames = brands.length > 0 ? brands : c.brands.fallback.map((name) => ({ id: name, slug: "", name, logo: null }));
-
   return (
     <>
-      {/* Hero */}
-      <section className="cinema-hero" aria-label={site.name}>
+      {/* Hero + brand band */}
+      <section className="cinema-hero single-hero" aria-label={site.name}>
         <div className="hero-film">
           {site.heroVideo ? (
             <video className="hero-media" autoPlay muted loop playsInline poster={site.heroImage ?? undefined}>
@@ -78,277 +107,163 @@ export default async function HomePage() {
           <div className="cinema-shade" />
           <div className="wrap relative w-full">
             <div className="hero-slide-copy">
-              <h1>{c.hero.title}</h1>
-              <p className="hero-subtitle">{c.hero.subtitle}</p>
-              <p className="hero-intro">{c.hero.text}</p>
+              <h1><TwoLines lines={c.hero.title} /></h1>
+              <p className="hero-intro">{c.hero.intro}</p>
               <div className="hero-ctas">
                 <Link className="button light" href={href(locale, "/catalogue")}>{c.hero.cta} <span>↗</span></Link>
-                <Link className="hero-advice-link" href={href(locale, "/contact")}>{t.home.heroAdvice} ↗</Link>
+                <Link className="hero-advice-link" href={href(locale, "/contact")}>{c.hero.advice} <span>↗</span></Link>
               </div>
-              <ul className="hero-points">
-                {c.hero.bullets.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
             </div>
           </div>
         </div>
-        {brands.length > 0 && (
-          <section className="brand-section" aria-label={t.nav.brands}>
-            <div className="marquee">
-              <div className="logo-track">
-                {[0, 1].map((g) => (
-                  <div className="logo-group" key={g} aria-hidden={g === 1 || undefined}>
-                    {/* Repeat short lists so the band always fills the screen */}
-                    {Array.from({ length: Math.max(1, Math.ceil(8 / brands.length)) }).flatMap((_, r) =>
-                      brands.map((b) => (
-                        <Link key={`${r}-${b.id}`} className="brand-tile" href={`${href(locale, "/catalogue")}?brand=${b.slug}`} tabIndex={g === 1 || r > 0 ? -1 : undefined}>
-                          {b.logo ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img src={b.logo} alt={g === 0 && r === 0 ? b.name : ""} />
-                          ) : (
-                            b.name
-                          )}
-                        </Link>
-                      )),
-                    )}
-                  </div>
-                ))}
-              </div>
+        <section className="brand-section hero-brands" aria-label={t.nav.brands}>
+          <div className="marquee">
+            <div className="logo-track">
+              {[0, 1].map((g) => (
+                <div className="logo-group" key={g} aria-hidden={g === 1 || undefined}>
+                  {/* Repeat short lists so the band always fills the screen */}
+                  {Array.from({ length: Math.max(1, Math.ceil(8 / band.length)) }).flatMap((_, r) =>
+                    band.map((b) => (
+                      <Link key={`${r}-${b.id}`} className="brand-tile" href={brandHref(b)} tabIndex={g === 1 || r > 0 ? -1 : undefined}>
+                        {b.logo ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={b.logo} alt={g === 0 && r === 0 ? b.name : ""} />
+                        ) : (
+                          b.name
+                        )}
+                      </Link>
+                    )),
+                  )}
+                </div>
+              ))}
             </div>
-          </section>
-        )}
+          </div>
+        </section>
       </section>
 
-      {/* Categories (collections from the admin) */}
-      {categories.length > 0 && (
+      {/* Showcase */}
+      {showcase.length > 0 && (
         <section className="section wrap">
-          <div className="section-heading">
-            <h2>{c.categories.title}</h2>
-            <Link className="text-link" href={href(locale, "/catalogue")}>{c.selection.cta} ↗</Link>
-          </div>
-          <div className="tile-grid">
-            {categories.map((col) => {
-              const name = localized(col, "name", locale);
-              const description = localized(col, "description", locale);
-              return (
-                <Link key={col.id} href={href(locale, `/${col.slug}`)} className="tile">
-                  <div className="tile-media">
-                    {col.image ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={col.image} alt={name} loading="lazy" />
-                    ) : (
-                      <div className="editorial-placeholder" />
-                    )}
-                  </div>
-                  <h3>{name}</h3>
-                  {description && <p className="line-clamp-2">{description.split("\n")[0]}</p>}
+          <div className="showcase-stage">
+            <div className="showcase-copy">
+              <h2>
+                <span>{c.showcase.title[0]}</span>
+                <span>{c.showcase.title[1]}</span>
+              </h2>
+              <Link className="button primary" href={href(locale, "/catalogue")}>{c.showcase.cta} <span>↗</span></Link>
+            </div>
+            <div className="hero-products">
+              {showcase.map((p) => (
+                <Link key={p.id} href={href(locale, `/${p.slug}`)} className="hero-product-item">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={p.image!} alt={localized(p, "name", locale)} />
                 </Link>
-              );
-            })}
+              ))}
+            </div>
           </div>
         </section>
       )}
 
       {/* Selection */}
-      {featured.length > 0 && (
-        <section className="section wrap pt-0">
-          <div className="section-heading">
-            <h2>{c.selection.title}</h2>
-            <Link className="text-link" href={href(locale, "/catalogue")}>{c.selection.cta} ↗</Link>
+      <section className="collection section wrap">
+        <div className="section-heading">
+          <div>
+            <h2><TwoLines lines={c.selection.title} /></h2>
+            <p>{c.selection.text}</p>
           </div>
-          <ProductRail products={featured} locale={locale} t={t} />
-          <div className="rail-foot">
-            <span>{t.home.railNote}</span>
-            <Link href={href(locale, "/catalogue")}>{t.home.allCatalogue}</Link>
-          </div>
-        </section>
-      )}
+          <Link className="text-link" href={href(locale, c.selection.link.href)}>{c.selection.link.label} <span>↗</span></Link>
+        </div>
+        {featured.length > 0 && <ProductRail products={featured} locale={locale} t={t} />}
+        <div className="rail-foot">
+          <span>{c.selection.note}</span>
+          <Link href={href(locale, "/catalogue")}>{c.selection.all}</Link>
+        </div>
+      </section>
 
-      {/* Medical equipment for the home */}
-      <section className="wrap split">
-        <div className="split-media">
-          {imageOf(c.homeCare.href) ?? site.editorialImage ? (
+      {/* Editorial */}
+      <section className="editorial-drive cinematic-detail">
+        <div className="detail-cinema">
+          {site.editorialImage ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={(imageOf(c.homeCare.href) ?? site.editorialImage)!} alt="" loading="lazy" />
+            <img src={site.editorialImage} alt="" />
           ) : (
             <div className="editorial-placeholder" />
           )}
-        </div>
-        <div className="split-copy">
-          <h2>{c.homeCare.title}</h2>
-          <RichText text={c.homeCare.body} locale={locale} />
-          <Link className="button primary" href={href(locale, c.homeCare.href)}>{c.homeCare.cta} <span>↗</span></Link>
-        </div>
-      </section>
-
-      {/* Orthopedics & mobility */}
-      <section className="section wrap">
-        <div className="split reverse pt-0">
-          <div className="split-copy">
-            <h2>{c.orthopedics.title}</h2>
-            <RichText text={c.orthopedics.body} locale={locale} />
-            <Link className="button primary" href={href(locale, c.orthopedics.href)}>{c.orthopedics.cta} <span>↗</span></Link>
-          </div>
-          <div className="tile-grid two">
-            {c.orthopedics.tiles.map((tile) => {
-              const img = imageOf(tile.href);
-              return (
-                <Link key={tile.href} href={href(locale, tile.href)} className="tile">
-                  <div className="tile-media">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    {img ? <img src={img} alt={tile.title} loading="lazy" /> : <div className="editorial-placeholder" />}
-                  </div>
-                  <h3>{tile.title}</h3>
-                </Link>
-              );
-            })}
+          <div>
+            <h2><TwoLines lines={c.editorial.title} /></h2>
+            <Link className="button light" href={href(locale, "/catalogue")}>{c.editorial.cta} <span>↗</span></Link>
           </div>
         </div>
       </section>
 
-      {/* Medical devices */}
-      <section className="section wrap pt-0">
+      {/* Medical equipment for the home */}
+      <CollectionRail rail={c.homeCare} locale={locale} t={t} />
+
+      {/* Atelier: story card + compact rail */}
+      <section className="collection section atelier wrap">
         <div className="section-heading">
-          <h2>{c.devices.title}</h2>
-          <p>{c.devices.intro}</p>
-        </div>
-        <div className="device-grid">
-          {c.devices.cards.map((card) => {
-            const img = imageOf(card.href);
-            return (
-              <article key={card.href} className="device-card">
-                <Link href={href(locale, card.href)} className="tile-media" tabIndex={-1} aria-hidden>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {img ? <img src={img} alt="" loading="lazy" /> : <div className="editorial-placeholder" />}
-                </Link>
-                <h3>{card.title}</h3>
-                <p><Inline text={card.body} locale={locale} /></p>
-                <Link className="text-link" href={href(locale, card.href)}>{card.cta} ↗</Link>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* One rail per collection marked "show on home" */}
-      {rails.map((col) => {
-        const name = localized(col, "name", locale);
-        const description = localized(col, "description", locale);
-        return (
-          <section key={col.id} className="section wrap pt-0">
-            <div className="section-heading">
-              <h2>{name}</h2>
-              <div>
-                {description && <p>{description}</p>}
-                <Link className="text-link mt-3" href={href(locale, `/${col.slug}`)}>{t.home.discover} — {name} ↗</Link>
-              </div>
-            </div>
-            <ProductRail products={col.products} locale={locale} t={t} />
-          </section>
-        );
-      })}
-
-      {/* Marrakech + delivery */}
-      <section className="section local-section">
-        <div className="wrap local-grid">
           <div>
-            <h2>{c.local.title}</h2>
-            <RichText text={c.local.body} locale={locale} />
+            <h2><TwoLines lines={c.atelier.title} /></h2>
           </div>
-          <aside className="info-box">
-            <h3>{c.local.boxTitle}</h3>
-            <ul>
-              {c.local.delivery.map((d) => (
-                <li key={d}>{d}</li>
-              ))}
-            </ul>
-            <ul className="info-contact">
-              <li><a href={site.mapsUrl} target="_blank" rel="noreferrer">{site.address}</a></li>
-              <li>
-                <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer" dir="ltr">{site.phone}</a> {c.local.whatsappLabel}
-              </li>
-              <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-            </ul>
-          </aside>
+          <p>{c.atelier.text}</p>
         </div>
-      </section>
-
-      {/* How to order */}
-      <section className="section wrap">
-        <div className="choice-section">
-          <div>
-            <h2>{c.howTo.title}</h2>
-            <p className="mt-4 max-w-md text-[var(--ink-soft)]">{c.howTo.intro}</p>
-          </div>
-          <div>
-            <ol className="choice-list steps">
-              {c.howTo.steps.map((s, i) => (
-                <li key={s.title}>
-                  <span className="num">0{i + 1}</span>
-                  <div>
-                    <strong>{s.title}</strong>
-                    <p>{s.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-6 text-[var(--ink-soft)]"><Inline text={fill(c.howTo.note)} locale={locale} /></p>
-          </div>
-        </div>
-      </section>
-
-      {/* Why us */}
-      <section className="editorial-drive">
-        <div className="why-panel">
-          <div className="why-media">
-            {site.whyImage ? (
+        <div className="atelier-layout">
+          <div className="format-story">
+            {site.atelierImage ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={site.whyImage} alt="" loading="lazy" />
+              <img src={site.atelierImage} alt="" loading="lazy" />
             ) : (
               <div className="editorial-placeholder" />
             )}
+            <div>
+              <span>{c.atelier.eyebrow}</span>
+              <h3><TwoLines lines={c.atelier.storyTitle} /></h3>
+              <Link className="story-link" href={href(locale, c.atelier.storyLink.href)}>{c.atelier.storyLink.label}</Link>
+            </div>
           </div>
-          <div className="why-copy">
-            <h2>{c.why.title}</h2>
-            <p>{c.why.intro}</p>
-            <ul>
-              {c.why.points.map((pt) => (
-                <li key={pt.strong}>
-                  <strong>{pt.strong}</strong>
-                  {pt.text}
-                </li>
-              ))}
-            </ul>
-            <p><Inline text={c.why.outro} locale={locale} /></p>
+          <div className="atelier-products">
+            {atelierProducts.length > 0 && <ProductRail products={atelierProducts} locale={locale} t={t} compact />}
+            <Link className="text-link" href={href(locale, c.atelier.link.href)}>{c.atelier.link.label}</Link>
           </div>
         </div>
       </section>
 
-      {/* Brands */}
-      <section className="section wrap">
-        <div className="section-heading">
-          <h2>{c.brands.title}</h2>
-          <Link className="text-link" href={href(locale, "/marques")}>{t.home.allBrands} ↗</Link>
+      {/* Medical devices: one rail per collection */}
+      {c.devices.map((rail) => (
+        <CollectionRail key={rail.collection} rail={rail} locale={locale} t={t} />
+      ))}
+
+      {/* Engagements */}
+      <section className="choice-section section wrap">
+        <h2><TwoLines lines={c.engagements.title} /></h2>
+        <div className="choice-list">
+          {c.engagements.items.map((e, i) => (
+            <Link key={e.title} href={href(locale, e.href)}>
+              <span className="num">0{i + 1}</span>
+              <div>
+                <strong>{e.title}</strong>
+                <p>{e.text}</p>
+              </div>
+              <span aria-hidden>↗</span>
+            </Link>
+          ))}
         </div>
-        <div className="brands-text">
-          <RichText text={c.brands.body} locale={locale} />
-          <div className="brand-chips">
-            {brandNames.map((b) => (
-              <Link
-                key={b.id}
-                className="chip"
-                href={b.slug ? `${href(locale, "/catalogue")}?brand=${b.slug}` : `${href(locale, "/catalogue")}?q=${encodeURIComponent(b.name)}`}
-              >
-                {b.name}
-              </Link>
-            ))}
+      </section>
+
+      {/* Delivery */}
+      <section className="collection section wrap pt-0">
+        <div className="section-heading">
+          <div>
+            <h2><TwoLines lines={c.delivery.title} /></h2>
+            <p>{c.delivery.text}</p>
           </div>
+          <Link className="text-link" href={href(locale, c.delivery.link.href)}>{c.delivery.link.label} <span>↗</span></Link>
         </div>
       </section>
 
       {/* FAQ */}
       <section className="product-faq section wrap pt-0">
+        <p className="eyebrow">{c.faq.eyebrow}</p>
         <h2>{c.faq.title}</h2>
         <div className="product-faq-list">
           {c.faq.items.map((f) => (
@@ -358,6 +273,7 @@ export default async function HomePage() {
             </details>
           ))}
         </div>
+        <Link className="button primary" href={href(locale, "/contact")}>{c.faq.cta} <span>↗</span></Link>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }} />
       </section>
 

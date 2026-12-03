@@ -4,8 +4,9 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 
 /**
- * Image storage on the local disk (UPLOAD_DIR), served by app/uploads/[...path]/route.ts.
- * To move to Cloudinary / S3 later, only this file needs to change.
+ * Image storage.
+ * - On Vercel (or anywhere BLOB_READ_WRITE_TOKEN is set): Vercel Blob, public URLs.
+ * - Otherwise: the local disk (UPLOAD_DIR), served by app/uploads/[...path]/route.ts.
  */
 export const UPLOAD_ROOT = path.resolve(/*turbopackIgnore: true*/ process.env.UPLOAD_DIR ?? "./uploads");
 
@@ -31,6 +32,12 @@ export async function saveImage(file: File): Promise<string> {
   if (file.size > MAX_BYTES) throw new UploadError("Image trop lourde (5 Mo maximum).");
 
   const now = new Date();
+  if (process.env.BLOB_READ_WRITE_TOKEN) {
+    const { put } = await import("@vercel/blob");
+    const month = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, "0")}`;
+    const blob = await put(`uploads/${month}/${randomUUID()}.${ext}`, file, { access: "public", contentType: file.type });
+    return blob.url;
+  }
   const folder = path.join(String(now.getFullYear()), String(now.getMonth() + 1).padStart(2, "0"));
   const name = `${randomUUID()}.${ext}`;
   await mkdir(path.join(/*turbopackIgnore: true*/ UPLOAD_ROOT, folder), { recursive: true });

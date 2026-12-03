@@ -6,8 +6,11 @@ const prisma = new PrismaClient();
 async function main() {
   const email = process.env.SEED_ADMIN_EMAIL ?? "admin@example.com";
   const password = process.env.SEED_ADMIN_PASSWORD ?? "admin1234";
+  const online = Boolean(process.env.VERCEL);
 
-  await prisma.adminUser.upsert({
+  if (online && !process.env.SEED_ADMIN_PASSWORD) {
+    console.warn("SEED_ADMIN_PASSWORD is not set: no admin account created (set it in Vercel and redeploy).");
+  } else await prisma.adminUser.upsert({
     where: { email },
     update: {},
     create: {

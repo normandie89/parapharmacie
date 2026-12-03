@@ -68,9 +68,9 @@ export function ProductGrid({ products, locale, t, wide }: { products: ProductCa
   );
 }
 
-export function ProductRail({ products, locale, t }: { products: ProductCardData[]; locale: Locale; t: Dictionary }) {
+export function ProductRail({ products, locale, t, compact }: { products: ProductCardData[]; locale: Locale; t: Dictionary; compact?: boolean }) {
   return (
-    <Rail labels={{ previous: t.home.previous, next: t.home.next }}>
+    <Rail labels={{ previous: t.home.previous, next: t.home.next }} compact={compact}>
       {products.map((p) => (
         <ProductCard key={p.id} product={p} locale={locale} t={t} />
       ))}

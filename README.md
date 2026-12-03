@@ -92,3 +92,15 @@ npm run build
 npm run db:deploy             # apply migrations on the production database
 npm start
 ```
+
+## Deploying on Vercel
+
+1. Import the GitHub repository in Vercel (framework: Next.js, defaults are fine).
+2. Storage tab: create a **Postgres** database (Neon) and a **Blob** store, and connect both to the project.
+   They add `DATABASE_URL` and `BLOB_READ_WRITE_TOKEN` automatically.
+3. Settings → Environment Variables: `AUTH_SECRET` (long random string), `SITE_URL` (e.g. `https://your-project.vercel.app`),
+   `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`.
+4. Deploy. The `vercel-build` script applies the database migrations, creates the admin account and starter data, then builds.
+
+Uploaded images go to Vercel Blob when `BLOB_READ_WRITE_TOKEN` is set (Vercel has no permanent disk).
+Vercel limits a request to 4.5 MB, so keep the images sent in one save under that total.

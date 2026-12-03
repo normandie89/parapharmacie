@@ -67,7 +67,7 @@ export function QuickAdd({ item, label }: { item: Omit<CartItem, "quantity">; la
 }
 
 /** Horizontal product rail with ← → buttons */
-export function Rail({ children, labels }: { children: React.ReactNode; labels: { previous: string; next: string } }) {
+export function Rail({ children, labels, compact }: { children: React.ReactNode; labels: { previous: string; next: string }; compact?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const scroll = (dir: 1 | -1) => {
     const el = ref.current;
@@ -85,7 +85,7 @@ export function Rail({ children, labels }: { children: React.ReactNode; labels: 
           <span className="rtl:inline-block rtl:rotate-180">→</span>
         </button>
       </div>
-      <div className="product-rail" ref={ref}>
+      <div className={compact ? "product-rail compact-rail" : "product-rail"} ref={ref}>
         {children}
       </div>
     </>

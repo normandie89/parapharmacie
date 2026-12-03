@@ -14,5 +14,5 @@ export const site = {
   heroImage: null as string | null, // e.g. "/assets/hero.jpg"
   heroVideo: null as string | null, // e.g. "/assets/hero.mp4"
   editorialImage: null as string | null, // e.g. "/assets/editorial.jpg"
-  whyImage: null as string | null, // "Pourquoi choisir…" section, e.g. "/assets/stethoscope.jpg"
+  atelierImage: null as string | null, // "Orthopédie et mobilité" story card, e.g. "/assets/ortho.jpg"
 };
