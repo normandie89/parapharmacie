@@ -16,7 +16,7 @@ export function Logo({ locale }: { locale: string }) {
       <LogoMark className="mark" />
       <span className="name">
         <span className="word">PARA</span>
-        <span className="tag">{locale === "ar" ? "صيدلية · مراكش" : "Pharmacie · Marrakech"}</span>
+        <span className="tag">{locale === "ar" ? "صيدلية" : "Pharmacie"}</span>
       </span>
     </>
   );

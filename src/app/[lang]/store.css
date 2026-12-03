@@ -51,7 +51,7 @@
 .brand-home { display: flex; align-items: center; gap: 11px; color: var(--ink); }
 .brand-home .name { display: grid; line-height: 1; }
 .brand-home .word { font-size: 27px; font-weight: 900; letter-spacing: -0.04em; }
-.brand-home .tag { margin-top: 4px; font-size: 9.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+.brand-home .tag { margin-top: 4px; font-size: 10px; font-weight: 600; letter-spacing: .38em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
 [dir=rtl] .brand-home .tag { letter-spacing: 0; font-size: 11px; }
 .brand-home .mark { width: 42px; height: 42px; flex: none; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
 .brand-home:hover .mark { transform: translateY(-2px) scale(1.05); }
