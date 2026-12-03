@@ -1,9 +1,23 @@
-/** Logo mark: Moroccan 8-point star with a pharmacy cross (same artwork as app/icon.svg, Figma "favicon/A"). */
+/** Logo symbol: Marrakech horseshoe arch with the pharmacy cross (same artwork as app/icon.svg, Figma "favicon/C"). */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 512 512" className={className} aria-hidden>
-      <path d="M256 40 L318 106 L406 106 L406 194 L472 256 L406 318 L406 406 L318 406 L256 472 L194 406 L106 406 L106 318 L40 256 L106 194 L106 106 L194 106 Z" fill="#1f9e8c" stroke="#091e29" strokeWidth={22} strokeLinejoin="round" />
-      <path d="M226 166h60v60h60v60h-60v60h-60v-60h-60v-60h60z" fill="#fff" />
+      <rect width="512" height="512" rx="120" fill="#091e29" />
+      <path d="M146 448V250A118 118 0 1 1 366 250V448Z" fill="#1f9e8c" />
+      <path d="M234 236h44v58h58v44h-58v58h-44v-58h-58v-44h58z" fill="#fff" />
     </svg>
+  );
+}
+
+/** Full logo (Figma "logo/1"): symbol + PARA + tagline. */
+export function Logo({ locale }: { locale: string }) {
+  return (
+    <>
+      <LogoMark className="mark" />
+      <span className="name">
+        <span className="word">PARA</span>
+        <span className="tag">{locale === "ar" ? "صيدلية · مراكش" : "Pharmacie · Marrakech"}</span>
+      </span>
+    </>
   );
 }
