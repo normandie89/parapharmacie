@@ -1,8 +1,9 @@
 import { PrismaClient } from "@prisma/client";
 
-// Single Prisma client for the whole server process (also used by proxy.ts).
-// Import `db` from "@/lib/db" in pages and actions.
-const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
+// Same fallback names as scripts/vercel-build.sh (Vercel database integrations)
+const datasourceUrl =
+  process.env.DATABASE_URL ?? process.env.POSTGRES_PRISMA_URL ?? process.env.POSTGRES_URL ?? process.env.DATABASE_URL_UNPOOLED;
 
-export const prisma = globalForPrisma.prisma ?? new PrismaClient();
+const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
+export const prisma = globalForPrisma.prisma ?? new PrismaClient(datasourceUrl ? { datasourceUrl } : undefined);
 globalForPrisma.prisma = prisma;
