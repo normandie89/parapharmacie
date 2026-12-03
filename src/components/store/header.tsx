@@ -5,7 +5,16 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/fr";
 import { href } from "@/lib/routes";
 import { site } from "@/config/site";
-import { CartLink, LanguageSwitch } from "./header-client";
+import { CartLink, LanguageSwitch, MenuCloser } from "./header-client";
+import { CollectionIcon } from "@/components/collection-icon";
+
+export type MenuCollection = {
+  slug: string;
+  name: string;
+  description: string | null;
+  icon: string | null;
+  children: { slug: string; name: string }[];
+};
 
 function navItems(locale: Locale, t: Dictionary) {
   return [
@@ -17,8 +26,9 @@ function navItems(locale: Locale, t: Dictionary) {
   ];
 }
 
-export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
+export function Header({ locale, t, menu = [] }: { locale: Locale; t: Dictionary; menu?: MenuCollection[] }) {
   const nav = navItems(locale, t);
+  const catalogue = href(locale, "/catalogue");
   const otherLocaleHome = locale === "ar" ? "/" : "/ar";
   return (
     <>
@@ -34,9 +44,47 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
             <span className="name">{t.meta.siteName}</span>
           </Link>
           <nav className="main-nav" aria-label="Navigation principale">
-            {nav.map((n) => (
-              <Link key={n.href} href={n.href}>{n.label}</Link>
-            ))}
+            {nav.map((n) =>
+              n.href === catalogue && menu.length > 0 ? (
+                <div key={n.href} className="mega">
+                  <Link href={n.href} className="mega-trigger" aria-haspopup="true">
+                    {n.label}
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="m6 9 6 6 6-6" /></svg>
+                  </Link>
+                  <div className="mega-panel">
+                    <div className="mega-inner">
+                      <div className="mega-head">
+                        <p className="eyebrow">{t.nav.collections}</p>
+                        <Link href={catalogue} className="button primary">{t.nav.allProducts} <span>↗</span></Link>
+                        <Link href={href(locale, "/marques")} className="text-link">{t.nav.brands} ↗</Link>
+                      </div>
+                      <ul className="mega-grid">
+                        {menu.map((c) => (
+                          <li key={c.slug}>
+                            <Link href={href(locale, `/${c.slug}`)} className="mega-item">
+                              <span className="mega-icon"><CollectionIcon name={c.icon} /></span>
+                              <span>
+                                <strong>{c.name}</strong>
+                                {c.description && <small>{c.description}</small>}
+                              </span>
+                            </Link>
+                            {c.children.length > 0 && (
+                              <div className="mega-children">
+                                {c.children.map((s) => (
+                                  <Link key={s.slug} href={href(locale, `/${s.slug}`)}>{s.name}</Link>
+                                ))}
+                              </div>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <Link key={n.href} href={n.href}>{n.label}</Link>
+              ),
+            )}
           </nav>
           <div className="header-actions">
             <Link href={`${href(locale, "/catalogue")}#search`} className="icon-link search-link" aria-label={t.nav.search}>
@@ -52,14 +100,32 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
             <details className="mobile-menu">
               <summary className="icon-link" aria-label={t.nav.menu}><StoreIcon name="menu" size={22} /></summary>
               <nav className="mobile-nav" aria-label="Navigation mobile">
-                {nav.map((n) => (
-                  <Link key={n.href} href={n.href}>{n.label}</Link>
-                ))}
+                {nav.map((n) =>
+                  n.href === catalogue && menu.length > 0 ? (
+                    <details key={n.href} className="mobile-cats">
+                      <summary>{n.label}</summary>
+                      <div>
+                        <Link href={catalogue} className="mobile-cat all">{t.nav.allProducts} ↗</Link>
+                        {menu.map((c) => (
+                          <Link key={c.slug} href={href(locale, `/${c.slug}`)} className="mobile-cat">
+                            <span className="mega-icon"><CollectionIcon name={c.icon} size={20} /></span>
+                            {c.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </details>
+                  ) : (
+                    <Link key={n.href} href={n.href}>{n.label}</Link>
+                  ),
+                )}
                 <Link href={`${href(locale, "/catalogue")}#search`}>⌕ {t.nav.search}</Link>
               </nav>
             </details>
           </div>
         </div>
+        <Suspense fallback={null}>
+          <MenuCloser />
+        </Suspense>
       </header>
     </>
   );

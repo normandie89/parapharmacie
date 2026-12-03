@@ -144,7 +144,7 @@ export async function getCollections() {
   return db.collection.findMany({
     where: { active: true },
     orderBy: [{ sortOrder: "asc" }, { nameFr: "asc" }],
-    select: { id: true, slug: true, nameFr: true, nameAr: true, image: true, parentId: true, descriptionFr: true, descriptionAr: true },
+    select: { id: true, slug: true, nameFr: true, nameAr: true, image: true, parentId: true, descriptionFr: true, descriptionAr: true, icon: true },
   });
 }
 

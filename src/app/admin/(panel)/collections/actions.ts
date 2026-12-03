@@ -8,6 +8,7 @@ import { bool, int, isUniqueError, optStr, str } from "@/lib/form";
 import { imageFromForm, UploadError } from "@/lib/storage";
 import { checkRootSlug } from "@/lib/slugs";
 import { recordSlugChange } from "@/lib/redirects";
+import { isCollectionIcon } from "@/lib/collection-icons";
 import { slugify } from "@/lib/utils";
 import { TAGS } from "@/lib/cache-tags";
 import type { ActionState } from "@/components/admin/action-form";
@@ -43,6 +44,9 @@ export async function saveCollection(_prev: ActionState, fd: FormData): Promise<
     image,
     descriptionFr: optStr(fd, "descriptionFr"),
     descriptionAr: optStr(fd, "descriptionAr"),
+    contentFr: optStr(fd, "contentFr"),
+    contentAr: optStr(fd, "contentAr"),
+    icon: isCollectionIcon(str(fd, "icon")) ? str(fd, "icon") : null,
     sortOrder: int(fd, "sortOrder"),
     active: bool(fd, "active"),
     showOnHome: bool(fd, "showOnHome"),

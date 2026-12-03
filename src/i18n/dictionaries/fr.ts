@@ -17,6 +17,8 @@ const fr = {
     menu: "Menu",
     language: "العربية",
     skip: "Aller au contenu",
+    allProducts: "Tout le catalogue",
+    collections: "Nos collections",
   },
   home: {
     heroTitle: ["Votre peau.", "Notre expertise."],

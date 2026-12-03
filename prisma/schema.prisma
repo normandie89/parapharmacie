@@ -56,6 +56,9 @@ model Collection {
   slug            String       @unique
   descriptionFr   String?
   descriptionAr   String?
+  contentFr       String? // long text at the bottom of the collection page
+  contentAr       String?
+  icon            String? // icon shown in the menu, see src/lib/collection-icons.ts
   image           String?
   sortOrder       Int          @default(0)
   active          Boolean      @default(true)

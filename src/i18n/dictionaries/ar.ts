@@ -17,6 +17,8 @@ const ar: Dictionary = {
     search: "بحث",
     menu: "القائمة",
     language: "Français",
+    allProducts: "كل المنتجات",
+    collections: "مجموعاتنا",
     skip: "الانتقال إلى المحتوى",
   },
   home: {

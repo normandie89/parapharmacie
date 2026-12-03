@@ -1,5 +1,7 @@
 import type { Collection } from "@prisma/client";
 import { ActionForm, SubmitButton } from "@/components/admin/action-form";
+import { COLLECTION_ICONS } from "@/lib/collection-icons";
+import { CollectionIcon } from "@/components/collection-icon";
 import { BilingualField, Checkbox, Field, FormSection, ImageField, SelectField, TextArea, TextField } from "@/components/admin/fields";
 import { saveCollection } from "./actions";
 
@@ -20,14 +22,36 @@ export function CollectionForm({
           <FormSection title="Collection">
             <BilingualField label="Nom" name="name" required defaults={{ fr: collection?.nameFr, ar: collection?.nameAr }} />
             <BilingualField
-              label="Description"
+              label="Description courte"
               name="description"
               textarea
               rows={3}
               defaults={{ fr: collection?.descriptionFr, ar: collection?.descriptionAr }}
-              hint="Affichée en haut de la page de la collection et sur l'accueil."
+              hint="2 ou 3 phrases, affichées en haut de la page de la collection."
+            />
+            <BilingualField
+              label="Texte long"
+              name="content"
+              textarea
+              rows={12}
+              defaults={{ fr: collection?.contentFr, ar: collection?.contentAr }}
+              hint="Affiché en bas de la page, après les produits (conseils, guide d'achat, SEO). Ligne vide = nouveau paragraphe, « ## » = sous-titre, « - » = liste, [texte](/adresse) = lien, **texte** = gras."
             />
             <ImageField label="Image / bannière" name="image" current={collection?.image} />
+            <fieldset>
+              <legend className="mb-1 block text-sm font-medium text-slate-700">Icône (menu du catalogue)</legend>
+              <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
+                {Object.entries(COLLECTION_ICONS).map(([key, icon]) => (
+                  <label key={key} title={icon.label} className="cursor-pointer">
+                    <input type="radio" name="icon" value={key} defaultChecked={(collection?.icon ?? "cross") === key} className="peer sr-only" />
+                    <span className="flex flex-col items-center gap-1 rounded-lg border border-slate-300 px-1 py-2 text-center text-[10px] leading-tight text-slate-600 transition hover:border-black peer-checked:border-black peer-checked:bg-black peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-black/30">
+                      <CollectionIcon name={key} size={24} />
+                      {icon.label}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
           </FormSection>
 
           <FormSection title="Produits de la collection" description="Un produit peut appartenir à plusieurs collections.">

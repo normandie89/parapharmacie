@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { lang } from "next/root-params";
@@ -10,6 +11,7 @@ import { localized } from "@/lib/utils";
 import { site } from "@/config/site";
 import { CartProvider } from "@/components/store/cart";
 import { Footer, Header } from "@/components/store/header";
+import { Reveal } from "@/components/store/reveal";
 import { CartToast } from "@/components/store/header-client";
 import "../globals.css";
 import "./store.css";
@@ -39,17 +41,31 @@ export default async function StoreLayout({ children }: LayoutProps<"/[lang]">) 
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
   const footerPages = (await getFooterPages()).map((p) => ({ slug: p.slug, name: localized(p, "title", locale) }));
-  const collections = (await getCollections())
+  const allCollections = await getCollections();
+  const collections = allCollections
     .filter((c) => !c.parentId)
     .map((c) => ({ slug: c.slug, name: localized(c, "name", locale) }));
+  // Collection tree for the catalogue mega menu
+  const menu = allCollections
+    .filter((c) => !c.parentId)
+    .map((c) => ({
+      slug: c.slug,
+      name: localized(c, "name", locale),
+      description: localized(c, "description", locale)?.split("\n")[0] ?? null,
+      icon: c.icon,
+      children: allCollections.filter((s) => s.parentId === c.id).map((s) => ({ slug: s.slug, name: localized(s, "name", locale) })),
+    }));
 
   return (
     <html lang={locale} dir={dir(locale)} className={`store ${latin.variable} ${arabic.variable}`}>
       <body className="store flex min-h-screen flex-col">
         <CartProvider>
-          <Header locale={locale} t={t} />
+          <Header locale={locale} t={t} menu={menu} />
           <main id="main" className="flex-1">{children}</main>
           <Footer locale={locale} t={t} collections={collections} pages={footerPages} />
+          <Suspense fallback={null}>
+            <Reveal />
+          </Suspense>
           <CartToast locale={locale} labels={{ added: t.product.added, viewCart: t.product.viewCart }} />
           <a className="whatsapp-float" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer" aria-label="WhatsApp">
             <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden>

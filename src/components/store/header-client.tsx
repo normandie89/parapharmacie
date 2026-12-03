@@ -91,3 +91,21 @@ export function Rail({ children, labels, compact }: { children: React.ReactNode;
     </>
   );
 }
+
+/** Closes the open menus (mobile menu, mega menu) after each navigation. */
+export function MenuCloser() {
+  const pathname = usePathname();
+  useEffect(() => {
+    document.querySelectorAll<HTMLDetailsElement>(".site-header details[open]").forEach((d) => (d.open = false));
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && active.closest(".site-header .mega")) active.blur();
+    // Hide the mega menu after a click; it reopens once the pointer has left it
+    const mega = document.querySelector<HTMLElement>(".site-header .mega");
+    if (!mega || !mega.matches(":hover")) return;
+    mega.classList.add("is-closing");
+    const reopen = () => mega.classList.remove("is-closing");
+    mega.addEventListener("mouseleave", reopen, { once: true });
+    return () => mega.removeEventListener("mouseleave", reopen);
+  }, [pathname]);
+  return null;
+}

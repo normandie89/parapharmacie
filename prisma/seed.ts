@@ -28,17 +28,17 @@ async function main() {
   // Starter collections (edit or delete them from the admin panel).
   // Slugs match the old site's /product-category/{slug} so the redirects below keep the SEO.
   const collections = [
-    { slug: "appareil-tension", nameFr: "Tensiomètres", nameAr: "أجهزة قياس الضغط", descriptionFr: "Au bras, au poignet ou manuels", descriptionAr: "على الذراع أو المعصم أو يدوية" },
-    { slug: "stethoscope", nameFr: "Stéthoscopes", nameAr: "السماعات الطبية", descriptionFr: "Littmann, Spengler et Pinard", descriptionAr: "Littmann وSpengler وPinard" },
-    { slug: "pesage", nameFr: "Pesage", nameAr: "الموازين", descriptionFr: "Pèse-personnes et pèse-bébé", descriptionAr: "موازين الأشخاص وموازين الرضع" },
-    { slug: "chaise-roulante", nameFr: "Fauteuils roulants", nameAr: "الكراسي المتحركة", descriptionFr: "Manuels, pliables et électriques", descriptionAr: "يدوية، قابلة للطي وكهربائية" },
-    { slug: "matelas-anti-escarre", nameFr: "Matelas anti-escarres", nameAr: "المراتب المضادة لقرح الفراش", descriptionFr: "Matelas, lits médicaux et protections", descriptionAr: "مراتب، أسرّة طبية وواقيات" },
-    { slug: "ceinture-lombaire", nameFr: "Ceintures lombaires", nameAr: "أحزمة أسفل الظهر", descriptionFr: "Maintien et soutien du dos", descriptionAr: "تثبيت ودعم الظهر" },
-    { slug: "attelle-de-zimmer", nameFr: "Attelles et genouillères", nameAr: "الجبائر ودعامات الركبة", descriptionFr: "Genou, cheville et pied", descriptionAr: "الركبة والكاحل والقدم" },
-    { slug: "sabot-medical", nameFr: "Sabots médicaux", nameAr: "الأحذية الطبية", descriptionFr: "Sabots et chaussures de confort", descriptionAr: "أحذية طبية وأحذية مريحة" },
-    { slug: "otoscope", nameFr: "Otoscopes", nameAr: "مناظير الأذن", descriptionFr: "Fibre optique et vidéo", descriptionAr: "بالألياف البصرية وبالفيديو" },
-    { slug: "coussin-d-allaitement", nameFr: "Coussins d'allaitement", nameAr: "وسائد الرضاعة", descriptionFr: null, descriptionAr: null },
-    { slug: "oreiller-medical", nameFr: "Oreillers médicaux", nameAr: "الوسائد الطبية", descriptionFr: null, descriptionAr: null },
+    { slug: "appareil-tension", icon: "tension", nameFr: "Tensiomètres", nameAr: "أجهزة قياس الضغط", descriptionFr: "Au bras, au poignet ou manuels", descriptionAr: "على الذراع أو المعصم أو يدوية" },
+    { slug: "stethoscope", icon: "stethoscope", nameFr: "Stéthoscopes", nameAr: "السماعات الطبية", descriptionFr: "Littmann, Spengler et Pinard", descriptionAr: "Littmann وSpengler وPinard" },
+    { slug: "pesage", icon: "scale", nameFr: "Pesage", nameAr: "الموازين", descriptionFr: "Pèse-personnes et pèse-bébé", descriptionAr: "موازين الأشخاص وموازين الرضع" },
+    { slug: "chaise-roulante", icon: "wheelchair", nameFr: "Fauteuils roulants", nameAr: "الكراسي المتحركة", descriptionFr: "Manuels, pliables et électriques", descriptionAr: "يدوية، قابلة للطي وكهربائية" },
+    { slug: "matelas-anti-escarre", icon: "bed", nameFr: "Matelas anti-escarres", nameAr: "المراتب المضادة لقرح الفراش", descriptionFr: "Matelas, lits médicaux et protections", descriptionAr: "مراتب، أسرّة طبية وواقيات" },
+    { slug: "ceinture-lombaire", icon: "spine", nameFr: "Ceintures lombaires", nameAr: "أحزمة أسفل الظهر", descriptionFr: "Maintien et soutien du dos", descriptionAr: "تثبيت ودعم الظهر" },
+    { slug: "attelle-de-zimmer", icon: "knee", nameFr: "Attelles et genouillères", nameAr: "الجبائر ودعامات الركبة", descriptionFr: "Genou, cheville et pied", descriptionAr: "الركبة والكاحل والقدم" },
+    { slug: "sabot-medical", icon: "shoe", nameFr: "Sabots médicaux", nameAr: "الأحذية الطبية", descriptionFr: "Sabots et chaussures de confort", descriptionAr: "أحذية طبية وأحذية مريحة" },
+    { slug: "otoscope", icon: "ear", nameFr: "Otoscopes", nameAr: "مناظير الأذن", descriptionFr: "Fibre optique et vidéo", descriptionAr: "بالألياف البصرية وبالفيديو" },
+    { slug: "coussin-d-allaitement", icon: "baby", nameFr: "Coussins d'allaitement", nameAr: "وسائد الرضاعة", descriptionFr: null, descriptionAr: null },
+    { slug: "oreiller-medical", icon: "pillow", nameFr: "Oreillers médicaux", nameAr: "الوسائد الطبية", descriptionFr: null, descriptionAr: null },
   ];
   for (const [i, c] of collections.entries()) {
     await prisma.collection.upsert({
@@ -46,6 +46,90 @@ async function main() {
       update: {},
       create: { ...c, sortOrder: i },
     });
+    // Collections created before icons existed get their icon (never overrides a choice)
+    await prisma.collection.updateMany({ where: { slug: c.slug, icon: null }, data: { icon: c.icon } });
+  }
+
+  // Long text at the bottom of the Tensiomètres page (only if still empty)
+  await prisma.collection.updateMany({
+    where: { slug: "appareil-tension", contentFr: null },
+    data: {
+      contentFr: `## Bien choisir son tensiomètre
+
+Pour la maison, un tensiomètre électronique au bras est le plus simple à utiliser : il suffit d'enfiler le brassard et d'appuyer sur un bouton. Le modèle au poignet, plus compact, se glisse facilement dans un sac. Pour les cabinets médicaux, les tensiomètres manuels Spengler, le modèle mural à cadran et le holter tensionnel répondent à un usage professionnel.
+
+## La taille du brassard
+
+Vérifiez que la taille du brassard correspond à votre tour de bras : un brassard trop petit ou trop grand fausse la mesure. Le tour de bras se mesure au milieu du bras, entre l'épaule et le coude.
+
+## Bien prendre sa tension
+
+- Restez assis au calme 5 minutes avant la mesure
+- Posez le bras sur une table, à hauteur du cœur
+- Ne parlez pas et ne bougez pas pendant la mesure
+- Mesurez à la même heure chaque jour et notez les résultats
+
+Une question sur un modèle ? [Contactez-nous](/contact), nous vous aidons à choisir.`,
+      contentAr: `## كيف تختار جهاز قياس الضغط
+
+في المنزل، جهاز القياس الإلكتروني على الذراع هو الأسهل استعمالًا: يكفي وضع الكُم والضغط على زر. أما جهاز المعصم فهو أصغر حجمًا ويسهل حمله. وللعيادات الطبية، تناسب أجهزة Spengler اليدوية والنموذج الحائطي وجهاز هولتر الاستعمال المهني.
+
+## مقاس الكُم
+
+تأكد من أن مقاس الكُم يناسب محيط ذراعك: الكُم الصغير جدًا أو الكبير جدًا يعطي قياسًا غير دقيق. يُقاس محيط الذراع في وسطه، بين الكتف والمرفق.
+
+## كيف تقيس ضغطك بشكل صحيح
+
+- اجلس بهدوء 5 دقائق قبل القياس
+- ضع ذراعك على طاولة في مستوى القلب
+- لا تتكلم ولا تتحرك أثناء القياس
+- قِس في نفس الوقت كل يوم ودوّن النتائج
+
+سؤال عن نموذج؟ [اتصل بنا](/contact) وسنساعدك على الاختيار.`,
+    },
+  });
+
+  // Sample product, so the catalogue is not empty (only when the shop has no product at all)
+  if ((await prisma.product.count()) === 0) {
+    const omron = await prisma.brand.upsert({
+      where: { slug: "omron" },
+      update: {},
+      create: { name: "Omron", slug: "omron", featured: true },
+    });
+    await prisma.product.create({
+      data: {
+        slug: "tensiometre-brassard-omron-m3-comfort",
+        nameFr: "Tensiomètre brassard OMRON M3 Comfort",
+        nameAr: "جهاز قياس الضغط على الذراع OMRON M3 Comfort",
+        price: 899,
+        stock: 10,
+        status: "PUBLISHED",
+        featured: true,
+        isNew: true,
+        shortDescFr: "Tensiomètre électronique au bras pour un suivi simple et fiable de la tension à la maison.",
+        shortDescAr: "جهاز إلكتروني لقياس الضغط على الذراع لمتابعة بسيطة وموثوقة للضغط في المنزل.",
+        descriptionFr: `Le tensiomètre au bras OMRON M3 Comfort mesure la tension artérielle et le pouls en appuyant sur un seul bouton. Son brassard se met en place facilement et ses grands chiffres se lisent sans effort.
+
+## Pour qui ?
+- Les personnes qui suivent leur tension à la maison
+- Les aidants qui accompagnent un proche
+
+Avant de commander, vérifiez que la taille du brassard correspond à votre tour de bras.`,
+        descriptionAr: `يقيس جهاز OMRON M3 Comfort على الذراع ضغط الدم والنبض بضغطة زر واحدة. يوضع الكُم بسهولة وتُقرأ الأرقام الكبيرة دون عناء.
+
+## لمن؟
+- للأشخاص الذين يتابعون ضغطهم في المنزل
+- للمرافقين الذين يعتنون بأحد أقاربهم
+
+قبل الطلب، تأكد من أن مقاس الكُم يناسب محيط ذراعك.`,
+        howToUseFr: "Asseyez-vous au calme 5 minutes, posez le bras sur une table à hauteur du cœur, placez le brassard 2 cm au-dessus du pli du coude et appuyez sur le bouton. Ne parlez pas pendant la mesure.",
+        howToUseAr: "اجلس بهدوء 5 دقائق، ضع ذراعك على طاولة في مستوى القلب، ثبّت الكُم على بعد 2 سم فوق ثنية المرفق واضغط على الزر. لا تتكلم أثناء القياس.",
+        brandId: omron.id,
+        collections: { connect: [{ slug: "appareil-tension" }] },
+        images: { create: [{ url: "/demo/tensiometre.svg", sortOrder: 0 }] },
+      },
+    });
+    console.log("Sample product created: /tensiometre-brassard-omron-m3-comfort");
   }
 
   // Old WordPress addresses -> new ones (301). "*" keeps the end of the address.

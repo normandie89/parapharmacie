@@ -96,7 +96,9 @@ async function CollectionPage({
   if (!c) notFound();
   const name = localized(c, "name", locale);
   const description = localized(c, "description", locale);
+  const content = localized(c, "content", locale);
   return (
+    <>
     <CatalogueView
       locale={locale}
       t={t}
@@ -130,6 +132,12 @@ async function CollectionPage({
         </div>
       }
     />
+    {content && (
+      <section className="collection-content wrap">
+        <RichText text={content} locale={locale} />
+      </section>
+    )}
+    </>
   );
 }
 
