@@ -6,6 +6,7 @@ import { getBrands, getCollections, searchProducts, type ProductFilters, type So
 import { href } from "@/lib/routes";
 import { cn, localized } from "@/lib/utils";
 import { ProductGrid } from "./product-card";
+import { CollectionIcon } from "@/components/collection-icon";
 
 const SORTS: SortOption[] = ["featured", "newest", "price-asc", "price-desc", "name"];
 
@@ -65,6 +66,24 @@ export async function CatalogueView({
   return (
     <section className="catalogue section wrap">
       {header}
+
+      {roots.length > 0 && (
+        <nav className="collection-nav" aria-label={t.nav.collections}>
+          <Link href={href(locale, "/catalogue")} className={cn("collection-pill", !effective.collection && "selected")} aria-current={!effective.collection ? "page" : undefined}>
+            <span className="mega-icon"><CollectionIcon name="cross" size={18} /></span>
+            {t.nav.allProducts}
+          </Link>
+          {roots.map((c) => {
+            const active = effective.collection === c.slug || collections.some((s) => s.parentId === c.id && s.slug === effective.collection);
+            return (
+              <Link key={c.id} href={href(locale, `/${c.slug}`)} className={cn("collection-pill", active && "selected")} aria-current={active ? "page" : undefined}>
+                <span className="mega-icon"><CollectionIcon name={c.icon} size={18} /></span>
+                {localized(c, "name", locale)}
+              </Link>
+            );
+          })}
+        </nav>
+      )}
 
       {brands.length > 0 && (
         <nav className="brand-directory" aria-label={t.catalogue.byBrand}>
