@@ -468,18 +468,14 @@ a.tile:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgba(9
   .whatsapp-float:hover { transform: scale(1.08); }
 }
 
-/* Collection page: links to every collection, with their icons */
-.collection-nav { display: flex; gap: 8px; margin: 26px 0 6px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 92%, transparent); }
-.collection-nav::-webkit-scrollbar { display: none; }
-@media (min-width: 1024px) { .collection-nav { flex-wrap: wrap; overflow: visible; mask-image: none; } }
-.collection-pill { flex: none; display: inline-flex; align-items: center; gap: 9px; padding: 5px 15px 5px 5px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; transition: border-color .2s, transform .2s, background .2s; }
-[dir=rtl] .collection-pill { padding: 5px 5px 5px 15px; }
-[dir=rtl] .collection-nav { mask-image: linear-gradient(270deg, #000 92%, transparent); }
-@media (min-width: 1024px) { [dir=rtl] .collection-nav { mask-image: none; } }
-.collection-pill .mega-icon { width: 32px; height: 34px; border-radius: 999px 999px 8px 8px; padding-top: 2px; }
-.collection-pill:hover { border-color: var(--ink); transform: translateY(-1px); }
+/* Collection page: one icon per collection (name in a tooltip) */
+.collection-nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 8px; }
+.collection-pill { position: relative; flex: none; width: 50px; height: 50px; display: grid; place-items: center; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--accent-dark); transition: background .2s, color .2s, border-color .2s, transform .2s; }
+.collection-pill:hover { border-color: var(--ink); color: var(--ink); transform: translateY(-2px); }
 .collection-pill.selected { background: var(--ink); border-color: var(--ink); color: #fff; }
-.collection-pill.selected .mega-icon { background: var(--accent); color: #fff; }
+.collection-pill[data-tip]::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translate(-50%, 4px); padding: 6px 10px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s, transform .15s; z-index: 5; }
+.collection-pill:hover::after, .collection-pill:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+@media (hover: none) { .collection-pill[data-tip]::after { display: none; } }
 
 /* Price on request */
 .product-price .price.on-request { font-size: 14px; font-weight: 600; color: var(--ink-soft); }

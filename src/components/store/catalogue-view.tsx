@@ -69,16 +69,14 @@ export async function CatalogueView({
 
       {roots.length > 0 && (
         <nav className="collection-nav" aria-label={t.nav.collections}>
-          <Link href={href(locale, "/catalogue")} className={cn("collection-pill", !effective.collection && "selected")} aria-current={!effective.collection ? "page" : undefined}>
-            <span className="mega-icon"><CollectionIcon name="cross" size={18} /></span>
-            {t.nav.allProducts}
+          <Link href={href(locale, "/catalogue")} className={cn("collection-pill", !effective.collection && "selected")} aria-current={!effective.collection ? "page" : undefined} aria-label={t.nav.allProducts} data-tip={t.nav.allProducts}>
+            <CollectionIcon name="cross" size={22} />
           </Link>
           {roots.map((c) => {
             const active = effective.collection === c.slug || collections.some((s) => s.parentId === c.id && s.slug === effective.collection);
             return (
-              <Link key={c.id} href={href(locale, `/${c.slug}`)} className={cn("collection-pill", active && "selected")} aria-current={active ? "page" : undefined}>
-                <span className="mega-icon"><CollectionIcon name={c.icon} size={18} /></span>
-                {localized(c, "name", locale)}
+              <Link key={c.id} href={href(locale, `/${c.slug}`)} className={cn("collection-pill", active && "selected")} aria-current={active ? "page" : undefined} aria-label={localized(c, "name", locale)} data-tip={localized(c, "name", locale)}>
+                <CollectionIcon name={c.icon} size={22} />
               </Link>
             );
           })}
