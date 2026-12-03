@@ -1,3 +1,4 @@
+import { LogoMark } from "@/components/store/logo-mark";
 import Link from "next/link";
 import { StoreIcon } from "@/components/store/icons";
 import { Suspense } from "react";
@@ -40,7 +41,7 @@ export function Header({ locale, t, menu = [] }: { locale: Locale; t: Dictionary
       <header className="site-header">
         <div className="wrap relative">
           <Link href={href(locale, "/")} className="brand-home" aria-label={t.meta.siteName}>
-            <span className="mark">+</span>
+            <LogoMark className="mark" />
             <span className="name">{t.meta.siteName}</span>
           </Link>
           <nav className="main-nav" aria-label="Navigation principale">

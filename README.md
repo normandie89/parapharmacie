@@ -111,4 +111,4 @@ Les sources sont dans le fichier Figma « Pharmacie Para — Icônes & favicon �
 https://www.figma.com/design/ZDb25lK9Ow5yjebikkdH5n
 
 - Composants `icon/<clé>` (24×24, trait 1.6 px) → `src/lib/collection-icons.ts` (la clé est celle choisie dans Admin → Collections → Icône).
-- Composant `favicon` (512×512) → `src/app/icon.svg`, `src/app/favicon.ico` (16/32/48) et `src/app/apple-icon.png` (180).
+- Composant `favicon/A — étoile marocaine (retenu)` (512×512, aussi le logo du header : `src/components/store/logo-mark.tsx`) → `src/app/icon.svg`, `src/app/favicon.ico` (16/32/48) et `src/app/apple-icon.png` (180).
