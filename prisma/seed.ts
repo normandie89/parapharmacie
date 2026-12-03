@@ -4,22 +4,25 @@ import bcrypt from "bcryptjs";
 const prisma = new PrismaClient();
 
 async function main() {
-  const email = process.env.SEED_ADMIN_EMAIL ?? "admin@example.com";
-  const password = process.env.SEED_ADMIN_PASSWORD ?? "admin1234";
-  const online = Boolean(process.env.VERCEL);
+  // Admin account. Without SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD, "admin" / "admin" is created,
+  // but only while the site has no admin account at all (it never overwrites an existing one).
+  // Change this password from the back-office (Utilisateurs) before going public.
+  const email = (process.env.SEED_ADMIN_EMAIL || "admin").toLowerCase();
+  const password = process.env.SEED_ADMIN_PASSWORD || "admin";
+  const custom = Boolean(process.env.SEED_ADMIN_EMAIL && process.env.SEED_ADMIN_PASSWORD);
 
-  if (online && !process.env.SEED_ADMIN_PASSWORD) {
-    console.warn("SEED_ADMIN_PASSWORD is not set: no admin account created (set it in Vercel and redeploy).");
-  } else await prisma.adminUser.upsert({
-    where: { email },
-    update: {},
-    create: {
-      name: "Administrateur",
-      email,
-      passwordHash: await bcrypt.hash(password, 10),
-      role: "SUPER_ADMIN",
-    },
-  });
+  if (custom || (await prisma.adminUser.count()) === 0) {
+    await prisma.adminUser.upsert({
+      where: { email },
+      update: {},
+      create: {
+        name: "Administrateur",
+        email,
+        passwordHash: await bcrypt.hash(password, 10),
+        role: "SUPER_ADMIN",
+      },
+    });
+  }
   console.log(`Admin account: ${email}`);
 
   // Starter collections (edit or delete them from the admin panel).

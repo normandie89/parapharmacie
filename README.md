@@ -99,7 +99,7 @@ npm start
 2. Storage tab: create a **Postgres** database (Neon) and a **Blob** store, and connect both to the project.
    They add `DATABASE_URL` and `BLOB_READ_WRITE_TOKEN` automatically.
 3. Settings → Environment Variables: `AUTH_SECRET` (long random string), `SITE_URL` (e.g. `https://your-project.vercel.app`),
-   `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`.
+   optionally `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` (without them, the first deploy creates `admin` / `admin`: change it in Utilisateurs).
 4. Deploy. The `vercel-build` script applies the database migrations, creates the admin account and starter data, then builds.
 
 Uploaded images go to Vercel Blob when `BLOB_READ_WRITE_TOKEN` is set (Vercel has no permanent disk).
