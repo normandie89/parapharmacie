@@ -87,6 +87,7 @@ model Product {
   sku               String?       @unique
   price             Decimal       @db.Decimal(10, 2) // MAD
   salePrice         Decimal?      @db.Decimal(10, 2) // MAD, optional promo price
+  priceOnRequest    Boolean       @default(false) // no price shown: "Demander le prix" button instead of "Ajouter au panier"
   stock             Int           @default(0)
   lowStockThreshold Int           @default(5)
   volume            String? // e.g. "50 ml", "200 g"

@@ -97,7 +97,9 @@ export default async function ProductsPage({ searchParams }: PageProps<"/admin/p
               </Td>
               <Td className="text-slate-600">{p.brand?.name ?? "—"}</Td>
               <Td className="whitespace-nowrap">
-                {p.salePrice ? (
+                {p.priceOnRequest ? (
+                  <Badge tone="outline">Sur demande</Badge>
+                ) : p.salePrice ? (
                   <>
                     <span className="font-medium text-red-600">{formatPrice(p.salePrice)}</span>{" "}
                     <span className="text-xs text-slate-400 line-through">{formatPrice(p.price)}</span>

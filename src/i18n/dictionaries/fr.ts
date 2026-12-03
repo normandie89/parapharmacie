@@ -70,6 +70,13 @@ const fr = {
   product: {
     back: "← Revenir au catalogue",
     addToCart: "Ajouter au panier",
+    priceOnRequest: "Prix sur demande",
+    askPrice: "Demander le prix",
+    askPriceText: "Laissez votre nom et votre numéro : nous vous rappelons rapidement avec le prix et la disponibilité.",
+    askPriceWhatsapp: "Demander sur WhatsApp",
+    askPriceMessage: "Bonjour, je souhaite connaître le prix de : {name}",
+    askPriceNote: "Précision (optionnel)",
+    askPriceSent: "Merci ! Nous vous rappelons très vite avec le prix.",
     added: "Ajouté au panier",
     viewCart: "Voir le panier",
     outOfStock: "Rupture de stock",

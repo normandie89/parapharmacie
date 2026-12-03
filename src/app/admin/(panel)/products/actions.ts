@@ -27,9 +27,10 @@ export async function saveProduct(_prev: ActionState, fd: FormData): Promise<Act
   if (slugError) return { error: slugError };
   const oldSlug = id ? (await db.product.findUnique({ where: { id }, select: { slug: true } }))?.slug : null;
 
-  const p = price(fd, "price");
+  const priceOnRequest = bool(fd, "priceOnRequest");
+  const p = price(fd, "price") ?? (priceOnRequest ? 0 : null);
   const sale = price(fd, "salePrice");
-  if (p === null || Number.isNaN(p)) return { error: "Prix invalide." };
+  if (p === null || Number.isNaN(p)) return { error: "Prix invalide (ou cochez « Prix sur demande »)." };
   if (Number.isNaN(sale)) return { error: "Prix promo invalide." };
   if (sale !== null && sale >= p) return { error: "Le prix promo doit être inférieur au prix normal." };
 
@@ -55,6 +56,7 @@ export async function saveProduct(_prev: ActionState, fd: FormData): Promise<Act
     brandId: optStr(fd, "brandId"),
     price: p,
     salePrice: sale,
+    priceOnRequest,
     stock: Math.max(0, int(fd, "stock")),
     lowStockThreshold: Math.max(0, int(fd, "lowStockThreshold", 5)),
     volume: optStr(fd, "volume"),

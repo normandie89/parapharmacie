@@ -71,6 +71,13 @@ const ar: Dictionary = {
   product: {
     back: "→ العودة إلى المنتجات",
     addToCart: "أضف إلى السلة",
+    priceOnRequest: "السعر عند الطلب",
+    askPrice: "اطلب السعر",
+    askPriceText: "اترك اسمك ورقم هاتفك: سنتصل بك بسرعة لإخبارك بالسعر والتوفر.",
+    askPriceWhatsapp: "اسأل عبر واتساب",
+    askPriceMessage: "مرحبا، أود معرفة سعر: {name}",
+    askPriceNote: "ملاحظة (اختياري)",
+    askPriceSent: "شكرا! سنتصل بك قريبا جدا لإخبارك بالسعر.",
     added: "تمت الإضافة إلى السلة",
     viewCart: "عرض السلة",
     outOfStock: "غير متوفر",

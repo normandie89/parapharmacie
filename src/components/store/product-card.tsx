@@ -15,7 +15,7 @@ export function ProductCard({ product, locale, t }: { product: ProductCardData; 
       <Link href={url} className="product-image">
         {product.volume && <span className="image-tag">{product.volume}</span>}
         {!product.volume && product.isNew && <span className="image-tag new">{t.product.new}</span>}
-        {product.salePrice && (
+        {product.salePrice && !product.priceOnRequest && (
           <span className="image-tag sale">-{Math.round((1 - product.salePrice / product.price) * 100)}%</span>
         )}
         {product.image ? (
@@ -25,7 +25,7 @@ export function ProductCard({ product, locale, t }: { product: ProductCardData; 
           <span className="text-5xl text-slate-300">+</span>
         )}
         <span className="image-arrow" aria-hidden>↗</span>
-        {product.stock === 0 && <span className="sold-out">{t.product.outOfStock}</span>}
+        {product.stock === 0 && !product.priceOnRequest && <span className="sold-out">{t.product.outOfStock}</span>}
       </Link>
       <div className="card-copy">
         {product.brand && (
@@ -35,6 +35,12 @@ export function ProductCard({ product, locale, t }: { product: ProductCardData; 
         )}
         <h3><Link href={url}>{name}</Link></h3>
         {product.volume && <p className="product-meta">{product.volume}</p>}
+        {product.priceOnRequest ? (
+          <div className="product-price">
+            <span className="price on-request">{t.product.priceOnRequest}</span>
+            <Link href={`${url}#prix`} className="ask-price">{t.product.askPrice}</Link>
+          </div>
+        ) : (
         <div className="product-price">
           <span className={product.salePrice ? "price sale" : "price"}>
             {formatPrice(price, locale)}
@@ -53,6 +59,7 @@ export function ProductCard({ product, locale, t }: { product: ProductCardData; 
             }}
           />
         </div>
+        )}
       </div>
     </article>
   );

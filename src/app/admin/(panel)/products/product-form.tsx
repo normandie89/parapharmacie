@@ -91,7 +91,18 @@ export function ProductForm({
           </FormSection>
 
           <FormSection title="Prix & stock">
-            <TextField label="Prix (MAD)" name="price" inputMode="decimal" required defaultValue={product ? toNumber(product.price) : ""} />
+            <Checkbox
+              name="priceOnRequest"
+              label="Prix sur demande (pas de prix affiché : bouton « Demander le prix »)"
+              defaultChecked={product?.priceOnRequest}
+            />
+            <TextField
+              label="Prix (MAD)"
+              name="price"
+              inputMode="decimal"
+              defaultValue={product && !(product.priceOnRequest && toNumber(product.price) === 0) ? toNumber(product.price) : ""}
+              hint="Obligatoire, sauf si « Prix sur demande » est coché."
+            />
             <TextField
               label="Prix promo (MAD)"
               name="salePrice"

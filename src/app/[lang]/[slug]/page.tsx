@@ -11,6 +11,9 @@ import { formatPrice, localized } from "@/lib/utils";
 import { CatalogueView, GridSkeleton, parseFilters } from "@/components/store/catalogue-view";
 import { ProductRail } from "@/components/store/product-card";
 import { BuyLine, ProductGallery } from "@/components/store/product-detail";
+import { PriceRequest } from "@/components/store/price-request";
+import { site } from "@/config/site";
+import { siteUrl } from "@/lib/seo";
 import { RichText } from "@/components/store/rich-text";
 import { PageBlocks } from "@/components/store/page-blocks";
 import { StoreIcon } from "@/components/store/icons";
@@ -160,12 +163,14 @@ async function ProductPage({ slug, locale, t }: { slug: string; locale: Locale; 
     description: shortDesc || undefined,
     sku: p.sku ?? undefined,
     brand: p.brand ? { "@type": "Brand", name: p.brand.name } : undefined,
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "MAD",
-      price: price.toFixed(2),
-      availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-    },
+    offers: p.priceOnRequest
+      ? undefined
+      : {
+          "@type": "Offer",
+          priceCurrency: "MAD",
+          price: price.toFixed(2),
+          availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+        },
   };
 
   return (
@@ -200,7 +205,7 @@ async function ProductPage({ slug, locale, t }: { slug: string; locale: Locale; 
           </h1>
           <p className="detail-reference">
             {p.sku && <>{p.sku} · </>}
-            {p.stock > 0 ? (
+            {p.priceOnRequest ? null : p.stock > 0 ? (
               <span className="stock-ok inline-flex items-center gap-1.5">
                 <StoreIcon name="check" size={16} /> {p.stock <= p.lowStockThreshold ? t.product.lowStock.replace("{n}", String(p.stock)) : t.product.inStock}
               </span>
@@ -208,16 +213,40 @@ async function ProductPage({ slug, locale, t }: { slug: string; locale: Locale; 
               <span className="stock-ko">{t.product.outOfStock}</span>
             )}
           </p>
-          <p className={p.salePrice ? "detail-price sale" : "detail-price"}>
-            {formatPrice(price, locale)}
-            {p.salePrice && <del>{formatPrice(p.price, locale)}</del>}
-          </p>
+          {p.priceOnRequest ? (
+            <p className="detail-price on-request">{t.product.priceOnRequest}</p>
+          ) : (
+            <p className={p.salePrice ? "detail-price sale" : "detail-price"}>
+              {formatPrice(price, locale)}
+              {p.salePrice && <del>{formatPrice(p.price, locale)}</del>}
+            </p>
+          )}
           {shortDesc && <p className="detail-short">{shortDesc}</p>}
-          <BuyLine
-            item={{ productId: p.id, slug: p.slug, nameFr: p.nameFr, nameAr: p.nameAr, price, image: p.image, maxQuantity: p.stock }}
-            labels={{ add: t.product.addToCart, outOfStock: t.product.outOfStock, quantity: t.product.quantity }}
-          />
-          <p className="muted mt-4">{t.product.codNote}</p>
+          {p.priceOnRequest ? (
+            <PriceRequest
+              locale={locale}
+              product={`${p.nameFr}${p.sku ? ` (réf. ${p.sku})` : ""} — ${siteUrl()}/${p.slug}`}
+              whatsappHref={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`${t.product.askPriceMessage.replace("{name}", name)}\n${siteUrl()}${href(locale, `/${p.slug}`)}`)}`}
+              labels={{
+                askPrice: t.product.askPrice,
+                askPriceText: t.product.askPriceText,
+                askPriceWhatsapp: t.product.askPriceWhatsapp,
+                askPriceNote: t.product.askPriceNote,
+                askPriceSent: t.product.askPriceSent,
+                name: t.contact.name,
+                phone: t.contact.phone,
+                submitting: t.contact.submitting,
+              }}
+            />
+          ) : (
+            <>
+              <BuyLine
+                item={{ productId: p.id, slug: p.slug, nameFr: p.nameFr, nameAr: p.nameAr, price, image: p.image, maxQuantity: p.stock }}
+                labels={{ add: t.product.addToCart, outOfStock: t.product.outOfStock, quantity: t.product.quantity }}
+              />
+              <p className="muted mt-4">{t.product.codNote}</p>
+            </>
+          )}
           <Link className="detail-advice" href={href(locale, "/contact")}>
             {t.product.advice}
             <span>{t.product.adviceCta}</span>

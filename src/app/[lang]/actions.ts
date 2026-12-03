@@ -56,7 +56,7 @@ export async function placeOrder(_prev: StoreFormState, fd: FormData): Promise<S
 
   // Prices and stock always come from the database, never from the browser
   const products = await db.product.findMany({
-    where: { id: { in: cart.map((c) => c.productId) }, status: "PUBLISHED" },
+    where: { id: { in: cart.map((c) => c.productId) }, status: "PUBLISHED", priceOnRequest: false },
     select: { id: true, nameFr: true, price: true, salePrice: true, stock: true },
   });
   const lines = cart.map((c) => ({ ...c, product: products.find((p) => p.id === c.productId) }));
@@ -118,10 +118,13 @@ export async function submitContact(_prev: StoreFormState, fd: FormData): Promis
 
   const name = String(fd.get("name") ?? "").trim().slice(0, 120);
   const phone = normalizeMoroccanPhone(String(fd.get("phone") ?? ""));
-  const message = String(fd.get("message") ?? "").trim().slice(0, 3000);
+  const product = String(fd.get("product") ?? "").trim().slice(0, 300);
+  const typed = String(fd.get("message") ?? "").trim().slice(0, 3000);
+  // Price request from a product page: the product is part of the message
+  const message = product ? `Demande de prix : ${product}${typed ? `\n\n${typed}` : ""}` : typed;
   const emailRaw = String(fd.get("email") ?? "").trim();
   const email = z.email().safeParse(emailRaw).success ? emailRaw : null;
-  const type = fd.get("type") === "PRODUCT_REQUEST" ? "PRODUCT_REQUEST" : "CONTACT";
+  const type = product || fd.get("type") === "PRODUCT_REQUEST" ? "PRODUCT_REQUEST" : "CONTACT";
 
   const fieldErrors: NonNullable<Extract<StoreFormState, { ok: false }>["fieldErrors"]> = {};
   if (!name) fieldErrors.name = t.errors.required;
