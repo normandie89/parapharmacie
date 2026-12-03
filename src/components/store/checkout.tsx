@@ -1,5 +1,6 @@
 "use client";
 
+import { StoreIcon } from "@/components/store/icons";
 import Link from "next/link";
 import { startTransition, useActionState, useEffect } from "react";
 import { useCart } from "./cart";
@@ -21,7 +22,7 @@ export function CartAndCheckout({ locale, t }: { locale: Locale; t: Pick<Diction
   if (success) {
     return (
       <div className="checkout-box mx-auto max-w-lg text-center">
-        <p className="text-5xl">✓</p>
+        <StoreIcon name="check" size={56} className="mx-auto mb-2" />
         <h2 className="text-2xl font-bold">{t.cart.successTitle}</h2>
         <p className="muted">{t.cart.successText.replace("{number}", String(success.orderNumber))}</p>
         <Link href={href(locale, "/")} className="button primary mx-auto">{t.cart.backHome}</Link>

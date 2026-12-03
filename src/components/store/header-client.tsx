@@ -1,5 +1,6 @@
 "use client";
 
+import { StoreIcon } from "@/components/store/icons";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -11,7 +12,7 @@ export function CartLink({ locale, label }: { locale: Locale; label: string }) {
   const { count, ready } = useCart();
   return (
     <Link href={href(locale, "/panier")} className="cart-button" aria-label={label}>
-      <span aria-hidden>🛍</span>
+      <StoreIcon name="bag" />
       <span className="label">{label}</span>
       <span className="count">{ready ? count : 0}</span>
     </Link>
@@ -44,7 +45,7 @@ export function CartToast({ locale, labels }: { locale: Locale; labels: { added:
   if (!visible || !lastAdded) return null;
   return (
     <div className="toast" role="status">
-      <span>✓ {labels.added}</span>
+      <span className="inline-flex items-center gap-2"><StoreIcon name="check" /> {labels.added}</span>
       <Link href={href(locale, "/panier")}>{labels.viewCart}</Link>
     </div>
   );

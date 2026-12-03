@@ -6,4 +6,5 @@ export const TAGS = {
   brands: "brands",
   blog: "blog",
   settings: "settings",
+  pages: "pages",
 } as const;

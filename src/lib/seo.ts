@@ -52,12 +52,13 @@ function xmlEscape(s: string) {
 export async function buildAutoSitemap() {
   "use cache";
   cacheLife("hours");
-  cacheTag(TAGS.products, TAGS.collections, TAGS.blog, TAGS.settings);
+  cacheTag(TAGS.products, TAGS.collections, TAGS.blog, TAGS.settings, TAGS.pages);
   const base = siteUrl();
-  const [products, collections, posts, settings] = await Promise.all([
+  const [products, collections, posts, customPages, settings] = await Promise.all([
     db.product.findMany({ where: { status: "PUBLISHED" }, select: { slug: true, updatedAt: true } }),
     db.collection.findMany({ where: { active: true }, select: { slug: true, updatedAt: true } }),
     db.blogPost.findMany({ where: { status: "PUBLISHED", publishedAt: { lte: new Date() } }, select: { slug: true, updatedAt: true } }),
+    db.page.findMany({ where: { status: "PUBLISHED" }, select: { slug: true, updatedAt: true } }),
     getSettings(),
   ]);
 
@@ -69,6 +70,7 @@ export async function buildAutoSitemap() {
     { path: "/marques", priority: "0.6" },
     { path: "/blog", priority: "0.6" },
     ...posts.map((p) => ({ path: `/blog/${p.slug}`, lastmod: p.updatedAt, priority: "0.5" })),
+    ...customPages.map((p) => ({ path: `/${p.slug}`, lastmod: p.updatedAt, priority: "0.5" })),
     { path: "/contact", priority: "0.4" },
   ];
 

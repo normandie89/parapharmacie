@@ -19,21 +19,43 @@ async function main() {
   });
   console.log(`Admin account: ${email}`);
 
-  // Starter collections (edit or delete them from the admin panel)
+  // Starter collections (edit or delete them from the admin panel).
+  // Slugs match the old site's /product-category/{slug} so the redirects below keep the SEO.
   const collections = [
-    { slug: "visage", nameFr: "Visage", nameAr: "الوجه" },
-    { slug: "corps", nameFr: "Corps", nameAr: "الجسم" },
-    { slug: "cheveux", nameFr: "Cheveux", nameAr: "الشعر" },
-    { slug: "solaires", nameFr: "Solaires", nameAr: "واقيات الشمس" },
-    { slug: "bebe-maman", nameFr: "Bébé & Maman", nameAr: "الأم والطفل" },
-    { slug: "hygiene", nameFr: "Hygiène", nameAr: "النظافة" },
-    { slug: "complements", nameFr: "Compléments alimentaires", nameAr: "المكملات الغذائية" },
+    { slug: "appareil-tension", nameFr: "Tensiomètres", nameAr: "أجهزة قياس الضغط", descriptionFr: "Au bras, au poignet ou manuels", descriptionAr: "على الذراع أو المعصم أو يدوية" },
+    { slug: "stethoscope", nameFr: "Stéthoscopes", nameAr: "السماعات الطبية", descriptionFr: "Littmann, Spengler et Pinard", descriptionAr: "Littmann وSpengler وPinard" },
+    { slug: "pesage", nameFr: "Pesage", nameAr: "الموازين", descriptionFr: "Pèse-personnes et pèse-bébé", descriptionAr: "موازين الأشخاص وموازين الرضع" },
+    { slug: "chaise-roulante", nameFr: "Fauteuils roulants", nameAr: "الكراسي المتحركة", descriptionFr: "Manuels, pliables et électriques", descriptionAr: "يدوية، قابلة للطي وكهربائية" },
+    { slug: "matelas-anti-escarre", nameFr: "Matelas anti-escarres", nameAr: "المراتب المضادة لقرح الفراش", descriptionFr: "Matelas, lits médicaux et protections", descriptionAr: "مراتب، أسرّة طبية وواقيات" },
+    { slug: "ceinture-lombaire", nameFr: "Ceintures lombaires", nameAr: "أحزمة أسفل الظهر", descriptionFr: "Maintien et soutien du dos", descriptionAr: "تثبيت ودعم الظهر" },
+    { slug: "attelle-de-zimmer", nameFr: "Attelles et genouillères", nameAr: "الجبائر ودعامات الركبة", descriptionFr: "Genou, cheville et pied", descriptionAr: "الركبة والكاحل والقدم" },
+    { slug: "sabot-medical", nameFr: "Sabots médicaux", nameAr: "الأحذية الطبية", descriptionFr: "Sabots et chaussures de confort", descriptionAr: "أحذية طبية وأحذية مريحة" },
+    { slug: "otoscope", nameFr: "Otoscopes", nameAr: "مناظير الأذن", descriptionFr: "Fibre optique et vidéo", descriptionAr: "بالألياف البصرية وبالفيديو" },
+    { slug: "coussin-d-allaitement", nameFr: "Coussins d'allaitement", nameAr: "وسائد الرضاعة", descriptionFr: null, descriptionAr: null },
+    { slug: "oreiller-medical", nameFr: "Oreillers médicaux", nameAr: "الوسائد الطبية", descriptionFr: null, descriptionAr: null },
   ];
   for (const [i, c] of collections.entries()) {
     await prisma.collection.upsert({
       where: { slug: c.slug },
       update: {},
-      create: { ...c, sortOrder: i, showOnHome: i < 3 },
+      create: { ...c, sortOrder: i },
+    });
+  }
+
+  // Old WordPress addresses -> new ones (301). "*" keeps the end of the address.
+  const redirects = [
+    { fromPath: "/product-category/*", toPath: "/*" },
+    { fromPath: "/product/*", toPath: "/*" },
+    { fromPath: "/shop", toPath: "/catalogue" },
+    { fromPath: "/boutique", toPath: "/catalogue" },
+    { fromPath: "/cart", toPath: "/panier" },
+    { fromPath: "/my-account", toPath: "/" },
+  ];
+  for (const r of redirects) {
+    await prisma.redirect.upsert({
+      where: { fromPath: r.fromPath },
+      update: {},
+      create: { ...r, permanent: true, note: "Ancien site (WordPress)" },
     });
   }
 

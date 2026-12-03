@@ -24,7 +24,7 @@ export default async function ContactPage() {
           <div className="mt-10 grid gap-2 text-white/80">
             <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="text-2xl font-bold text-white" dir="ltr">{site.phone}</a>
             <a href={`mailto:${site.email}`}>{site.email}</a>
-            <p>{site.hours}</p>
+            {site.hours && <p>{site.hours}</p>}
             <p>{site.address}</p>
           </div>
         </div>

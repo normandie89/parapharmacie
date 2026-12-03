@@ -24,7 +24,7 @@ export default async function BrandsPage() {
               <Td className="w-14"><Thumb src={b.logo} /></Td>
               <Td>
                 <Link href={`/admin/brands/${b.id}`} className="font-medium hover:underline">{b.name}</Link>
-                {b.featured && <span className="ms-1" title="Mise en avant">⭐</span>}
+                {b.featured && <span className="ms-2 rounded border border-black px-1 text-[10px] font-semibold uppercase" title="Mise en avant">Mise en avant</span>}
               </Td>
               <Td>{b._count.products}</Td>
               <Td>{b.active ? <Badge tone="green">Visible</Badge> : <Badge>Masquée</Badge>}</Td>

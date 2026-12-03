@@ -5,17 +5,19 @@ import type { Metadata } from "next";
 import { getI18n } from "@/i18n/current";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/fr";
-import { getCollection, getProduct, resolveSlug } from "@/lib/store";
+import { getCollection, getPage, getProduct, resolveSlug } from "@/lib/store";
 import { href } from "@/lib/routes";
 import { formatPrice, localized } from "@/lib/utils";
 import { CatalogueView, GridSkeleton, parseFilters } from "@/components/store/catalogue-view";
 import { ProductRail } from "@/components/store/product-card";
 import { BuyLine, ProductGallery } from "@/components/store/product-detail";
 import { RichText } from "@/components/store/rich-text";
+import { PageBlocks } from "@/components/store/page-blocks";
+import { StoreIcon } from "@/components/store/icons";
 
 type Props = PageProps<"/[lang]/[slug]">;
 
-// x.com/{slug}: a collection page or a product page
+// x.com/{slug}: a collection, a product or a custom page (page builder)
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const { locale } = await getI18n();
@@ -41,6 +43,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       openGraph: p.image ? { images: [p.image] } : undefined,
     };
   }
+  if (kind === "page") {
+    const page = (await getPage(slug))!;
+    const title = localized(page, "title", locale);
+    const firstImage = page.blocks.find((b) => "image" in b && b.image) as { image: string } | undefined;
+    return {
+      title: (locale === "fr" && page.metaTitle) || title,
+      description: (locale === "fr" && page.metaDescription) || undefined,
+      alternates: { canonical: href(locale, `/${slug}`), languages },
+      openGraph: firstImage ? { images: [firstImage.image] } : undefined,
+    };
+  }
   return {};
 }
 
@@ -58,6 +71,11 @@ async function SlugContent({ params, searchParams }: Props) {
   const kind = await resolveSlug(slug);
   if (kind === "collection") return <CollectionPage slug={slug} locale={locale} t={t} searchParams={await searchParams} />;
   if (kind === "product") return <ProductPage slug={slug} locale={locale} t={t} />;
+  if (kind === "page") {
+    const page = await getPage(slug);
+    if (!page) notFound();
+    return <PageBlocks blocks={page.blocks} locale={locale} t={t} title={localized(page, "title", locale)} />;
+  }
   notFound();
 }
 
@@ -175,8 +193,8 @@ async function ProductPage({ slug, locale, t }: { slug: string; locale: Locale; 
           <p className="detail-reference">
             {p.sku && <>{p.sku} · </>}
             {p.stock > 0 ? (
-              <span className="stock-ok">
-                ✓ {p.stock <= p.lowStockThreshold ? t.product.lowStock.replace("{n}", String(p.stock)) : t.product.inStock}
+              <span className="stock-ok inline-flex items-center gap-1.5">
+                <StoreIcon name="check" size={16} /> {p.stock <= p.lowStockThreshold ? t.product.lowStock.replace("{n}", String(p.stock)) : t.product.inStock}
               </span>
             ) : (
               <span className="stock-ko">{t.product.outOfStock}</span>
@@ -250,13 +268,13 @@ async function ProductPage({ slug, locale, t }: { slug: string; locale: Locale; 
           {description && (
             <div className="prose-block">
               <h3>{t.product.description}</h3>
-              <RichText text={description} />
+              <RichText text={description} locale={locale} />
             </div>
           )}
           {howToUse && (
             <div className="prose-block">
               <h3>{t.product.howToUse}</h3>
-              <RichText text={howToUse} />
+              <RichText text={howToUse} locale={locale} />
             </div>
           )}
           {p.ingredients && (

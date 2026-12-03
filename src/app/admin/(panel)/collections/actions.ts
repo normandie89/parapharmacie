@@ -7,6 +7,7 @@ import { requireAdmin } from "@/lib/auth";
 import { bool, int, isUniqueError, optStr, str } from "@/lib/form";
 import { imageFromForm, UploadError } from "@/lib/storage";
 import { checkRootSlug } from "@/lib/slugs";
+import { recordSlugChange } from "@/lib/redirects";
 import { slugify } from "@/lib/utils";
 import { TAGS } from "@/lib/cache-tags";
 import type { ActionState } from "@/components/admin/action-form";
@@ -24,7 +25,7 @@ export async function saveCollection(_prev: ActionState, fd: FormData): Promise<
   const parentId = optStr(fd, "parentId");
   if (id && parentId === id) return { error: "Une collection ne peut pas être son propre parent." };
 
-  const current = id ? await db.collection.findUnique({ where: { id }, select: { image: true } }) : null;
+  const current = id ? await db.collection.findUnique({ where: { id }, select: { image: true, slug: true } }) : null;
   let image: string | null;
   try {
     image = await imageFromForm(fd, "image", current?.image ?? null);
@@ -61,6 +62,7 @@ export async function saveCollection(_prev: ActionState, fd: FormData): Promise<
     if (isUniqueError(e)) return { error: "Ce slug est déjà utilisé." };
     throw e;
   }
+  await recordSlugChange(current?.slug, slug);
   updateTag(TAGS.collections);
   updateTag(TAGS.products);
   redirect(`/admin/collections/${collectionId}?saved=1`);

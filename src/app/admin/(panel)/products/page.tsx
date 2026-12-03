@@ -111,7 +111,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/admin/p
               </Td>
               <Td>
                 <Badge tone={PRODUCT_STATUS[p.status].tone}>{PRODUCT_STATUS[p.status].label}</Badge>
-                {p.featured && <span className="ms-1" title="À la une">⭐</span>}
+                {p.featured && <span className="ms-2 rounded border border-black px-1 text-[10px] font-semibold uppercase" title="À la une">À la une</span>}
               </Td>
             </tr>
           ))}

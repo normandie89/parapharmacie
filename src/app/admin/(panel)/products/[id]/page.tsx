@@ -48,7 +48,7 @@ export default async function EditProductPage({ params, searchParams }: PageProp
       />
       {saved && (
         <div className="mb-4 rounded-lg border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-brand-800">
-          Produit enregistré ✓
+          Produit enregistré.
         </div>
       )}
       <ProductForm key={product.updatedAt.toISOString()} product={product} brands={brands} collections={collections} />

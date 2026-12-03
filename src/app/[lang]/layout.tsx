@@ -4,7 +4,7 @@ import { lang } from "next/root-params";
 import { Inter, Noto_Sans_Arabic } from "next/font/google";
 import { dir, isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { getCollections } from "@/lib/store";
+import { getCollections, getFooterPages } from "@/lib/store";
 import { siteUrl } from "@/lib/seo";
 import { localized } from "@/lib/utils";
 import { site } from "@/config/site";
@@ -38,6 +38,7 @@ export default async function StoreLayout({ children }: LayoutProps<"/[lang]">) 
   const locale = await lang();
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
+  const footerPages = (await getFooterPages()).map((p) => ({ slug: p.slug, name: localized(p, "title", locale) }));
   const collections = (await getCollections())
     .filter((c) => !c.parentId)
     .map((c) => ({ slug: c.slug, name: localized(c, "name", locale) }));
@@ -48,7 +49,7 @@ export default async function StoreLayout({ children }: LayoutProps<"/[lang]">) 
         <CartProvider>
           <Header locale={locale} t={t} />
           <main id="main" className="flex-1">{children}</main>
-          <Footer locale={locale} t={t} collections={collections} />
+          <Footer locale={locale} t={t} collections={collections} pages={footerPages} />
           <CartToast locale={locale} labels={{ added: t.product.added, viewCart: t.product.viewCart }} />
           <a className="whatsapp-float" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer" aria-label="WhatsApp">
             <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { StoreIcon } from "@/components/store/icons";
 import { Suspense } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/fr";
@@ -49,7 +50,7 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
             </Suspense>
             <CartLink locale={locale} label={t.nav.cart} />
             <details className="mobile-menu">
-              <summary className="icon-link" aria-label={t.nav.menu}>☰</summary>
+              <summary className="icon-link" aria-label={t.nav.menu}><StoreIcon name="menu" size={22} /></summary>
               <nav className="mobile-nav" aria-label="Navigation mobile">
                 {nav.map((n) => (
                   <Link key={n.href} href={n.href}>{n.label}</Link>
@@ -64,7 +65,8 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
   );
 }
 
-export function Footer({ locale, t, collections }: { locale: Locale; t: Dictionary; collections: { slug: string; name: string }[] }) {
+type FooterLink = { slug: string; name: string };
+export function Footer({ locale, t, collections, pages = [] }: { locale: Locale; t: Dictionary; collections: FooterLink[]; pages?: FooterLink[] }) {
   return (
     <footer className="footer-v5">
       <div className="wrap">
@@ -82,14 +84,17 @@ export function Footer({ locale, t, collections }: { locale: Locale; t: Dictiona
             <Link href={href(locale, "/blog")}>{t.nav.blog}</Link>
             <Link href={href(locale, "/contact")}>{t.footer.contactUs}</Link>
             <Link href={href(locale, "/panier")}>{t.nav.cart}</Link>
-            <p className="mt-4">{site.address}</p>
-            <p>ICE : {site.ice}</p>
+            {pages.map((p) => (
+              <Link key={p.slug} href={href(locale, `/${p.slug}`)}>{p.name}</Link>
+            ))}
+            <a className="mt-4 block" href={site.mapsUrl} target="_blank" rel="noreferrer">{site.address}</a>
+            {site.ice && <p>ICE : {site.ice}</p>}
           </div>
           <div className="footer-column">
             <h2>{t.footer.question}</h2>
             <a className="footer-contact-phone" href={`tel:${site.phone.replace(/\s/g, "")}`} dir="ltr">{site.phone}</a>
             <a href={`mailto:${site.email}`}>{site.email}</a>
-            <p>{site.hours}</p>
+            {site.hours && <p>{site.hours}</p>}
             <div className="mt-3 flex flex-wrap gap-2">
               <Link className="footer-pill" href={href(locale, "/contact")}>{t.footer.contactUs} <span>↗</span></Link>
               <Link className="footer-pill outline-pill" href={href(locale, "/catalogue")}>{t.footer.explore} <span>↗</span></Link>

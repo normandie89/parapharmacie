@@ -1,3 +1,4 @@
+import { Icon } from "@/components/admin/icons";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/auth";
@@ -62,9 +63,9 @@ export default async function OrderPage({ params }: PageProps<"/admin/orders/[id
               </div>
             )}
             <div className="mt-4 flex flex-wrap gap-2 print:hidden">
-              <a href={`tel:${order.phone}`} className="btn-secondary">📞 Appeler</a>
+              <a href={`tel:${order.phone}`} className="btn-secondary"><Icon name="phone" /> Appeler</a>
               <a href={whatsappLink(order.phone, waText)} target="_blank" rel="noreferrer" className="btn-secondary">
-                💬 WhatsApp
+                <Icon name="message" /> WhatsApp
               </a>
             </div>
           </section>

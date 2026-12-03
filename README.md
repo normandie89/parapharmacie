@@ -24,6 +24,7 @@ from `.env`, or `admin@example.com` / `admin1234` if not set.
 | Home | `/` | `/ar` |
 | Collection | `/{collection-slug}` | `/ar/{collection-slug}` |
 | Product | `/{product-slug}` | `/ar/{product-slug}` |
+| Custom page (page builder) | `/{page-slug}` | `/ar/{page-slug}` |
 | All products | `/catalogue` | `/ar/catalogue` |
 | Brands · Blog · Contact · Cart | `/marques` · `/blog` · `/contact` · `/panier` | `/ar/...` |
 | SEO files | `/sitemap.xml` · `/robots.txt` | |
@@ -42,11 +43,25 @@ Products and collections share the root URL space, so a slug must be unique acro
 | Collections | FR/AR name + description, banner, products, sub-collections, "show on home page" rail, SEO |
 | Marques | Logo, description, featured |
 | Articles / Catégories blog | FR/AR articles with cover, scheduling, recommended products |
+| Pages | Page builder: stack blocks (banner, text, image, image + text, cards, products, FAQ, call to action, contact form), FR/AR, footer link, SEO |
+| Redirections 301 | Old URL → new URL (301 or 302), wildcards (`/product/*` → `/*`), bulk import, hit counter. Changing a product / collection / page slug creates the 301 automatically |
 | SEO | Edit `robots.txt`; sitemap automatic (+ extra URLs) or fully custom XML |
 | Utilisateurs | Admin accounts with roles: Super admin · Gestionnaire commandes · Éditeur contenu |
 
 Orders: the customer only gives **name, phone, message**. Stock is reserved when the order is placed and
 given back if the order is cancelled or returned. Prices are always recalculated on the server.
+
+## Home page texts
+
+The home page texts (FR + AR) live in `src/content/home.ts`. Links in texts are written `[text](/address)`.
+Category tiles use the collections (Admin → Collections: name, short description, image, order).
+Contact details (phone, WhatsApp, e-mail, address) are in `src/config/site.ts`.
+
+## Migrating from the old WordPress site
+
+The seed creates starter collections with the same slugs as the old `/product-category/{slug}` URLs, and these redirects:
+`/product-category/*` → `/*`, `/product/*` → `/*`, `/shop` and `/boutique` → `/catalogue`.
+So if products are recreated with their old slug, every old URL keeps working (301).
 
 ## Where things are
 

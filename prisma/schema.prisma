@@ -256,3 +256,34 @@ model Setting {
   value     String
   updatedAt DateTime @updatedAt
 }
+
+// ─────────────────────────── Redirections (301 / 302) ───────────────────────────
+
+model Redirect {
+  id        String    @id @default(cuid())
+  fromPath  String    @unique // e.g. "/ancien-produit" (path only, no domain)
+  toPath    String // e.g. "/nouveau-produit" or a full URL
+  permanent Boolean   @default(true) // true = 301, false = 302
+  active    Boolean   @default(true)
+  hits      Int       @default(0)
+  lastHitAt DateTime?
+  note      String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+// ─────────────────────────── Custom pages (page builder) ───────────────────────────
+
+model Page {
+  id              String     @id @default(cuid())
+  slug            String     @unique // page URL: x.com/{slug}
+  titleFr         String
+  titleAr         String
+  blocks          Json       @default("[]") // list of content blocks, see src/lib/page-blocks.ts
+  status          PostStatus @default(DRAFT)
+  showInFooter    Boolean    @default(false)
+  metaTitle       String?
+  metaDescription String?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+}

@@ -1,3 +1,4 @@
+import { Icon } from "@/components/admin/icons";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/auth";
@@ -43,9 +44,9 @@ export default async function SubmissionPage({ params }: PageProps<"/admin/submi
           </dl>
           <p className="whitespace-pre-line rounded-lg bg-slate-50 p-4 text-sm" dir="auto">{sub.message}</p>
           <div className="mt-4 flex flex-wrap gap-2">
-            <a href={`tel:${sub.phone}`} className="btn-secondary">📞 Appeler</a>
-            <a href={whatsappLink(sub.phone, `Bonjour ${sub.name}, `)} target="_blank" rel="noreferrer" className="btn-secondary">💬 WhatsApp</a>
-            {sub.email && <a href={`mailto:${sub.email}`} className="btn-secondary">✉️ E-mail</a>}
+            <a href={`tel:${sub.phone}`} className="btn-secondary"><Icon name="phone" /> Appeler</a>
+            <a href={whatsappLink(sub.phone, `Bonjour ${sub.name}, `)} target="_blank" rel="noreferrer" className="btn-secondary"><Icon name="message" /> WhatsApp</a>
+            {sub.email && <a href={`mailto:${sub.email}`} className="btn-secondary"><Icon name="mail" /> E-mail</a>}
           </div>
         </section>
         <div className="space-y-6">

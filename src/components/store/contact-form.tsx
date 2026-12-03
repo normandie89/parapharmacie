@@ -1,5 +1,6 @@
 "use client";
 
+import { StoreIcon } from "@/components/store/icons";
 import { startTransition, useActionState } from "react";
 import { submitContact, type StoreFormState } from "@/app/[lang]/actions";
 import type { Locale } from "@/i18n/config";
@@ -8,7 +9,7 @@ import type { Dictionary } from "@/i18n/dictionaries/fr";
 export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary["contact"] }) {
   const [state, action, pending] = useActionState<StoreFormState, FormData>(submitContact, undefined);
 
-  if (state?.ok) return <div className="alert success">✓ {t.success}</div>;
+  if (state?.ok) return <div className="alert success flex items-center gap-2"><StoreIcon name="check" /> {t.success}</div>;
   const err = (k: "name" | "phone" | "message") =>
     state && !state.ok && state.fieldErrors?.[k] ? <span className="error">{state.fieldErrors[k]}</span> : null;
 

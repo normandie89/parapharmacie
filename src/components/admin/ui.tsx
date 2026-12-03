@@ -31,13 +31,16 @@ export function PageHeader({
   );
 }
 
+// Black & white palette: statuses are told apart by fill / outline, not by color
 const tones = {
-  gray: "bg-slate-100 text-slate-700",
-  green: "bg-brand-100 text-brand-800",
-  blue: "bg-sky-100 text-sky-800",
-  amber: "bg-amber-100 text-amber-800",
-  red: "bg-red-100 text-red-700",
-  purple: "bg-violet-100 text-violet-800",
+  gray: "bg-neutral-100 text-neutral-700",
+  green: "bg-black text-white",
+  blue: "bg-neutral-600 text-white",
+  amber: "border border-black bg-white text-black",
+  red: "border border-dashed border-neutral-400 bg-white text-neutral-500",
+  purple: "bg-neutral-300 text-black",
+  dark: "bg-black text-white",
+  outline: "border border-neutral-400 bg-white text-neutral-600",
 } as const;
 export type Tone = keyof typeof tones;
 

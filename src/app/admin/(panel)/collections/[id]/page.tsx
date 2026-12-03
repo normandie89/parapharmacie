@@ -37,7 +37,7 @@ export default async function EditCollectionPage({ params, searchParams }: PageP
         }
       />
       {saved && (
-        <div className="mb-4 rounded-lg border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-brand-800">Collection enregistrée ✓</div>
+        <div className="mb-4 rounded-lg border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-brand-800">Collection enregistrée.</div>
       )}
       <CollectionForm key={collection.updatedAt.toISOString()} collection={collection} parents={parents} products={products} />
     </>

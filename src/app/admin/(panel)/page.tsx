@@ -47,7 +47,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/admin"
 
   return (
     <>
-      <PageHeader title={`Bonjour ${user.name} 👋`} description="Voici ce qui se passe sur votre boutique." />
+      <PageHeader title={`Bonjour ${user.name}`} description="Voici ce qui se passe sur votre boutique." />
 
       {forbidden && (
         <div className="mb-6 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
@@ -137,7 +137,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/admin"
                   <Badge tone={p.stock === 0 ? "red" : "amber"}>{p.stock}</Badge>
                 </Link>
               ))}
-              {lowStock.length === 0 && <p className="px-4 py-3 text-sm text-slate-500">Tout est en stock 👍</p>}
+              {lowStock.length === 0 && <p className="px-4 py-3 text-sm text-slate-500">Tout est en stock.</p>}
             </div>
           </section>
         )}

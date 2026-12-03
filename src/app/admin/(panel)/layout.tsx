@@ -12,7 +12,7 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
       <div className="min-w-0 flex-1">
         {/* Mobile top bar */}
         <details className="border-b bg-white p-3 md:hidden">
-          <summary className="cursor-pointer text-sm font-medium">☰ Menu</summary>
+          <summary className="cursor-pointer text-sm font-medium">Menu</summary>
           <div className="mt-3">
             <Suspense fallback={null}>
               <Sidebar />

@@ -37,7 +37,7 @@ export default async function EditPostPage({ params, searchParams }: PageProps<"
         }
       />
       {saved && (
-        <div className="mb-4 rounded-lg border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-brand-800">Article enregistré ✓</div>
+        <div className="mb-4 rounded-lg border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-brand-800">Article enregistré.</div>
       )}
       <PostForm key={post.updatedAt.toISOString()} post={post} categories={categories} products={products} />
     </>

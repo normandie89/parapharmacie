@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 // Root layout of the admin panel (French only)
 export default function AdminRootLayout({ children }: LayoutProps<"/admin">) {
   return (
-    <html lang="fr">
-      <body className="min-h-screen bg-slate-50">{children}</body>
+    <html lang="fr" className="admin-theme">
+      <body className="min-h-screen bg-neutral-50">{children}</body>
     </html>
   );
 }

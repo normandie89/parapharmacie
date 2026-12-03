@@ -6,6 +6,7 @@ import type { Prisma } from "@prisma/client";
 import { db } from "./db";
 import { TAGS } from "./cache-tags";
 import { toNumber } from "./utils";
+import { parseBlocks } from "./page-blocks";
 
 const productCard = {
   id: true,
@@ -143,7 +144,7 @@ export async function getCollections() {
   return db.collection.findMany({
     where: { active: true },
     orderBy: [{ sortOrder: "asc" }, { nameFr: "asc" }],
-    select: { id: true, slug: true, nameFr: true, nameAr: true, image: true, parentId: true },
+    select: { id: true, slug: true, nameFr: true, nameAr: true, image: true, parentId: true, descriptionFr: true, descriptionAr: true },
   });
 }
 
@@ -182,15 +183,60 @@ export async function getCollection(slug: string) {
 }
 
 /** x.com/{slug} can be a collection or a product. */
-export async function resolveSlug(slug: string): Promise<"collection" | "product" | null> {
+export async function resolveSlug(slug: string): Promise<"collection" | "product" | "page" | null> {
   "use cache";
   cacheLife("hours");
-  cacheTag(TAGS.collections, TAGS.products);
-  const [c, p] = await Promise.all([
+  cacheTag(TAGS.collections, TAGS.products, TAGS.pages);
+  const [c, p, page] = await Promise.all([
     db.collection.findFirst({ where: { slug, active: true }, select: { id: true } }),
     db.product.findFirst({ where: { slug, ...visibleProduct }, select: { id: true } }),
+    db.page.findFirst({ where: { slug, status: "PUBLISHED" }, select: { id: true } }),
   ]);
-  return c ? "collection" : p ? "product" : null;
+  return c ? "collection" : p ? "product" : page ? "page" : null;
+}
+
+// ─────────── Custom pages (page builder) ───────────
+
+export async function getPage(slug: string) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAGS.pages);
+  const page = await db.page.findFirst({ where: { slug, status: "PUBLISHED" } });
+  if (!page) return null;
+  return { ...page, blocks: parseBlocks(page.blocks) };
+}
+
+export async function getFooterPages() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAGS.pages);
+  return db.page.findMany({
+    where: { status: "PUBLISHED", showInFooter: true },
+    orderBy: { titleFr: "asc" },
+    select: { slug: true, titleFr: true, titleAr: true },
+  });
+}
+
+/** Products of a page-builder "products" block */
+export async function getBlockProducts(source: "featured" | "collection" | "manual", value: string, limit: number) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAGS.products, TAGS.collections);
+  if (source === "featured") return getFeaturedProducts(limit);
+  if (source === "collection") {
+    if (!value) return [];
+    const rows = await db.product.findMany({
+      where: { ...visibleProduct, collections: { some: { slug: value } } },
+      orderBy: [{ featured: "desc" }, { updatedAt: "desc" }],
+      take: limit,
+      select: productCard,
+    });
+    return rows.map(toCard);
+  }
+  const slugs = value.split(",").map((s) => s.trim()).filter(Boolean).slice(0, limit);
+  if (slugs.length === 0) return [];
+  const rows = await db.product.findMany({ where: { ...visibleProduct, slug: { in: slugs } }, select: productCard });
+  return slugs.flatMap((s) => rows.filter((r) => r.slug === s)).map(toCard);
 }
 
 export async function getBrands(featuredOnly = false) {

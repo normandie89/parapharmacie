@@ -15,42 +15,46 @@ export async function Sidebar() {
   ]);
 
   const groups: NavGroup[] = [
-    { items: [{ href: "/admin", label: "Tableau de bord", icon: "📊" }] },
+    { items: [{ href: "/admin", label: "Tableau de bord", icon: "dashboard" }] },
   ];
   if (can(role, "orders"))
     groups.push({
       title: "Ventes",
       items: [
-        { href: "/admin/orders", label: "Commandes", icon: "🛒", badge: newOrders },
-        { href: "/admin/submissions", label: "Formulaires", icon: "📨", badge: newSubmissions },
+        { href: "/admin/orders", label: "Commandes", icon: "orders", badge: newOrders },
+        { href: "/admin/submissions", label: "Formulaires", icon: "inbox", badge: newSubmissions },
       ],
     });
   if (can(role, "catalog"))
     groups.push({
       title: "Catalogue",
       items: [
-        { href: "/admin/products", label: "Produits", icon: "📦" },
-        { href: "/admin/collections", label: "Collections", icon: "🗂️" },
-        { href: "/admin/brands", label: "Marques", icon: "🏷️" },
+        { href: "/admin/products", label: "Produits", icon: "products" },
+        { href: "/admin/collections", label: "Collections", icon: "collections" },
+        { href: "/admin/brands", label: "Marques", icon: "brands" },
       ],
     });
   if (can(role, "blog"))
     groups.push({
       title: "Contenu",
       items: [
-        { href: "/admin/blog", label: "Articles", icon: "📝" },
-        { href: "/admin/blog-categories", label: "Catégories blog", icon: "🔖" },
+        { href: "/admin/blog", label: "Articles", icon: "articles" },
+        { href: "/admin/blog-categories", label: "Catégories blog", icon: "categories" },
+        { href: "/admin/pages", label: "Pages", icon: "pages" },
       ],
     });
-  const settings = [];
-  if (can(role, "seo")) settings.push({ href: "/admin/seo", label: "SEO (sitemap & robots)", icon: "🔍" });
-  if (can(role, "users")) settings.push({ href: "/admin/users", label: "Utilisateurs", icon: "👥" });
+  const settings: NavGroup["items"] = [];
+  if (can(role, "seo")) {
+    settings.push({ href: "/admin/redirects", label: "Redirections 301", icon: "redirects" });
+    settings.push({ href: "/admin/seo", label: "SEO (sitemap & robots)", icon: "seo" });
+  }
+  if (can(role, "users")) settings.push({ href: "/admin/users", label: "Utilisateurs", icon: "users" });
   if (settings.length) groups.push({ title: "Paramètres", items: settings });
 
   return (
     <div className="flex h-full flex-col">
       <Link href="/admin" className="mb-6 flex items-center gap-2 px-3">
-        <span className="flex size-8 items-center justify-center rounded-lg bg-brand-600 font-bold text-white">+</span>
+        <span className="flex size-8 items-center justify-center rounded-lg bg-black font-bold text-white">+</span>
         <span className="font-semibold text-slate-900">Back-office</span>
       </Link>
       <div className="flex-1 overflow-y-auto">

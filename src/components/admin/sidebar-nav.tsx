@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { Icon, type IconName } from "./icons";
 
-export type NavItem = { href: string; label: string; icon: string; badge?: number };
+export type NavItem = { href: string; label: string; icon: IconName; badge?: number };
 export type NavGroup = { title?: string; items: NavItem[] };
 
 export function SidebarNav({ groups }: { groups: NavGroup[] }) {
@@ -29,16 +30,14 @@ export function SidebarNav({ groups }: { groups: NavGroup[] }) {
                   className={cn(
                     "flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition",
                     isActive(item.href)
-                      ? "bg-brand-50 font-medium text-brand-800"
-                      : "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
+                      ? "bg-black font-medium text-white"
+                      : "text-neutral-600 hover:bg-neutral-100 hover:text-black",
                   )}
                 >
-                  <span aria-hidden className="w-5 text-center">
-                    {item.icon}
-                  </span>
+                  <Icon name={item.icon} className="size-[18px] shrink-0" />
                   <span className="flex-1">{item.label}</span>
                   {!!item.badge && (
-                    <span className="rounded-full bg-brand-600 px-2 py-0.5 text-[11px] font-semibold text-white">
+                    <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-semibold", isActive(item.href) ? "bg-white text-black" : "bg-black text-white")}>
                       {item.badge}
                     </span>
                   )}

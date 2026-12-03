@@ -47,7 +47,7 @@ async function Post({ params }: Pick<PageProps<"/[lang]/blog/[slug]">, "params">
           // eslint-disable-next-line @next/next/no-img-element
           <img src={post.coverImage} alt="" className="cover" />
         )}
-        <RichText text={localized(post, "content", locale)} className="mt-10 text-lg" />
+        <RichText text={localized(post, "content", locale)} locale={locale} className="mt-10 text-lg" />
       </article>
       {post.products.length > 0 && (
         <section className="section wrap">

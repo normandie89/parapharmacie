@@ -9,6 +9,7 @@ import { bool, int, isUniqueError, optStr, price, str } from "@/lib/form";
 import { hasFile, saveImage, UploadError } from "@/lib/storage";
 import { slugify } from "@/lib/utils";
 import { checkRootSlug } from "@/lib/slugs";
+import { recordSlugChange } from "@/lib/redirects";
 import { TAGS } from "@/lib/cache-tags";
 import type { ActionState } from "@/components/admin/action-form";
 
@@ -24,6 +25,7 @@ export async function saveProduct(_prev: ActionState, fd: FormData): Promise<Act
   if (!slug) return { error: "Slug invalide." };
   const slugError = await checkRootSlug(slug, { productId: id });
   if (slugError) return { error: slugError };
+  const oldSlug = id ? (await db.product.findUnique({ where: { id }, select: { slug: true } }))?.slug : null;
 
   const p = price(fd, "price");
   const sale = price(fd, "salePrice");
@@ -109,6 +111,8 @@ export async function saveProduct(_prev: ActionState, fd: FormData): Promise<Act
     throw e;
   }
 
+  // Old URL keeps working (301 to the new one)
+  await recordSlugChange(oldSlug, slug);
   updateTag(TAGS.products);
   updateTag(TAGS.collections);
   redirect(`/admin/products/${productId}?saved=1`);
