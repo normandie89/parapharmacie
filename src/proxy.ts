@@ -48,5 +48,5 @@ export async function proxy(request: NextRequest) {
 export const config = {
   // Skip Next internals, uploaded images and API routes.
   // Paths with an extension still go through, so old URLs like /page.html can be redirected.
-  matcher: ["/((?!_next|uploads|api|favicon\\.ico).*)"],
+  matcher: ["/((?!_next|uploads|api|favicon\\.ico|icon\\.svg|apple-icon\\.png).*)"],
 };
