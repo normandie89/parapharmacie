@@ -12,6 +12,7 @@ import { ProductRail } from "@/components/store/product-card";
 import { ContactForm } from "@/components/store/contact-form";
 import { Inline } from "@/components/store/rich-text";
 import { HeroProducts } from "@/components/store/hero-products";
+import { MoroccoMap } from "@/components/store/morocco-map";
 
 // Home page — same structure as the reference design:
 // hero + brand band · showcase · selection rail · editorial · collection rails ·
@@ -241,14 +242,23 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Delivery */}
-      <section className="collection section wrap pt-0">
-        <div className="section-heading">
-          <div>
-            <h2><TwoLines lines={c.delivery.title} /></h2>
-            <p>{c.delivery.text}</p>
-          </div>
+      {/* Delivery: text + map of Morocco */}
+      <section className="delivery-section section wrap pt-0">
+        <div className="delivery-copy">
+          <h2><TwoLines lines={c.delivery.title} /></h2>
+          <p>{c.delivery.text}</p>
+          <dl className="delivery-facts">
+            {c.delivery.facts.map(([value, label]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
           <Link className="text-link" href={href(locale, c.delivery.link.href)}>{c.delivery.link.label} <span>↗</span></Link>
+        </div>
+        <div className="delivery-map">
+          <MoroccoMap locale={locale} label={c.delivery.mapLabel} />
         </div>
       </section>
 

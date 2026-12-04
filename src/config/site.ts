@@ -11,8 +11,8 @@ export const site = {
   hours: "", // e.g. "Du lundi au samedi · 9h–20h" (hidden when empty)
   freeShippingThreshold: 300, // MAD
   // Images used by the design (drop files in /public/assets and set the paths here)
-  heroImage: null as string | null, // e.g. "/assets/hero.jpg"
-  heroVideo: null as string | null, // e.g. "/assets/hero.mp4"
+  heroImage: "/assets/hero-poster.webp" as string | null, // shown while the video loads, e.g. "/assets/hero.jpg"
+  heroVideo: "/assets/hero.mp4" as string | null, // e.g. "/assets/hero.mp4"
   editorialImage: null as string | null, // e.g. "/assets/editorial.jpg"
-  atelierImage: null as string | null, // "Orthopédie et mobilité" story card, e.g. "/assets/ortho.jpg"
+  atelierImage: "/assets/atelier.webp" as string | null, // "Orthopédie et mobilité" story card, e.g. "/assets/ortho.jpg"
 };

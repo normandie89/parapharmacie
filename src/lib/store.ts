@@ -56,10 +56,27 @@ export async function getFeaturedProducts(limit = 8) {
     take: limit,
     select: productCard,
   });
-  if (rows.length > 0) return rows.map(toCard);
-  // No featured product yet: show the latest ones
-  const latest = await db.product.findMany({ where: visibleProduct, orderBy: { createdAt: "desc" }, take: limit, select: productCard });
-  return latest.map(toCard);
+  if (rows.length >= limit) return rows.map(toCard);
+  // Not enough featured products: complete with branded products that have a photo, then the latest ones
+  const taken = rows.map((r) => r.id);
+  const branded = await db.product.findMany({
+    where: { ...visibleProduct, id: { notIn: taken }, brandId: { not: null }, images: { some: {} } },
+    orderBy: [{ priceOnRequest: "asc" }, { createdAt: "desc" }],
+    take: limit - rows.length,
+    select: productCard,
+  });
+  const more = [...rows, ...branded];
+  if (more.length < limit) {
+    more.push(
+      ...(await db.product.findMany({
+        where: { ...visibleProduct, id: { notIn: more.map((r) => r.id) } },
+        orderBy: { createdAt: "desc" },
+        take: limit - more.length,
+        select: productCard,
+      })),
+    );
+  }
+  return more.map(toCard);
 }
 
 export type SortOption = "featured" | "price-asc" | "price-desc" | "name" | "newest";

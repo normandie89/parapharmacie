@@ -25,7 +25,7 @@ export type HomeContent = {
   };
   devices: Rail[];
   engagements: { title: [string, string]; items: { title: string; text: string; href: string }[] };
-  delivery: { title: [string, string]; text: string; link: Link };
+  delivery: { title: [string, string]; text: string; link: Link; mapLabel: string; facts: [string, string][] };
   faq: { eyebrow: string; title: string; items: { q: string; a: string }[]; cta: string };
   brandsFallback: string[];
 };
@@ -100,6 +100,12 @@ const fr: HomeContent = {
     title: ["Votre commande.", "Livrée partout au Maroc."],
     text: "Basés à Marrakech, nous livrons dans toutes les villes du Maroc en 2 à 5 jours ouvrés. Choisissez vos produits, laissez votre nom et votre téléphone : nous vous appelons pour confirmer, et vous payez à la livraison. Retour sous 14 jours pour les produits non ouverts.",
     link: { label: "Nous contacter", href: "/contact" },
+    mapLabel: "Carte du Maroc : livraison depuis Marrakech vers toutes les villes",
+    facts: [
+      ["2 à 5 jours", "Délai de livraison"],
+      ["À la livraison", "Paiement en espèces"],
+      ["14 jours", "Pour changer d'avis"],
+    ],
   },
   faq: {
     eyebrow: "QUESTIONS FRÉQUENTES",
@@ -189,6 +195,12 @@ const ar: HomeContent = {
     title: ["طلبك.", "يصلك في جميع أنحاء المغرب."],
     text: "انطلاقًا من مراكش، نوصل إلى جميع مدن المغرب خلال 2 إلى 5 أيام عمل. اختر منتجاتك، واترك اسمك ورقم هاتفك: سنتصل بك للتأكيد، والدفع عند الاستلام. الإرجاع خلال 14 يومًا للمنتجات غير المفتوحة.",
     link: { label: "اتصل بنا", href: "/contact" },
+    mapLabel: "خريطة المغرب: التوصيل من مراكش إلى جميع المدن",
+    facts: [
+      ["2 إلى 5 أيام", "مدة التوصيل"],
+      ["عند الاستلام", "الدفع نقدًا"],
+      ["14 يومًا", "لتغيير رأيك"],
+    ],
   },
   faq: {
     eyebrow: "أسئلة شائعة",

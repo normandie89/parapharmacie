@@ -63,6 +63,30 @@ async function importSupplierProducts() {
   console.log(`Supplier catalogue: ${created} products imported`);
 }
 
+// Partner brands shown on the home page (logos in public/brands).
+// A logo is only set when the brand has none, so a logo changed in the admin is kept.
+const PARTNER_BRANDS = [
+  { slug: "beurer", name: "Beurer", logo: null },
+  { slug: "omron", name: "Omron", logo: "/brands/omron.webp" },
+  { slug: "spengler", name: "Spengler", logo: "/brands/spengler.webp" },
+  { slug: "littmann", name: "Littmann", logo: "/brands/littmann.svg" },
+  { slug: "kawe", name: "KaWe", logo: "/brands/kawe.webp" },
+  { slug: "contec", name: "Contec", logo: "/brands/contec.webp" },
+  { slug: "optimium", name: "Optimium", logo: null },
+] as const;
+
+async function partnerBrands() {
+  for (const { slug, name, logo } of PARTNER_BRANDS) {
+    const brand = await prisma.brand.upsert({ where: { slug }, update: {}, create: { slug, name, featured: true, logo } });
+    if (logo && !brand.logo) await prisma.brand.update({ where: { id: brand.id }, data: { logo } });
+    // Products that name the brand but have no brand yet
+    await prisma.product.updateMany({
+      where: { brandId: null, nameFr: { contains: name, mode: "insensitive" } },
+      data: { brandId: brand.id },
+    });
+  }
+}
+
 /** Creates the products as "price on request". Existing slugs or references are skipped. */
 async function createSupplierProducts(items: SupplierProduct[]) {
   const brandIds: Record<string, string> = {};
@@ -256,6 +280,7 @@ Avant de commander, vérifiez que la taille du brassard correspond à votre tour
 
   await importSupplierProducts();
   await importSupplierProducts2();
+  await partnerBrands();
 
   // Old WordPress addresses -> new ones (301). "*" keeps the end of the address.
   const redirects = [
