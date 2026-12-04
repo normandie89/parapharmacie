@@ -65,6 +65,18 @@ export const COLLECTION_ICONS = {
     label: "Médical (général)",
     d: "M9 3h6v6h6v6h-6v6H9v-6H3V9h6z",
   },
+  cane: {
+    label: "Canne / aide à la marche",
+    d: "M9 21V7a4 4 0 0 1 8 0v1.5M7.5 21h3",
+  },
+  lungs: {
+    label: "Respiratoire / oxygène",
+    d: "M12 3v8M12 11c-1 1-3 1.5-4 1M12 11c1 1 3 1.5 4 1M8 6c-2 0-4 3-4.5 8-.3 3 .5 5 2.5 5 2.5 0 3.5-1.5 3.5-4V8c0-1-.5-2-1.5-2zM16 6c2 0 4 3 4.5 8 .3 3-.5 5-2.5 5-2.5 0-3.5-1.5-3.5-4V8c0-1 .5-2 1.5-2z",
+  },
+  bandage: {
+    label: "Pansement / consommables",
+    d: "M4.6 14.1l9.5-9.5a3 3 0 0 1 4.2 0l1.1 1.1a3 3 0 0 1 0 4.2l-9.5 9.5a3 3 0 0 1-4.2 0l-1.1-1.1a3 3 0 0 1 0-4.2zM10 10h.01M14 10h.01M10 14h.01M14 14h.01",
+  },
 } as const;
 
 export type CollectionIconName = keyof typeof COLLECTION_ICONS;

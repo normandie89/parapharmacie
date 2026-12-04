@@ -1,7 +1,84 @@
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 const prisma = new PrismaClient();
+
+type SupplierProduct = {
+  slug: string;
+  collection: string | null;
+  brand: string | null;
+  sku: string | null;
+  nameFr: string;
+  nameAr: string;
+  shortDescFr: string;
+  shortDescAr: string;
+  descriptionFr: string;
+  descriptionAr: string;
+  images: string[];
+};
+
+const BRANDS: Record<string, string> = {
+  beurer: "Beurer",
+  spengler: "Spengler",
+  omron: "Omron",
+  garcia: "Garcia",
+  coloplast: "Coloplast",
+  thermofocus: "Thermofocus",
+};
+
+// Supplier catalogue (prisma/data/supplier-products.json, images in public/catalogue).
+// Runs once: a Setting flag is stored afterwards, so products deleted from the admin
+// are never recreated. Existing slugs or references are skipped. Prices are "on request".
+async function importSupplierProducts() {
+  const flag = "supplierImport:v1";
+  if (await prisma.setting.findUnique({ where: { key: flag } })) return;
+  const items: SupplierProduct[] = JSON.parse(
+    readFileSync(join(__dirname, "data", "supplier-products.json"), "utf8"),
+  );
+  const brandIds: Record<string, string> = {};
+  for (const [slug, name] of Object.entries(BRANDS)) {
+    const b = await prisma.brand.upsert({ where: { slug }, update: {}, create: { name, slug } });
+    brandIds[slug] = b.id;
+  }
+  const collections = new Set(
+    (await prisma.collection.findMany({ select: { slug: true } })).map((c) => c.slug),
+  );
+  let created = 0;
+  for (const it of items) {
+    const taken = await prisma.product.findFirst({
+      where: { OR: [{ slug: it.slug }, ...(it.sku ? [{ sku: it.sku }] : [])] },
+      select: { id: true },
+    });
+    if (taken || collections.has(it.slug)) continue;
+    await prisma.product.create({
+      data: {
+        slug: it.slug,
+        sku: it.sku,
+        nameFr: it.nameFr,
+        nameAr: it.nameAr,
+        shortDescFr: it.shortDescFr,
+        shortDescAr: it.shortDescAr,
+        descriptionFr: it.descriptionFr,
+        descriptionAr: it.descriptionAr,
+        price: 0,
+        priceOnRequest: true,
+        stock: 0,
+        status: "PUBLISHED",
+        brandId: it.brand ? brandIds[it.brand] : undefined,
+        collections:
+          it.collection && collections.has(it.collection)
+            ? { connect: [{ slug: it.collection }] }
+            : undefined,
+        images: { create: it.images.map((url, sortOrder) => ({ url, sortOrder })) },
+      },
+    });
+    created++;
+  }
+  await prisma.setting.create({ data: { key: flag, value: new Date().toISOString() } });
+  console.log(`Supplier catalogue: ${created} products imported`);
+}
 
 async function main() {
   // Admin account. Without SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD, "admin" / "admin" is created,
@@ -39,6 +116,12 @@ async function main() {
     { slug: "otoscope", icon: "ear", nameFr: "Otoscopes", nameAr: "مناظير الأذن", descriptionFr: "Fibre optique et vidéo", descriptionAr: "بالألياف البصرية وبالفيديو" },
     { slug: "coussin-d-allaitement", icon: "baby", nameFr: "Coussins d'allaitement", nameAr: "وسائد الرضاعة", descriptionFr: null, descriptionAr: null },
     { slug: "oreiller-medical", icon: "pillow", nameFr: "Oreillers médicaux", nameAr: "الوسائد الطبية", descriptionFr: null, descriptionAr: null },
+    { slug: "aide-a-la-marche", icon: "cane", nameFr: "Aide à la marche", nameAr: "مساعدات المشي", descriptionFr: "Cannes, béquilles, déambulateurs et rollators", descriptionAr: "عصي وعكازات ومشايات" },
+    { slug: "lit-medical", icon: "bed", nameFr: "Lits médicaux", nameAr: "الأسرّة الطبية", descriptionFr: "Lits électriques, mécaniques et accessoires", descriptionAr: "أسرّة كهربائية ويدوية وملحقاتها" },
+    { slug: "respiratoire", icon: "lungs", nameFr: "Respiratoire", nameAr: "الجهاز التنفسي", descriptionFr: "Oxygène, nébuliseurs et réanimation", descriptionAr: "الأكسجين وأجهزة البخار والإنعاش" },
+    { slug: "diagnostic", icon: "thermometer", nameFr: "Diagnostic", nameAr: "التشخيص", descriptionFr: "Thermomètres, oxymètres et éclairage médical", descriptionAr: "موازين الحرارة ومقاييس الأكسجين والإضاءة الطبية" },
+    { slug: "consommables", icon: "bandage", nameFr: "Consommables", nameAr: "المستهلكات الطبية", descriptionFr: "Gants, bandes, compresses et pansements", descriptionAr: "قفازات وأشرطة وكمادات وضمادات" },
+    { slug: "hygiene-confort", icon: "drop", nameFr: "Hygiène et confort", nameAr: "النظافة والراحة", descriptionFr: "Chaises garde-robe, bassins et bouillottes", descriptionAr: "كراسي المرحاض والنونيات وقرب الماء الساخن" },
   ];
   for (const [i, c] of collections.entries()) {
     await prisma.collection.upsert({
@@ -131,6 +214,8 @@ Avant de commander, vérifiez que la taille du brassard correspond à votre tour
     });
     console.log("Sample product created: /tensiometre-brassard-omron-m3-comfort");
   }
+
+  await importSupplierProducts();
 
   // Old WordPress addresses -> new ones (301). "*" keeps the end of the address.
   const redirects = [

@@ -1,0 +1,2424 @@
+[
+ {
+  "slug": "bande-de-kinesiologie",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Bande de kinésiologie",
+  "nameAr": "شريط الكينيزيولوجيا اللاصق",
+  "shortDescFr": "Bande adhésive élastique pour le taping, portable jusqu'à 5 jours.",
+  "shortDescAr": "شريط لاصق مرن للتثبيت العضلي، يمكن ارتداؤه حتى 5 أيام.",
+  "descriptionFr": "Bande adhésive élastique pour la kinésiologie (taping), utilisée en rééducation et en sport.\n\n- Portable jusqu'à 5 jours\n- Respirante et étanche\n- Agréable pour la peau\n- Coloris : noir, bleu, rose, beige",
+  "descriptionAr": "شريط لاصق مرن يُستعمل في الترويض الطبي والرياضة.\n\n- يمكن ارتداؤه حتى 5 أيام\n- يسمح بمرور الهواء ومقاوم للماء\n- لطيف على البشرة\n- الألوان: أسود، أزرق، وردي، بيج",
+  "images": [
+   "/catalogue/bande-de-kinesiologie.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "masque-de-reanimation-en-silicone",
+  "collection": "respiratoire",
+  "sku": "RN-43",
+  "nameFr": "Masque de réanimation en silicone",
+  "nameAr": "قناع إنعاش من السيليكون",
+  "shortDescFr": "Masque transparent compatible avec tous les insufflateurs et ventilateurs.",
+  "shortDescAr": "قناع شفاف متوافق مع جميع أجهزة الإنعاش والتنفس.",
+  "descriptionFr": "Masque de réanimation entièrement en silicone transparent, pour une bonne visibilité à l'intérieur du masque.\n\n- Compatible avec tous les réanimateurs et ventilateurs, manuels ou automatiques\n- Entièrement autoclavable\n- Référence : RN-43",
+  "descriptionAr": "قناع إنعاش من السيليكون الشفاف بالكامل لرؤية واضحة داخل القناع.\n\n- متوافق مع جميع أجهزة الإنعاش والتنفس اليدوية أو الأوتوماتيكية\n- قابل للتعقيم بالكامل في الأوتوكلاف\n- المرجع: RN-43",
+  "images": [
+   "/catalogue/masque-de-reanimation-en-silicone.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "matelas-anti-escarres-a-air-alterne",
+  "collection": "matelas-anti-escarre",
+  "sku": "OP-02",
+  "nameFr": "Matelas anti-escarres à air alterné",
+  "nameAr": "مرتبة هوائية متناوبة ضد قرح الفراش",
+  "shortDescFr": "Matelas à pression alternée avec compresseur réglable, pour patients alités.",
+  "shortDescAr": "مرتبة بضغط متناوب مع ضاغط قابل للتعديل، للمرضى طريحي الفراش.",
+  "descriptionFr": "Matelas à pression alternée : ses cellules se gonflent et se dégonflent sur un cycle de 5 minutes, ce qui stimule la circulation sanguine bien mieux qu'un support statique.\n\n- Livré avec un compresseur réglable selon le poids et la position du patient\n- Dimensions : 200 x 95 x 7 cm\n- Poids maximum : 120 kg\n- Consommation : 6 W, 220 V\n- Matières : polyuréthane et PVC\n- Référence : OP-02",
+  "descriptionAr": "مرتبة بضغط متناوب: تنتفخ خلاياها وتنكمش كل 5 دقائق، مما ينشط الدورة الدموية أكثر بكثير من المرتبة العادية.\n\n- مزودة بضاغط قابل للتعديل حسب وزن المريض ووضعيته\n- المقاسات: 200 × 95 × 7 سم\n- الوزن الأقصى: 120 كغ\n- الاستهلاك: 6 واط، 220 فولت\n- المواد: بولي يوريثان وPVC\n- المرجع: OP-02",
+  "images": [
+   "/catalogue/matelas-anti-escarres-a-air-alterne.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "pieces-de-gaze-hydrophile",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Pièces de gaze hydrophile",
+  "nameAr": "قطع شاش ماص",
+  "shortDescFr": "Gaze hydrophile pour les soins et pansements.",
+  "shortDescAr": "شاش ماص للعلاجات والضمادات.",
+  "descriptionFr": "Pièces de gaze hydrophile pour les soins courants, le nettoyage des plaies et la confection de pansements.",
+  "descriptionAr": "قطع شاش ماص للعلاجات اليومية وتنظيف الجروح وتحضير الضمادات.",
+  "images": [
+   "/catalogue/pieces-de-gaze-hydrophile.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "abaisse-langue-en-bois",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Abaisse-langue en bois",
+  "nameAr": "خافض اللسان الخشبي",
+  "shortDescFr": "Abaisse-langue en bois naturel, doux et résistant.",
+  "shortDescAr": "خافض لسان من الخشب الطبيعي، ناعم ومتين.",
+  "descriptionFr": "Abaisse-langue en bois naturel de très haute qualité, pour l'examen de la bouche et de la gorge.\n\n- Doux et résistant\n- Usage unique",
+  "descriptionAr": "خافض لسان من الخشب الطبيعي عالي الجودة لفحص الفم والحلق.\n\n- ناعم ومتين\n- للاستعمال مرة واحدة",
+  "images": [
+   "/catalogue/abaisse-langue-en-bois.webp",
+   "/catalogue/abaisse-langue-en-bois-2.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "lecteur-de-glycemie-accu-chek-active",
+  "collection": "diagnostic",
+  "sku": null,
+  "nameFr": "Lecteur de glycémie Accu-Chek Active",
+  "nameAr": "جهاز قياس السكر Accu-Chek Active",
+  "shortDescFr": "Lecteur de glycémie simple et rapide pour le suivi du diabète.",
+  "shortDescAr": "جهاز بسيط وسريع لقياس السكر في الدم ومتابعة مرض السكري.",
+  "descriptionFr": "Le lecteur Accu-Chek Active mesure la glycémie à partir d'une petite goutte de sang, pour un suivi quotidien du diabète à la maison.\n\n- Résultat en quelques secondes\n- Grand écran lisible\n- Mémorise les dernières mesures",
+  "descriptionAr": "يقيس جهاز Accu-Chek Active نسبة السكر في الدم من قطرة دم صغيرة، لمتابعة يومية لمرض السكري في المنزل.\n\n- النتيجة في ثوانٍ\n- شاشة كبيرة وواضحة\n- يحفظ آخر القياسات",
+  "images": [
+   "/catalogue/lecteur-de-glycemie-accu-chek-active.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "aiguille-de-rachianesthesie-g22-90-mm",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Aiguille de rachianesthésie G22 – 90 mm",
+  "nameAr": "إبرة التخدير النصفي G22 – 90 ملم",
+  "shortDescFr": "Aiguille pour rachianesthésie, boîte de 50 unités.",
+  "shortDescAr": "إبرة للتخدير النصفي، علبة من 50 وحدة.",
+  "descriptionFr": "Aiguille de rachianesthésie stérile à usage unique, calibre G22, longueur 90 mm.\n\n- Conditionnement : boîte de 50 unités\n- Réservée à un usage professionnel",
+  "descriptionAr": "إبرة معقمة للتخدير النصفي للاستعمال مرة واحدة، قياس G22 وطول 90 ملم.\n\n- العبوة: علبة من 50 وحدة\n- للاستعمال المهني فقط",
+  "images": [
+   "/catalogue/aiguille-de-rachianesthesie-g22-90-mm.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "ampoule-infrarouge-100-w-il-11",
+  "collection": "diagnostic",
+  "sku": "162067",
+  "nameFr": "Ampoule infrarouge 100 W (IL-11)",
+  "nameAr": "مصباح الأشعة تحت الحمراء 100 واط (IL-11)",
+  "shortDescFr": "Ampoule de rechange pour lampe infrarouge Beurer IL-11.",
+  "shortDescAr": "مصباح احتياطي لجهاز الأشعة تحت الحمراء Beurer IL-11.",
+  "descriptionFr": "Ampoule de rechange pour la lampe infrarouge IL-11.\n\n- Puissance : 100 W\n- Référence : 162067",
+  "descriptionAr": "مصباح احتياطي لجهاز الأشعة تحت الحمراء IL-11.\n\n- القوة: 100 واط\n- المرجع: 162067",
+  "images": [
+   "/catalogue/ampoule-infrarouge-100-w-il-11.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "ampoule-infrarouge-150-w-il-21-il-30",
+  "collection": "diagnostic",
+  "sku": "162068",
+  "nameFr": "Ampoule infrarouge 150 W (IL-21 / IL-30)",
+  "nameAr": "مصباح الأشعة تحت الحمراء 150 واط (IL-21 / IL-30)",
+  "shortDescFr": "Ampoule de rechange pour lampes infrarouges Beurer IL-21 et IL-30.",
+  "shortDescAr": "مصباح احتياطي لأجهزة الأشعة تحت الحمراء Beurer IL-21 وIL-30.",
+  "descriptionFr": "Ampoule de rechange pour les lampes infrarouges IL-21 et IL-30.\n\n- Puissance : 150 W\n- Référence : 162068",
+  "descriptionAr": "مصباح احتياطي لأجهزة الأشعة تحت الحمراء IL-21 وIL-30.\n\n- القوة: 150 واط\n- المرجع: 162068",
+  "images": [
+   "/catalogue/ampoule-infrarouge-150-w-il-21-il-30.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "balance-a-colonne-avec-toise-et-imc",
+  "collection": "pesage",
+  "sku": "7831-30-001",
+  "nameFr": "Balance à colonne avec toise et IMC",
+  "nameAr": "ميزان عمودي مع مقياس الطول ومؤشر كتلة الجسم",
+  "shortDescFr": "Balance professionnelle : poids, taille et calcul automatique de l'IMC.",
+  "shortDescAr": "ميزان احترافي: الوزن والطول وحساب مؤشر كتلة الجسم تلقائياً.",
+  "descriptionFr": "Balance à colonne pour les professionnels, avec toise intégrée.\n\n- Affiche le poids, la taille et calcule automatiquement l'IMC\n- Écran LED lumineux, chiffres de 15 mm\n- Démarrage instantané et fonction tare\n- Pesée mère-enfant\n- Transfert des mesures vers un ordinateur (câble)\n- Fonctionne sur secteur, extinction automatique\n- Pour établissements médicaux, pharmacies, salles de sport\n- Référence : 7831-30-001",
+  "descriptionAr": "ميزان عمودي للمهنيين مع مقياس طول مدمج.\n\n- يعرض الوزن والطول ويحسب مؤشر كتلة الجسم تلقائياً\n- شاشة LED مضيئة بأرقام 15 ملم\n- تشغيل فوري ووظيفة الطرح\n- وزن الأم مع الطفل\n- نقل القياسات إلى الحاسوب (بكابل)\n- يعمل بالكهرباء مع إطفاء تلقائي\n- للمؤسسات الطبية والصيدليات وقاعات الرياضة\n- المرجع: 7831-30-001",
+  "images": [
+   "/catalogue/balance-a-colonne-avec-toise-et-imc.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "barriere-pour-lit-electrique",
+  "collection": "lit-medical",
+  "sku": "BAR-3230W",
+  "nameFr": "Barrière pour lit électrique",
+  "nameAr": "حاجز جانبي للسرير الكهربائي",
+  "shortDescFr": "Barrière latérale pour lits électriques FS3230W et FS3020W.",
+  "shortDescAr": "حاجز جانبي للأسرّة الكهربائية FS3230W وFS3020W.",
+  "descriptionFr": "Barrière latérale de sécurité pour les lits électriques FS3230W et FS3020W.\n\n- Évite les chutes du patient\n- Référence : BAR-3230W",
+  "descriptionAr": "حاجز جانبي للأمان للأسرّة الكهربائية FS3230W وFS3020W.\n\n- يمنع سقوط المريض\n- المرجع: BAR-3230W",
+  "images": [
+   "/catalogue/barriere-pour-lit-electrique.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "canne-pliable-en-aluminium",
+  "collection": "aide-a-la-marche",
+  "sku": "FS-927L",
+  "nameFr": "Canne pliable en aluminium",
+  "nameAr": "عصا قابلة للطي من الألومنيوم",
+  "shortDescFr": "Canne pliable légère, réglable de 82 à 92 cm.",
+  "shortDescAr": "عصا خفيفة قابلة للطي، قابلة للتعديل من 82 إلى 92 سم.",
+  "descriptionFr": "Canne pliable en aluminium chromé, idéale pour les personnes âgées qui veulent une aide à la marche facile à emporter.\n\n- Se range facilement dans un sac ou une valise\n- Réglable en hauteur : 82 à 92 cm\n- Poids : 0,3 kg\n- Référence : FS-927L",
+  "descriptionAr": "عصا قابلة للطي من الألومنيوم المكروم، مثالية لكبار السن الذين يحتاجون مساعدة على المشي سهلة الحمل.\n\n- توضع بسهولة في حقيبة\n- قابلة لتعديل الارتفاع: من 82 إلى 92 سم\n- الوزن: 0.3 كغ\n- المرجع: FS-927L",
+  "images": [
+   "/catalogue/canne-pliable-en-aluminium.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "canne-en-bois-poignee-anatomique",
+  "collection": "aide-a-la-marche",
+  "sku": "GARCIA-150",
+  "nameFr": "Canne en bois poignée anatomique",
+  "nameAr": "عصا خشبية بمقبض تشريحي",
+  "shortDescFr": "Canne en bois avec poignée anatomique qui répartit le poids dans la main.",
+  "shortDescAr": "عصا خشبية بمقبض تشريحي يوزع الوزن على كامل اليد.",
+  "descriptionFr": "Canne de marche en bois teinté marron, avec une poignée anatomique en plexiglas marbré.\n\n- Bonne tenue en main : le poids se répartit sur toute la paume\n- Livrée avec un embout en caoutchouc noir\n- Fabrication espagnole (Garcia)\n- Référence : GARCIA-150",
+  "descriptionAr": "عصا مشي من الخشب البني بمقبض تشريحي من البليكسي المرمري.\n\n- قبضة مريحة: يتوزع الوزن على كامل راحة اليد\n- مزودة بطرف مطاطي أسود\n- صنع إسباني (Garcia)\n- المرجع: GARCIA-150",
+  "images": [
+   "/catalogue/canne-en-bois-poignee-anatomique.webp"
+  ],
+  "brand": "garcia"
+ },
+ {
+  "slug": "canne-anglaise-reglable-97-120-cm",
+  "collection": "aide-a-la-marche",
+  "sku": "FS-937L",
+  "nameFr": "Canne anglaise réglable (97-120 cm)",
+  "nameAr": "عكاز إنجليزي قابل للتعديل (97-120 سم)",
+  "shortDescFr": "Canne anglaise en aluminium léger, un seul réglage.",
+  "shortDescAr": "عكاز إنجليزي من الألومنيوم الخفيف بتعديل واحد.",
+  "descriptionFr": "Canne anglaise en aluminium léger avec un réglage de hauteur.\n\n- Réglable de 97 à 120 cm\n- Poids : 0,55 kg\n- Référence : FS-937L",
+  "descriptionAr": "عكاز إنجليزي من الألومنيوم الخفيف بتعديل واحد للارتفاع.\n\n- قابل للتعديل من 97 إلى 120 سم\n- الوزن: 0.55 كغ\n- المرجع: FS-937L",
+  "images": [
+   "/catalogue/canne-anglaise-reglable-97-120-cm.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "canne-anglaise-simple-reglage",
+  "collection": "aide-a-la-marche",
+  "sku": "1050",
+  "nameFr": "Canne anglaise simple réglage",
+  "nameAr": "عكاز إنجليزي بتعديل واحد",
+  "shortDescFr": "Canne anglaise en aluminium, réglage simple.",
+  "shortDescAr": "عكاز إنجليزي من الألومنيوم بتعديل بسيط.",
+  "descriptionFr": "Canne anglaise en aluminium avec un seul réglage de hauteur, pour un usage quotidien.\n\n- Référence : 1050",
+  "descriptionAr": "عكاز إنجليزي من الألومنيوم بتعديل واحد للارتفاع، للاستعمال اليومي.\n\n- المرجع: 1050",
+  "images": [
+   "/catalogue/canne-anglaise-simple-reglage.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "canne-anglaise-a-appui-bras-articule",
+  "collection": "aide-a-la-marche",
+  "sku": "FS-933L",
+  "nameFr": "Canne anglaise à appui bras articulé",
+  "nameAr": "عكاز إنجليزي بمسند ذراع متحرك",
+  "shortDescFr": "Appui bras articulé, réglable de 92 à 122 cm.",
+  "shortDescAr": "مسند ذراع متحرك، قابل للتعديل من 92 إلى 122 سم.",
+  "descriptionFr": "Canne anglaise en aluminium avec appui bras articulé, plus confortable pour un usage prolongé.\n\n- Réglable en hauteur de 92 à 122 cm\n- Poids : 0,55 kg\n- Référence : FS-933L",
+  "descriptionAr": "عكاز إنجليزي من الألومنيوم بمسند ذراع متحرك، أكثر راحة للاستعمال الطويل.\n\n- قابل لتعديل الارتفاع من 92 إلى 122 سم\n- الوزن: 0.55 كغ\n- المرجع: FS-933L",
+  "images": [
+   "/catalogue/canne-anglaise-a-appui-bras-articule.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "canne-anglaise-double-reglage",
+  "collection": "aide-a-la-marche",
+  "sku": "1070",
+  "nameFr": "Canne anglaise double réglage",
+  "nameAr": "عكاز إنجليزي بتعديل مزدوج",
+  "shortDescFr": "Canne anglaise en aluminium, double réglage à vis.",
+  "shortDescAr": "عكاز إنجليزي من الألومنيوم بتعديل مزدوج بالبراغي.",
+  "descriptionFr": "Canne anglaise en aluminium avec double réglage à vis : hauteur de la canne et de l'appui bras.\n\n- Référence : 1070",
+  "descriptionAr": "عكاز إنجليزي من الألومنيوم بتعديل مزدوج بالبراغي: ارتفاع العكاز ومسند الذراع.\n\n- المرجع: 1070",
+  "images": [
+   "/catalogue/canne-anglaise-double-reglage.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "canne-anglaise-ajustable-85-115-cm",
+  "collection": "aide-a-la-marche",
+  "sku": "FS-923",
+  "nameFr": "Canne anglaise ajustable (85-115 cm)",
+  "nameAr": "عكاز إنجليزي قابل للتعديل (85-115 سم)",
+  "shortDescFr": "Canne anglaise légère, appui bras ajustable de 85 à 115 cm.",
+  "shortDescAr": "عكاز إنجليزي خفيف بمسند ذراع قابل للتعديل من 85 إلى 115 سم.",
+  "descriptionFr": "Canne anglaise en aluminium avec appui bras ajustable.\n\n- Réglable de 85 à 115 cm\n- Poids : 0,5 kg\n- Référence : FS-923",
+  "descriptionAr": "عكاز إنجليزي من الألومنيوم بمسند ذراع قابل للتعديل.\n\n- قابل للتعديل من 85 إلى 115 سم\n- الوزن: 0.5 كغ\n- المرجع: FS-923",
+  "images": [
+   "/catalogue/canne-anglaise-ajustable-85-115-cm.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "canne-en-bambou-poignee-crochet",
+  "collection": "aide-a-la-marche",
+  "sku": "GARCIA-762",
+  "nameFr": "Canne en bambou poignée crochet",
+  "nameAr": "عصا من الخيزران بمقبض معقوف",
+  "shortDescFr": "Canne de marche en bambou, fabrication espagnole.",
+  "shortDescAr": "عصا مشي من الخيزران، صنع إسباني.",
+  "descriptionFr": "Canne de marche en bambou avec poignée en forme de crochet, pour une bonne tenue en main.\n\n- Livrée avec un embout en caoutchouc noir\n- Fabriquée en Espagne dans les ateliers Garcia depuis 1880\n- Référence : GARCIA-762",
+  "descriptionAr": "عصا مشي من الخيزران بمقبض معقوف لقبضة جيدة.\n\n- مزودة بطرف مطاطي أسود\n- مصنوعة في إسبانيا في ورشات Garcia منذ 1880\n- المرجع: GARCIA-762",
+  "images": [
+   "/catalogue/canne-en-bambou-poignee-crochet.webp"
+  ],
+  "brand": "garcia"
+ },
+ {
+  "slug": "canne-en-bois-de-chataignier-flamme",
+  "collection": "aide-a-la-marche",
+  "sku": "GARCIA-22",
+  "nameFr": "Canne en bois de châtaignier flammé",
+  "nameAr": "عصا من خشب الكستناء المحروق",
+  "shortDescFr": "Canne de marche classique en bois de châtaignier.",
+  "shortDescAr": "عصا مشي كلاسيكية من خشب الكستناء.",
+  "descriptionFr": "Canne de marche en bois de châtaignier flammé, pour les seniors qui aiment les modèles traditionnels.\n\n- Fabrication espagnole (Garcia)\n- Référence : GARCIA-22",
+  "descriptionAr": "عصا مشي من خشب الكستناء المحروق لكبار السن الذين يفضلون التصاميم التقليدية.\n\n- صنع إسباني (Garcia)\n- المرجع: GARCIA-22",
+  "images": [
+   "/catalogue/canne-en-bois-de-chataignier-flamme.webp"
+  ],
+  "brand": "garcia"
+ },
+ {
+  "slug": "canne-en-chataignier-poignee-courbe",
+  "collection": "aide-a-la-marche",
+  "sku": "GARCIA-701",
+  "nameFr": "Canne en châtaignier poignée courbe",
+  "nameAr": "عصا من الكستناء بمقبض منحني",
+  "shortDescFr": "Canne classique flambée avec poignée traditionnelle courbe.",
+  "shortDescAr": "عصا كلاسيكية بمقبض تقليدي منحني.",
+  "descriptionFr": "Canne de marche classique en bois flambé, avec poignée traditionnelle courbe.\n\n- Livrée avec un embout en caoutchouc noir\n- Fabriquée en Espagne dans les ateliers Garcia depuis 1880\n- Référence : GARCIA-701",
+  "descriptionAr": "عصا مشي كلاسيكية من الخشب المحروق بمقبض تقليدي منحني.\n\n- مزودة بطرف مطاطي أسود\n- مصنوعة في إسبانيا في ورشات Garcia منذ 1880\n- المرجع: GARCIA-701",
+  "images": [
+   "/catalogue/canne-en-chataignier-poignee-courbe.webp"
+  ],
+  "brand": "garcia"
+ },
+ {
+  "slug": "canne-en-bois-poignee-facon-corne",
+  "collection": "aide-a-la-marche",
+  "sku": "GARCIA-142",
+  "nameFr": "Canne en bois poignée façon corne",
+  "nameAr": "عصا خشبية بمقبض على شكل قرن",
+  "shortDescFr": "Canne en bois avec poignée façon corne.",
+  "shortDescAr": "عصا خشبية بمقبض على شكل قرن.",
+  "descriptionFr": "Canne de marche en bois avec une poignée façon corne, élégante et solide.\n\n- Fabrication espagnole (Garcia)\n- Référence : GARCIA-142",
+  "descriptionAr": "عصا مشي خشبية بمقبض على شكل قرن، أنيقة ومتينة.\n\n- صنع إسباني (Garcia)\n- المرجع: GARCIA-142",
+  "images": [
+   "/catalogue/canne-en-bois-poignee-facon-corne.webp"
+  ],
+  "brand": "garcia"
+ },
+ {
+  "slug": "canne-en-bois-poignee-anatomique-garcia",
+  "collection": "aide-a-la-marche",
+  "sku": "GARCIA-790",
+  "nameFr": "Canne en bois poignée anatomique (Garcia)",
+  "nameAr": "عصا خشبية بمقبض تشريحي (Garcia)",
+  "shortDescFr": "Canne en bois avec poignée anatomique confortable.",
+  "shortDescAr": "عصا خشبية بمقبض تشريحي مريح.",
+  "descriptionFr": "Canne de marche en bois avec poignée anatomique pour une prise en main confortable.\n\n- Fabrication espagnole (Garcia)\n- Référence : GARCIA-790",
+  "descriptionAr": "عصا مشي خشبية بمقبض تشريحي لقبضة مريحة.\n\n- صنع إسباني (Garcia)\n- المرجع: GARCIA-790",
+  "images": [
+   "/catalogue/canne-en-bois-poignee-anatomique-garcia.webp"
+  ],
+  "brand": "garcia"
+ },
+ {
+  "slug": "canne-en-bois-poignee-chien-de-chasse",
+  "collection": "aide-a-la-marche",
+  "sku": "GARCIA-527",
+  "nameFr": "Canne en bois poignée chien de chasse",
+  "nameAr": "عصا خشبية بمقبض على شكل رأس كلب",
+  "shortDescFr": "Canne en bois avec poignée décorative tête de chien.",
+  "shortDescAr": "عصا خشبية بمقبض مزخرف على شكل رأس كلب.",
+  "descriptionFr": "Canne de marche en bois avec une poignée sculptée en forme de chien de chasse.\n\n- Fabrication espagnole (Garcia)\n- Référence : GARCIA-527",
+  "descriptionAr": "عصا مشي خشبية بمقبض منحوت على شكل كلب صيد.\n\n- صنع إسباني (Garcia)\n- المرجع: GARCIA-527",
+  "images": [
+   "/catalogue/canne-en-bois-poignee-chien-de-chasse.webp"
+  ],
+  "brand": "garcia"
+ },
+ {
+  "slug": "canne-en-bois-poignee-methacrylate-gris",
+  "collection": "aide-a-la-marche",
+  "sku": "GARCIA-221",
+  "nameFr": "Canne en bois poignée méthacrylate gris",
+  "nameAr": "عصا خشبية بمقبض رمادي",
+  "shortDescFr": "Canne en bois avec poignée en méthacrylate gris.",
+  "shortDescAr": "عصا خشبية بمقبض من الميثاكريلات الرمادي.",
+  "descriptionFr": "Canne de marche en bois avec poignée en méthacrylate gris.\n\n- Fabrication espagnole (Garcia)\n- Référence : GARCIA-221",
+  "descriptionAr": "عصا مشي خشبية بمقبض من الميثاكريلات الرمادي.\n\n- صنع إسباني (Garcia)\n- المرجع: GARCIA-221",
+  "images": [
+   "/catalogue/canne-en-bois-poignee-methacrylate-gris.webp"
+  ],
+  "brand": "garcia"
+ },
+ {
+  "slug": "canne-de-montagne-flammee-embout-metal",
+  "collection": "aide-a-la-marche",
+  "sku": "GARCIA-24",
+  "nameFr": "Canne de montagne flammée, embout métal",
+  "nameAr": "عصا جبلية بطرف معدني",
+  "shortDescFr": "Canne de marche en bois avec embout métallique pointu.",
+  "shortDescAr": "عصا مشي خشبية بطرف معدني مدبب.",
+  "descriptionFr": "Canne de montagne en bois flammé, avec embout en métal pointu pour les chemins et terrains naturels.\n\n- Fabrication espagnole (Garcia)\n- Référence : GARCIA-24",
+  "descriptionAr": "عصا جبلية من الخشب المحروق بطرف معدني مدبب للمسالك والأراضي الطبيعية.\n\n- صنع إسباني (Garcia)\n- المرجع: GARCIA-24",
+  "images": [
+   "/catalogue/canne-de-montagne-flammee-embout-metal.webp"
+  ],
+  "brand": "garcia"
+ },
+ {
+  "slug": "canne-noire-poignee-courbe-nickel",
+  "collection": "aide-a-la-marche",
+  "sku": "GARCIA-173",
+  "nameFr": "Canne noire poignée courbe nickel",
+  "nameAr": "عصا سوداء بمقبض منحني من النيكل",
+  "shortDescFr": "Canne noire élégante avec poignée courbe en nickel.",
+  "shortDescAr": "عصا سوداء أنيقة بمقبض منحني من النيكل.",
+  "descriptionFr": "Canne de marche noire avec une poignée courbe en nickel, élégante pour tous les jours.\n\n- Fabrication espagnole (Garcia)\n- Référence : GARCIA-173",
+  "descriptionAr": "عصا مشي سوداء بمقبض منحني من النيكل، أنيقة للاستعمال اليومي.\n\n- صنع إسباني (Garcia)\n- المرجع: GARCIA-173",
+  "images": [
+   "/catalogue/canne-noire-poignee-courbe-nickel.webp"
+  ],
+  "brand": "garcia"
+ },
+ {
+  "slug": "canne-populaire-en-bois-marron",
+  "collection": "aide-a-la-marche",
+  "sku": "GARCIA-748",
+  "nameFr": "Canne populaire en bois marron",
+  "nameAr": "عصا شعبية من الخشب البني",
+  "shortDescFr": "Canne en bois teinté marron, poignée béquille.",
+  "shortDescAr": "عصا من الخشب البني بمقبض على شكل عكاز.",
+  "descriptionFr": "Canne de marche en bois teinté marron, avec poignée forme béquille en polyester laqué noir.\n\n- Livrée avec un embout en caoutchouc noir\n- Fabriquée en Espagne dans les ateliers Garcia depuis 1880\n- Référence : GARCIA-748",
+  "descriptionAr": "عصا مشي من الخشب البني بمقبض على شكل عكاز من البوليستر الأسود اللامع.\n\n- مزودة بطرف مطاطي أسود\n- مصنوعة في إسبانيا في ورشات Garcia منذ 1880\n- المرجع: GARCIA-748",
+  "images": [
+   "/catalogue/canne-populaire-en-bois-marron.webp"
+  ],
+  "brand": "garcia"
+ },
+ {
+  "slug": "canne-populaire-en-bois-noir",
+  "collection": "aide-a-la-marche",
+  "sku": "GARCIA-749",
+  "nameFr": "Canne populaire en bois noir",
+  "nameAr": "عصا شعبية من الخشب الأسود",
+  "shortDescFr": "Canne en bois teinté noir, poignée béquille.",
+  "shortDescAr": "عصا من الخشب الأسود بمقبض على شكل عكاز.",
+  "descriptionFr": "Canne de marche en bois teinté noir, avec poignée forme béquille en polyester laqué noir.\n\n- Livrée avec un embout en caoutchouc noir\n- Fabriquée en Espagne dans les ateliers Garcia depuis 1880\n- Référence : GARCIA-749",
+  "descriptionAr": "عصا مشي من الخشب الأسود بمقبض على شكل عكاز من البوليستر الأسود اللامع.\n\n- مزودة بطرف مطاطي أسود\n- مصنوعة في إسبانيا في ورشات Garcia منذ 1880\n- المرجع: GARCIA-749",
+  "images": [
+   "/catalogue/canne-populaire-en-bois-noir.webp"
+  ],
+  "brand": "garcia"
+ },
+ {
+  "slug": "canne-pliable-pour-malvoyant",
+  "collection": "aide-a-la-marche",
+  "sku": "FS-936L",
+  "nameFr": "Canne pliable pour malvoyant",
+  "nameAr": "عصا قابلة للطي لضعاف البصر",
+  "shortDescFr": "Canne blanche pliante en 4 segments, 120 cm.",
+  "shortDescAr": "عصا قابلة للطي من 4 أجزاء، 120 سم.",
+  "descriptionFr": "Canne pour personne aveugle ou malvoyante, en aluminium, pliante en 4 segments.\n\n- Hauteur : 120 cm\n- Poids : 0,3 kg\n- Référence : FS-936L",
+  "descriptionAr": "عصا للمكفوفين وضعاف البصر من الألومنيوم، قابلة للطي إلى 4 أجزاء.\n\n- الطول: 120 سم\n- الوزن: 0.3 كغ\n- المرجع: FS-936L",
+  "images": [
+   "/catalogue/canne-pliable-pour-malvoyant.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "canne-quadripode",
+  "collection": "aide-a-la-marche",
+  "sku": "FS-922",
+  "nameFr": "Canne quadripode",
+  "nameAr": "عصا رباعية الأرجل",
+  "shortDescFr": "Canne à quatre pieds très stable, réglable de 72,5 à 95 cm.",
+  "shortDescAr": "عصا بأربع أرجل ثابتة جداً، قابلة للتعديل من 72.5 إلى 95 سم.",
+  "descriptionFr": "Canne en aluminium à quatre pieds, pour les personnes âgées qui ont besoin d'un appui très stable.\n\n- Réglable en hauteur de 72,5 à 95 cm\n- Poids : 1,1 kg\n- Référence : FS-922",
+  "descriptionAr": "عصا من الألومنيوم بأربع أرجل لكبار السن الذين يحتاجون سنداً ثابتاً جداً.\n\n- قابلة لتعديل الارتفاع من 72.5 إلى 95 سم\n- الوزن: 1.1 كغ\n- المرجع: FS-922",
+  "images": [
+   "/catalogue/canne-quadripode.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "canne-siege-pliable",
+  "collection": "aide-a-la-marche",
+  "sku": "FS-940L",
+  "nameFr": "Canne-siège pliable",
+  "nameAr": "عصا بمقعد قابلة للطي",
+  "shortDescFr": "Canne qui se transforme en siège pour se reposer partout.",
+  "shortDescAr": "عصا تتحول إلى مقعد للراحة في أي مكان.",
+  "descriptionFr": "Canne en aluminium qui se déplie en petit siège, pratique pour se reposer pendant une promenade ou une file d'attente.\n\n- Hauteur : 79 cm\n- Siège : 49 cm\n- Poids : 0,8 kg\n- Référence : FS-940L",
+  "descriptionAr": "عصا من الألومنيوم تتحول إلى مقعد صغير، عملية للراحة أثناء المشي أو الانتظار.\n\n- الارتفاع: 79 سم\n- المقعد: 49 سم\n- الوزن: 0.8 كغ\n- المرجع: FS-940L",
+  "images": [
+   "/catalogue/canne-siege-pliable.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "canne-telescopique-en-aluminium",
+  "collection": "aide-a-la-marche",
+  "sku": "GARCIA-434",
+  "nameFr": "Canne télescopique en aluminium",
+  "nameAr": "عصا تلسكوبية من الألومنيوم",
+  "shortDescFr": "Canne légère réglable en hauteur.",
+  "shortDescAr": "عصا خفيفة قابلة لتعديل الارتفاع.",
+  "descriptionFr": "Canne télescopique en aluminium, légère et réglable en hauteur pour s'adapter à chaque utilisateur.\n\n- Fabrication espagnole (Garcia)\n- Référence : GARCIA-434",
+  "descriptionAr": "عصا تلسكوبية من الألومنيوم، خفيفة وقابلة لتعديل الارتفاع لتناسب كل مستعمل.\n\n- صنع إسباني (Garcia)\n- المرجع: GARCIA-434",
+  "images": [
+   "/catalogue/canne-telescopique-en-aluminium.webp"
+  ],
+  "brand": "garcia"
+ },
+ {
+  "slug": "canne-tripode",
+  "collection": "aide-a-la-marche",
+  "sku": "FS-926",
+  "nameFr": "Canne tripode",
+  "nameAr": "عصا ثلاثية الأرجل",
+  "shortDescFr": "Canne à trois pieds, réglable de 72,5 à 95 cm.",
+  "shortDescAr": "عصا بثلاث أرجل، قابلة للتعديل من 72.5 إلى 95 سم.",
+  "descriptionFr": "Canne en aluminium à trois pieds, plus stable qu'une canne simple.\n\n- Réglable en hauteur de 72,5 à 95 cm\n- Poids : 1,1 kg\n- Référence : FS-926",
+  "descriptionAr": "عصا من الألومنيوم بثلاث أرجل، أكثر ثباتاً من العصا العادية.\n\n- قابلة لتعديل الارتفاع من 72.5 إلى 95 سم\n- الوزن: 1.1 كغ\n- المرجع: FS-926",
+  "images": [
+   "/catalogue/canne-tripode.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "cape-chauffante-beurer-hd-50",
+  "collection": "hygiene-confort",
+  "sku": "HD-50",
+  "nameFr": "Cape chauffante Beurer HD 50",
+  "nameAr": "رداء مدفئ Beurer HD 50",
+  "shortDescFr": "Cape chauffante douce en polaire, 6 niveaux de température.",
+  "shortDescAr": "رداء مدفئ ناعم من البوليستر الصوفي، 6 مستويات حرارة.",
+  "descriptionFr": "Cape chauffante douce et moelleuse en fibre polaire, idéale pour se réchauffer en hiver.\n\n- 6 réglages électroniques de température\n- Arrêt automatique après environ 3 heures\n- Système de sécurité Beurer (BSS)\n- Lavable en machine à 30 °C (alimentation amovible)\n- Environ 145 x 100 cm, 100 W\n- Textiles certifiés Oeko-Tex Standard 100\n- Référence : HD-50",
+  "descriptionAr": "رداء مدفئ ناعم من البوليستر الصوفي، مثالي للتدفئة في الشتاء.\n\n- 6 مستويات حرارة إلكترونية\n- إطفاء تلقائي بعد حوالي 3 ساعات\n- نظام أمان Beurer (BSS)\n- قابل للغسل في الآلة على 30 درجة (بعد نزع الكابل)\n- حوالي 145 × 100 سم، 100 واط\n- أقمشة حاصلة على شهادة Oeko-Tex Standard 100\n- المرجع: HD-50",
+  "images": [
+   "/catalogue/cape-chauffante-beurer-hd-50.webp"
+  ],
+  "brand": "beurer"
+ },
+ {
+  "slug": "ceinture-brava-pour-stomie",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Ceinture Brava pour stomie",
+  "nameAr": "حزام Brava للفغرة",
+  "shortDescFr": "Ceinture de maintien pour poche de stomie Coloplast Brava.",
+  "shortDescAr": "حزام لتثبيت كيس الفغرة Coloplast Brava.",
+  "descriptionFr": "Ceinture Brava (Coloplast) qui maintient la poche de stomie en place et apporte plus de sécurité au quotidien.\n\n- Élastique et réglable\n- Compatible avec les poches munies d'attaches pour ceinture",
+  "descriptionAr": "حزام Brava من Coloplast يثبت كيس الفغرة في مكانه ويمنح أماناً أكثر في الحياة اليومية.\n\n- مرن وقابل للتعديل\n- متوافق مع الأكياس المزودة بحلقات للحزام",
+  "images": [
+   "/catalogue/ceinture-brava-pour-stomie.webp"
+  ],
+  "brand": "coloplast"
+ },
+ {
+  "slug": "ceinture-de-grossesse-lombaire",
+  "collection": "ceinture-lombaire",
+  "sku": null,
+  "nameFr": "Ceinture de grossesse lombaire",
+  "nameAr": "حزام الحمل لدعم أسفل الظهر",
+  "shortDescFr": "Soulage les douleurs lombaires pendant la grossesse.",
+  "shortDescAr": "يخفف آلام أسفل الظهر أثناء الحمل.",
+  "descriptionFr": "Ceinture de soutien lombaire élastique pour la femme enceinte, avec 4 baleines souples.\n\n- Soulage les lombalgies pendant la grossesse\n- Aide à contrôler la cambrure des derniers mois\n- Sangles latérales élastiques réglables\n- Velours doux et hypoallergénique\n- Hauteur : 14 cm devant, 24 cm derrière\n- Tailles (tour de hanches) : S 80-105 cm, M 106-122 cm, L 123-140 cm",
+  "descriptionAr": "حزام مرن لدعم أسفل الظهر للمرأة الحامل، مزود بـ4 دعامات لينة.\n\n- يخفف آلام أسفل الظهر أثناء الحمل\n- يساعد على التحكم في تقوس الظهر في الأشهر الأخيرة\n- أحزمة جانبية مرنة وقابلة للتعديل\n- قماش مخملي ناعم ومضاد للحساسية\n- الارتفاع: 14 سم من الأمام و24 سم من الخلف\n- المقاسات (محيط الورك): S من 80 إلى 105 سم، M من 106 إلى 122 سم، L من 123 إلى 140 سم",
+  "images": [
+   "/catalogue/ceinture-de-grossesse-lombaire.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "ceinture-de-grossesse-en-velours",
+  "collection": "ceinture-lombaire",
+  "sku": null,
+  "nameFr": "Ceinture de grossesse en velours",
+  "nameAr": "حزام الحمل المخملي",
+  "shortDescFr": "Ceinture lombaire élastique qui soulage le dos pendant la grossesse.",
+  "shortDescAr": "حزام مرن لأسفل الظهر يخفف آلام الظهر أثناء الحمل.",
+  "descriptionFr": "Ceinture de soutien lombaire élastique avec 4 baleines souples, en velours doux auto-agrippant.\n\n- Soulage les lombalgies pendant la grossesse\n- Limite la cambrure excessive des derniers mois\n- Sangles latérales élastiques réglables avec passants\n- Tissu hypoallergénique",
+  "descriptionAr": "حزام مرن لدعم أسفل الظهر مزود بـ4 دعامات لينة، من قماش مخملي ناعم بلاصق.\n\n- يخفف آلام أسفل الظهر أثناء الحمل\n- يحد من تقوس الظهر الزائد في الأشهر الأخيرة\n- أحزمة جانبية مرنة قابلة للتعديل\n- قماش مضاد للحساسية",
+  "images": [
+   "/catalogue/ceinture-de-grossesse-en-velours.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "ceinture-herniaire-double",
+  "collection": "ceinture-lombaire",
+  "sku": null,
+  "nameFr": "Ceinture herniaire double",
+  "nameAr": "حزام الفتق المزدوج",
+  "shortDescFr": "Ceinture à deux pelotes pour hernies inguinales des deux côtés.",
+  "shortDescAr": "حزام بوسادتين للفتق الإربي من الجهتين.",
+  "descriptionFr": "Ceinture élastique (polyester et polyamide, 5 cm) avec deux pelotes herniaires droite et gauche en latex moussant, lavables.\n\n- Indications : hernies inguinales bilatérales légères, moyennes ou fortes\n- Stabilise l'évolution de la hernie\n- Tailles (tour de ceinture) : 80 à 120 cm",
+  "descriptionAr": "حزام مرن (بوليستر وبولياميد، 5 سم) بوسادتين يمنى ويسرى من اللاتكس الإسفنجي، قابلتين للغسل.\n\n- الاستعمال: الفتق الإربي في الجهتين، خفيف أو متوسط أو قوي\n- يحد من تطور الفتق\n- المقاسات (محيط الخصر): من 80 إلى 120 سم",
+  "images": [
+   "/catalogue/ceinture-herniaire-double.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "ceinture-herniaire-droite-ou-gauche",
+  "collection": "ceinture-lombaire",
+  "sku": null,
+  "nameFr": "Ceinture herniaire droite ou gauche",
+  "nameAr": "حزام الفتق الأيمن أو الأيسر",
+  "shortDescFr": "Ceinture à une pelote pour hernie inguinale d'un côté.",
+  "shortDescAr": "حزام بوسادة واحدة للفتق الإربي في جهة واحدة.",
+  "descriptionFr": "Ceinture élastique (polyester et polyamide, 5 cm) avec une pelote herniaire en latex moussant, lavable.\n\n- Indications : hernie inguinale droite ou gauche, légère à forte\n- Références : 4060 (droite), 4065 (gauche)\n- Tailles (tour de ceinture) : 80 à 120 cm",
+  "descriptionAr": "حزام مرن (بوليستر وبولياميد، 5 سم) بوسادة فتق من اللاتكس الإسفنجي، قابلة للغسل.\n\n- الاستعمال: الفتق الإربي الأيمن أو الأيسر، من خفيف إلى قوي\n- المراجع: 4060 (يمين)، 4065 (يسار)\n- المقاسات (محيط الخصر): من 80 إلى 120 سم",
+  "images": [
+   "/catalogue/ceinture-herniaire-droite-ou-gauche.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "ceinture-pour-hernie-ombilicale",
+  "collection": "ceinture-lombaire",
+  "sku": null,
+  "nameFr": "Ceinture pour hernie ombilicale",
+  "nameAr": "حزام فتق السرة",
+  "shortDescFr": "Ceinture à pelote pour hernie ombilicale.",
+  "shortDescAr": "حزام بوسادة لفتق السرة.",
+  "descriptionFr": "Ceinture élastique (polyester et polyamide, 5 cm) avec pelote herniaire en latex moussant, lavable.\n\n- Indications : hernie ombilicale légère, moyenne ou forte\n- Stabilise et réduit la hernie\n- Tailles (tour de ceinture) : 80 à 120 cm",
+  "descriptionAr": "حزام مرن (بوليستر وبولياميد، 5 سم) بوسادة من اللاتكس الإسفنجي، قابلة للغسل.\n\n- الاستعمال: فتق السرة الخفيف أو المتوسط أو القوي\n- يثبت الفتق ويقلصه\n- المقاسات (محيط الخصر): من 80 إلى 120 سم",
+  "images": [
+   "/catalogue/ceinture-pour-hernie-ombilicale.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "ceinture-sacro-lombaire-lombax-semi-rigide",
+  "collection": "ceinture-lombaire",
+  "sku": null,
+  "nameFr": "Ceinture sacro-lombaire Lombax semi-rigide",
+  "nameAr": "حزام قطني عجزي Lombax شبه صلب",
+  "shortDescFr": "Ceinture semi-rigide respirante à double fermeture et 4 baleines acier.",
+  "shortDescAr": "حزام شبه صلب يسمح بالتهوية، بإغلاق مزدوج و4 دعامات فولاذية.",
+  "descriptionFr": "Ceinture sacro-lombaire semi-rigide en tricot élastique respirant, doublée de Poromax® qui évacue l'humidité.\n\n- Traitement antibactérien Thermy-tex contre les odeurs\n- 4 baleines en acier préformées au dos\n- Double fermeture pour un serrage précis\n- Indications : lombalgies, sciatiques, maintien du bas du dos",
+  "descriptionAr": "حزام قطني عجزي شبه صلب من نسيج مرن يسمح بالتهوية، مبطن بـPoromax® الذي يمتص الرطوبة.\n\n- معالجة مضادة للبكتيريا Thermy-tex ضد الروائح\n- 4 دعامات فولاذية مشكلة في الخلف\n- إغلاق مزدوج لشد دقيق\n- الاستعمال: آلام أسفل الظهر، عرق النسا، دعم أسفل الظهر",
+  "images": [
+   "/catalogue/ceinture-sacro-lombaire-lombax-semi-rigide.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "ceinture-sacro-lombaire-flexible",
+  "collection": "ceinture-lombaire",
+  "sku": null,
+  "nameFr": "Ceinture sacro-lombaire flexible",
+  "nameAr": "حزام قطني عجزي مرن",
+  "shortDescFr": "Ceinture aérée avec bandes de tension croisées et plaque lombaire amovible.",
+  "shortDescAr": "حزام يسمح بالتهوية بأشرطة شد متقاطعة ولوحة قطنية قابلة للنزع.",
+  "descriptionFr": "Ceinture sacro-lombaire semi-rigide en matériau aéré multibandes.\n\n- Deux bandes élastiques de tension croisées au dos\n- Baleines verticales au dos, fermeture avant velcro\n- Plaque lombaire en mousse amovible pour plus de chaleur\n- Fort maintien de la région lombaire",
+  "descriptionAr": "حزام قطني عجزي شبه صلب من مادة متعددة الأشرطة تسمح بالتهوية.\n\n- شريطان مرنان للشد متقاطعان في الخلف\n- دعامات عمودية في الخلف وإغلاق أمامي بالفيلكرو\n- لوحة قطنية من الإسفنج قابلة للنزع لدفء أكثر\n- دعم قوي لمنطقة أسفل الظهر",
+  "images": [
+   "/catalogue/ceinture-sacro-lombaire-flexible.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "compresses-steriles",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Compresses stériles",
+  "nameAr": "كمادات معقمة",
+  "shortDescFr": "Compresses hydrophiles 100 % coton, plusieurs tailles.",
+  "shortDescAr": "كمادات ماصة من القطن 100٪، بعدة مقاسات.",
+  "descriptionFr": "Compresses stériles hydrophiles 100 % coton pour les soins de plaies et les pansements.\n\n- Tailles : 10 x 10, 20 x 20, 30 x 30, 40 x 40",
+  "descriptionAr": "كمادات معقمة ماصة من القطن 100٪ للعناية بالجروح والضمادات.\n\n- المقاسات: 10×10، 20×20، 30×30، 40×40",
+  "images": [
+   "/catalogue/compresses-steriles.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "concentrateur-d-oxygene-5-l",
+  "collection": "respiratoire",
+  "sku": null,
+  "nameFr": "Concentrateur d'oxygène 5 L",
+  "nameAr": "مُكثّف الأكسجين 5 لتر",
+  "shortDescFr": "Concentrateur silencieux et robuste, utilisable 24 h/24.",
+  "shortDescAr": "مكثف هادئ ومتين، يمكن استعماله 24 ساعة على 24.",
+  "descriptionFr": "Le concentrateur Optimox-5 fournit de l'oxygène à domicile, performant même en utilisation continue.\n\n- Débit jusqu'à 5 L/min\n- Silencieux et robuste, utilisable 24 h/24\n- Tamis moléculaires durables\n- Écran LCD lumineux\n- Alarme de pureté d'oxygène\n- Certifié CE, ISO 13485, approuvé TÜV SÜD",
+  "descriptionAr": "يوفر المكثف Optimox-5 الأكسجين في المنزل بأداء عالٍ حتى في الاستعمال المتواصل.\n\n- تدفق يصل إلى 5 لتر في الدقيقة\n- هادئ ومتين، يعمل 24 ساعة على 24\n- مناخل جزيئية طويلة الأمد\n- شاشة LCD مضيئة\n- إنذار لنقاوة الأكسجين\n- حاصل على شهادة CE وISO 13485 وموافقة TÜV SÜD",
+  "images": [
+   "/catalogue/concentrateur-d-oxygene-5-l.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "correcteur-d-hallux-valgus-de-nuit",
+  "collection": "attelle-de-zimmer",
+  "sku": null,
+  "nameFr": "Correcteur d'hallux valgus de nuit",
+  "nameAr": "مقوم إبهام القدم الليلي",
+  "shortDescFr": "Attelle de nuit en thermoplastique pour corriger l'oignon.",
+  "shortDescAr": "جبيرة ليلية من البلاستيك الحراري لتقويم انحراف إبهام القدم.",
+  "descriptionFr": "Correcteur de nuit HV-33 en thermoplastique et velours, fermeture à micro-crochet.\n\n- Coussin amortisseur sur l'orteil\n- La sangle de pression maintient le premier métatarse en bonne position pendant la nuit\n- Diminue la douleur et freine l'évolution de l'hallux valgus",
+  "descriptionAr": "مقوم ليلي HV-33 من البلاستيك الحراري والمخمل، بإغلاق لاصق.\n\n- وسادة ممتصة للصدمات على الإصبع\n- يحافظ حزام الضغط على وضعية صحيحة لعظم المشط الأول أثناء الليل\n- يخفف الألم ويحد من تطور انحراف الإبهام",
+  "images": [
+   "/catalogue/correcteur-d-hallux-valgus-de-nuit.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "coussin-anti-escarres-circulaire-gonflable",
+  "collection": "matelas-anti-escarre",
+  "sku": "OP-8202",
+  "nameFr": "Coussin anti-escarres circulaire gonflable",
+  "nameAr": "وسادة دائرية منفوخة ضد قرح الفراش",
+  "shortDescFr": "Coussin à air en anneau qui réduit la pression en position assise.",
+  "shortDescAr": "وسادة هوائية على شكل حلقة تخفف الضغط أثناء الجلوس.",
+  "descriptionFr": "Coussin à air circulaire anti-escarres.\n\n- Réduit la pression sur la peau et favorise la circulation sanguine\n- Aide à la détente musculaire\n- Diamètre intérieur 13 cm, extérieur 39 cm\n- Matière : PVC\n- Référence : OP-8202",
+  "descriptionAr": "وسادة هوائية دائرية ضد قرح الفراش.\n\n- تخفف الضغط على الجلد وتنشط الدورة الدموية\n- تساعد على ارتخاء العضلات\n- القطر الداخلي 13 سم والخارجي 39 سم\n- المادة: PVC\n- المرجع: OP-8202",
+  "images": [
+   "/catalogue/coussin-anti-escarres-circulaire-gonflable.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "coussin-circulaire-a-memoire-de-forme",
+  "collection": "matelas-anti-escarre",
+  "sku": "MLVC-03",
+  "nameFr": "Coussin circulaire à mémoire de forme",
+  "nameAr": "وسادة دائرية بالذاكرة الشكلية",
+  "shortDescFr": "Coussin en mousse mémoire à centre ouvert, pour les hémorroïdes et cicatrices.",
+  "shortDescAr": "وسادة من الإسفنج الذكي بوسط مفتوح، للبواسير والندوب.",
+  "descriptionFr": "Coussin élastique en polyuréthane à mémoire de forme, avec centre circulaire ouvert.\n\n- Soulage les douleurs des os, des hanches, les hémorroïdes et les cicatrices\n- Confortable même assis longtemps\n- Hygiénique, sans CFC ni substance cancérigène\n- Dimensions : 44 x 10 cm\n- Référence : MLVC-03",
+  "descriptionAr": "وسادة مرنة من البولي يوريثان بالذاكرة الشكلية بوسط دائري مفتوح.\n\n- تخفف آلام العظام والورك والبواسير والندوب\n- مريحة حتى عند الجلوس الطويل\n- صحية، خالية من CFC والمواد المسرطنة\n- المقاسات: 44 × 10 سم\n- المرجع: MLVC-03",
+  "images": [
+   "/catalogue/coussin-circulaire-a-memoire-de-forme.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "coussin-anti-escarres-pour-fauteuil-roulant",
+  "collection": "matelas-anti-escarre",
+  "sku": "MLVC-04",
+  "nameFr": "Coussin anti-escarres pour fauteuil roulant",
+  "nameAr": "وسادة ضد قرح الفراش للكرسي المتحرك",
+  "shortDescFr": "Coussin viscoélastique qui répartit les points de pression en position assise.",
+  "shortDescAr": "وسادة من الإسفنج اللزج المرن توزع نقاط الضغط أثناء الجلوس.",
+  "descriptionFr": "Coussin de positionnement en mousse viscoélastique qui épouse la forme du corps.\n\n- Répartit les points de pression et prévient les escarres\n- Pour fauteuil roulant, chaise ou fauteuil\n- Confort d'assise optimal\n- Référence : MLVC-04",
+  "descriptionAr": "وسادة لتثبيت الجلوس من الإسفنج اللزج المرن تتكيف مع شكل الجسم.\n\n- توزع نقاط الضغط وتقي من قرح الفراش\n- للكرسي المتحرك أو الكرسي العادي أو الأريكة\n- راحة مثالية أثناء الجلوس\n- المرجع: MLVC-04",
+  "images": [
+   "/catalogue/coussin-anti-escarres-pour-fauteuil-roulant.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "deambulateur-articule-pliable",
+  "collection": "aide-a-la-marche",
+  "sku": null,
+  "nameFr": "Déambulateur articulé pliable",
+  "nameAr": "مشاية مفصلية قابلة للطي",
+  "shortDescFr": "Déambulateur articulé en aluminium, réglable de 74,5 à 92 cm.",
+  "shortDescAr": "مشاية مفصلية من الألومنيوم، قابلة للتعديل من 74.5 إلى 92 سم.",
+  "descriptionFr": "Déambulateur articulé en aluminium léger avec embouts en caoutchouc : on avance un côté après l'autre.\n\n- Réglable en hauteur de 74,5 à 92 cm\n- Dimensions : 56 x 57 cm, pliable\n- Charge maximale : 100 kg",
+  "descriptionAr": "مشاية مفصلية من الألومنيوم الخفيف بأطراف مطاطية: تتقدم جهة بعد الأخرى.\n\n- قابلة لتعديل الارتفاع من 74.5 إلى 92 سم\n- المقاسات: 56 × 57 سم، قابلة للطي\n- الحمولة القصوى: 100 كغ",
+  "images": [
+   "/catalogue/deambulateur-articule-pliable.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "deambulateur-fixe-pliable",
+  "collection": "aide-a-la-marche",
+  "sku": null,
+  "nameFr": "Déambulateur fixe pliable",
+  "nameAr": "مشاية ثابتة قابلة للطي",
+  "shortDescFr": "Déambulateur en aluminium léger, réglable de 74,5 à 92 cm.",
+  "shortDescAr": "مشاية من الألومنيوم الخفيف، قابلة للتعديل من 74.5 إلى 92 سم.",
+  "descriptionFr": "Déambulateur en aluminium léger avec embouts en caoutchouc, pliable pour le rangement et le transport.\n\n- Réglable en hauteur de 74,5 à 92 cm\n- Dimensions : 56 x 57 cm\n- Charge maximale : 100 kg",
+  "descriptionAr": "مشاية من الألومنيوم الخفيف بأطراف مطاطية، قابلة للطي للتخزين والنقل.\n\n- قابلة لتعديل الارتفاع من 74.5 إلى 92 سم\n- المقاسات: 56 × 57 سم\n- الحمولة القصوى: 100 كغ",
+  "images": [
+   "/catalogue/deambulateur-fixe-pliable.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "deambulateur-pliable-enfant",
+  "collection": "aide-a-la-marche",
+  "sku": null,
+  "nameFr": "Déambulateur pliable enfant",
+  "nameAr": "مشاية قابلة للطي للأطفال",
+  "shortDescFr": "Déambulateur pour enfant, réglable de 50 à 61 cm.",
+  "shortDescAr": "مشاية للأطفال، قابلة للتعديل من 50 إلى 61 سم.",
+  "descriptionFr": "Déambulateur pliable pour enfant, en tube résistant.\n\n- Réglable en hauteur de 50 à 61 cm\n- Se plie pour le transport",
+  "descriptionAr": "مشاية قابلة للطي للأطفال من أنابيب متينة.\n\n- قابلة لتعديل الارتفاع من 50 إلى 61 سم\n- تُطوى للنقل",
+  "images": [
+   "/catalogue/deambulateur-pliable-enfant.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "drap-d-examen-en-papier",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Drap d'examen en papier",
+  "nameAr": "ورق فحص طبي",
+  "shortDescFr": "Rouleau de papier 2 plis prédécoupé pour table d'examen, lot de 10.",
+  "shortDescAr": "لفافة ورق بطبقتين مقطعة مسبقاً لطاولة الفحص، عبوة من 10.",
+  "descriptionFr": "Drap d'examen en papier blanc pour tables et divans de consultation.\n\n- Papier 2 plis prédécoupé\n- Dimensions : 40 m x 50 cm\n- Conditionnement : 10 rouleaux",
+  "descriptionAr": "ورق فحص أبيض لطاولات وأسرّة الفحص.\n\n- ورق بطبقتين مقطع مسبقاً\n- المقاسات: 40 م × 50 سم\n- العبوة: 10 لفافات",
+  "images": [
+   "/catalogue/drap-d-examen-en-papier.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "embouts-pour-cannes-et-bequilles",
+  "collection": "aide-a-la-marche",
+  "sku": "EMB",
+  "nameFr": "Embouts pour cannes et béquilles",
+  "nameAr": "أطراف مطاطية للعصي والعكازات",
+  "shortDescFr": "Embouts de rechange résistants pour béquilles, cannes anglaises, tripodes et quadripodes.",
+  "shortDescAr": "أطراف احتياطية متينة للعكازات والعصي الثلاثية والرباعية.",
+  "descriptionFr": "Embouts en caoutchouc de rechange, avec anneau renforcé et large base pour plus de stabilité.\n\n- Embout jaune pour béquille : diamètre 43 mm\n- Embout gris ou noir pour canne anglaise : base 38 mm, tube 18 mm\n- Modèles pour cannes tripodes et quadripodes\n- Référence : EMB",
+  "descriptionAr": "أطراف مطاطية احتياطية بحلقة مقواة وقاعدة عريضة لثبات أكثر.\n\n- طرف أصفر للعكاز: قطر 43 ملم\n- طرف رمادي أو أسود للعكاز الإنجليزي: قاعدة 38 ملم وأنبوب 18 ملم\n- نماذج للعصي الثلاثية والرباعية\n- المرجع: EMB",
+  "images": [
+   "/catalogue/embouts-pour-cannes-et-bequilles.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "enfile-bas-de-contention",
+  "collection": "consommables",
+  "sku": "GF-0099",
+  "nameFr": "Enfile-bas de contention",
+  "nameAr": "أداة لبس الجوارب الضاغطة",
+  "shortDescFr": "Pour enfiler bas et chaussettes sans se baisser.",
+  "shortDescAr": "لارتداء الجوارب دون الانحناء.",
+  "descriptionFr": "Aide technique pour enfiler les bas de contention ou les chaussettes sans se baisser et sans effort.\n\n- Idéal après une opération ou pour les personnes à mobilité réduite\n- Référence : GF-0099",
+  "descriptionAr": "أداة مساعدة لارتداء الجوارب الضاغطة أو العادية دون انحناء ودون جهد.\n\n- مثالية بعد العمليات أو لذوي الحركة المحدودة\n- المرجع: GF-0099",
+  "images": [
+   "/catalogue/enfile-bas-de-contention.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "epauliere-en-neoprene",
+  "collection": "attelle-de-zimmer",
+  "sku": null,
+  "nameFr": "Épaulière en néoprène",
+  "nameAr": "دعامة الكتف من النيوبرين",
+  "shortDescFr": "Maintien thermique de l'épaule, modèle droit ou gauche.",
+  "shortDescAr": "دعم حراري للكتف، نموذج أيمن أو أيسر.",
+  "descriptionFr": "Épaulière en néoprène en forme de manche, maintenue sous l'aisselle opposée.\n\n- Effets : thermocompression et maintien de l'articulation\n- Indications : subluxations de l'épaule, légères instabilités, douleurs de longue durée\n- Références : 4801 (droite), 4802 (gauche)",
+  "descriptionAr": "دعامة كتف من النيوبرين على شكل كم، تُثبت تحت الإبط المقابل.\n\n- التأثير: ضغط حراري وتثبيت للمفصل\n- الاستعمال: خلع جزئي للكتف، عدم ثبات خفيف، آلام طويلة الأمد\n- المراجع: 4801 (يمين)، 4802 (يسار)",
+  "images": [
+   "/catalogue/epauliere-en-neoprene.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "fauteuil-pese-personne",
+  "collection": "pesage",
+  "sku": "7802-70-402",
+  "nameFr": "Fauteuil pèse-personne",
+  "nameAr": "كرسي ميزان للأشخاص",
+  "shortDescFr": "Pesée assise sécurisée, avec tare, mémoire et accoudoirs rabattables.",
+  "shortDescAr": "وزن آمن في وضعية الجلوس، مع الطرح والذاكرة ومساند قابلة للطي.",
+  "descriptionFr": "Fauteuil de pesée pour les patients qui ne peuvent pas rester debout.\n\n- Fonction tare (coussin, linge…) et fonction mémoire\n- Assise ergonomique facile à nettoyer\n- Repose-pieds et accoudoirs rabattables\n- Blocage des 2 roues arrière pour un transfert sécurisé\n- Extinction automatique\n- Référence : 7802-70-402",
+  "descriptionAr": "كرسي وزن للمرضى الذين لا يستطيعون الوقوف.\n\n- وظيفة الطرح (وسادة، ملابس…) ووظيفة الذاكرة\n- مقعد مريح وسهل التنظيف\n- مسند للقدمين ومساند للذراعين قابلة للطي\n- قفل العجلتين الخلفيتين لنقل آمن\n- إطفاء تلقائي\n- المرجع: 7802-70-402",
+  "images": [
+   "/catalogue/fauteuil-pese-personne.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "fauteuil-roulant-inclinable",
+  "collection": "chaise-roulante",
+  "sku": null,
+  "nameFr": "Fauteuil roulant inclinable",
+  "nameAr": "كرسي متحرك قابل للإمالة",
+  "shortDescFr": "Fauteuil en aluminium avec dossier inclinable et appui-tête, pour patients très dépendants.",
+  "shortDescAr": "كرسي من الألومنيوم بظهر قابل للإمالة ومسند للرأس، للمرضى ذوي الاعتماد الكبير.",
+  "descriptionFr": "Fauteuil roulant en aluminium adapté aux personnes tétraplégiques ou hémiplégiques.\n\n- Dossier inclinable en position repos\n- Appui-tête réglable\n- Accoudoirs amovibles\n- Repose-jambes relevables\n- Angle d'assise réglable\n- Ceinture de sécurité",
+  "descriptionAr": "كرسي متحرك من الألومنيوم مناسب لمرضى الشلل الرباعي أو النصفي.\n\n- ظهر قابل للإمالة لوضعية الراحة\n- مسند رأس قابل للتعديل\n- مساند ذراع قابلة للنزع\n- مساند أرجل قابلة للرفع\n- زاوية مقعد قابلة للتعديل\n- حزام أمان",
+  "images": [
+   "/catalogue/fauteuil-roulant-inclinable.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "filtre-d-admission-pour-concentrateur",
+  "collection": "respiratoire",
+  "sku": "1131249",
+  "nameFr": "Filtre d'admission pour concentrateur",
+  "nameAr": "فلتر الدخول لمكثف الأكسجين",
+  "shortDescFr": "Filtre d'entrée d'air pour concentrateurs Perfecto2, Perfecto2V et Platinum 9L.",
+  "shortDescAr": "فلتر دخول الهواء لمكثفات Perfecto2 وPerfecto2V وPlatinum 9L.",
+  "descriptionFr": "Filtre d'admission d'air placé à l'intérieur du concentrateur : il retient les particules restantes avant la production d'oxygène.\n\n- Compatible : Perfecto2, Perfecto2V, Platinum 9L\n- Référence : 1131249",
+  "descriptionAr": "فلتر لدخول الهواء داخل المكثف: يلتقط الجزيئات المتبقية قبل إنتاج الأكسجين.\n\n- متوافق مع: Perfecto2 وPerfecto2V وPlatinum 9L\n- المرجع: 1131249",
+  "images": [
+   "/catalogue/filtre-d-admission-pour-concentrateur.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "filtre-de-sortie-hepa-pour-concentrateur",
+  "collection": "respiratoire",
+  "sku": "P0750-030",
+  "nameFr": "Filtre de sortie HEPA pour concentrateur",
+  "nameAr": "فلتر HEPA لمخرج مكثف الأكسجين",
+  "shortDescFr": "Filtre antibactérien haute efficacité, filtre au moins 99,97 % des particules.",
+  "shortDescAr": "فلتر مضاد للبكتيريا عالي الكفاءة، يصفي 99.97٪ على الأقل من الجزيئات.",
+  "descriptionFr": "Filtre antibactérien HEPA situé à la sortie d'oxygène du concentrateur.\n\n- Filtre au moins 99,97 % des particules\n- Garantit un oxygène propre au patient\n- Référence : P0750-030",
+  "descriptionAr": "فلتر HEPA مضاد للبكتيريا موجود عند مخرج الأكسجين في المكثف.\n\n- يصفي 99.97٪ على الأقل من الجزيئات\n- يضمن أكسجيناً نظيفاً للمريض\n- المرجع: P0750-030",
+  "images": [
+   "/catalogue/filtre-de-sortie-hepa-pour-concentrateur.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "gants-5-doigts-en-plastique",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Gants 5 doigts en plastique",
+  "nameAr": "قفازات بلاستيكية بخمسة أصابع",
+  "shortDescFr": "Gants plastique transparents à usage unique, sachet de 100.",
+  "shortDescAr": "قفازات بلاستيكية شفافة للاستعمال مرة واحدة، كيس من 100.",
+  "descriptionFr": "Gants en plastique transparent piqué, à usage unique.\n\n- Non stériles\n- Taille : L\n- Sachet de 100 unités",
+  "descriptionAr": "قفازات من البلاستيك الشفاف للاستعمال مرة واحدة.\n\n- غير معقمة\n- المقاس: L\n- كيس من 100 وحدة",
+  "images": [
+   "/catalogue/gants-5-doigts-en-plastique.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "gants-d-examen-latex-non-poudres",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Gants d'examen latex non poudrés",
+  "nameAr": "قفازات فحص من اللاتكس بدون بودرة",
+  "shortDescFr": "Gants latex hypoallergéniques, boîte de 100, tailles S/M/L.",
+  "shortDescAr": "قفازات لاتكس مضادة للحساسية، علبة من 100، مقاسات S/M/L.",
+  "descriptionFr": "Gants d'examen en latex blanc souple et résistant, forme anatomique.\n\n- Hypoallergéniques, non poudrés\n- Non stériles\n- Tailles : S, M, L\n- Boîte de 100 unités",
+  "descriptionAr": "قفازات فحص من اللاتكس الأبيض المرن والمتين، بشكل تشريحي.\n\n- مضادة للحساسية، بدون بودرة\n- غير معقمة\n- المقاسات: S وM وL\n- علبة من 100 وحدة",
+  "images": [
+   "/catalogue/gants-d-examen-latex-non-poudres.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "gants-d-examen-latex-poudres",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Gants d'examen latex poudrés",
+  "nameAr": "قفازات فحص من اللاتكس ببودرة",
+  "shortDescFr": "Gants latex légèrement poudrés, boîte de 100, tailles S/M/L.",
+  "shortDescAr": "قفازات لاتكس ببودرة خفيفة، علبة من 100، مقاسات S/M/L.",
+  "descriptionFr": "Gants d'examen en latex blanc souple et résistant, légèrement poudrés pour un enfilage facile.\n\n- Forme anatomique\n- Non stériles\n- Tailles : S, M, L\n- Boîte de 100 unités",
+  "descriptionAr": "قفازات فحص من اللاتكس الأبيض المرن والمتين، ببودرة خفيفة لسهولة الارتداء.\n\n- شكل تشريحي\n- غير معقمة\n- المقاسات: S وM وL\n- علبة من 100 وحدة",
+  "images": [
+   "/catalogue/gants-d-examen-latex-poudres.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "gants-d-examen-nitrile",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Gants d'examen nitrile",
+  "nameAr": "قفازات فحص من النتريل",
+  "shortDescFr": "Gants nitrile sans latex, non poudrés, boîte de 100.",
+  "shortDescAr": "قفازات نتريل بدون لاتكس وبدون بودرة، علبة من 100.",
+  "descriptionFr": "Gants d'examen en nitrile bleu-mauve résistant, idéal pour les personnes allergiques au latex.\n\n- Hypoallergéniques, non poudrés\n- Non stériles\n- Tailles : S, M, L\n- Boîte de 100 unités",
+  "descriptionAr": "قفازات فحص من النتريل الأزرق البنفسجي المتين، مثالية للأشخاص الذين لديهم حساسية من اللاتكس.\n\n- مضادة للحساسية، بدون بودرة\n- غير معقمة\n- المقاسات: S وM وL\n- علبة من 100 وحدة",
+  "images": [
+   "/catalogue/gants-d-examen-nitrile.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "gants-d-examen-vinyle",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Gants d'examen vinyle",
+  "nameAr": "قفازات فحص من الفينيل",
+  "shortDescFr": "Gants vinyle transparents, légèrement poudrés, boîte de 100.",
+  "shortDescAr": "قفازات فينيل شفافة ببودرة خفيفة، علبة من 100.",
+  "descriptionFr": "Gants d'examen en vinyle blanc transparent et souple.\n\n- Légèrement poudrés\n- Non stériles\n- Tailles : S, M, L\n- Boîte de 100 unités",
+  "descriptionAr": "قفازات فحص من الفينيل الأبيض الشفاف والمرن.\n\n- ببودرة خفيفة\n- غير معقمة\n- المقاسات: S وM وL\n- علبة من 100 وحدة",
+  "images": [
+   "/catalogue/gants-d-examen-vinyle.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "gants-chirurgicaux-latex-steriles",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Gants chirurgicaux latex stériles",
+  "nameAr": "قفازات جراحية معقمة من اللاتكس",
+  "shortDescFr": "Gants stériles à la paire, tailles 6,5 à 8.",
+  "shortDescAr": "قفازات معقمة بالزوج، مقاسات من 6.5 إلى 8.",
+  "descriptionFr": "Gants en latex blanc souple et résistant, stériles, vendus à la paire.\n\n- Forme anatomique, surface micro-texturée\n- Légèrement poudrés\n- Tailles : 6,5 – 7 – 7,5 – 8",
+  "descriptionAr": "قفازات من اللاتكس الأبيض المرن والمتين، معقمة، تباع بالزوج.\n\n- شكل تشريحي وسطح محبب\n- ببودرة خفيفة\n- المقاسات: 6.5 – 7 – 7.5 – 8",
+  "images": [
+   "/catalogue/gants-chirurgicaux-latex-steriles.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "chaise-garde-robe-pliable-en-inox",
+  "collection": "hygiene-confort",
+  "sku": null,
+  "nameFr": "Chaise garde-robe pliable en inox",
+  "nameAr": "كرسي مرحاض قابل للطي من الفولاذ",
+  "shortDescFr": "Chaise percée pliable à assise large, réglable de 44 à 54 cm.",
+  "shortDescAr": "كرسي مرحاض قابل للطي بمقعد عريض، قابل للتعديل من 44 إلى 54 سم.",
+  "descriptionFr": "Chaise garde-robe pliable en acier inoxydable, avec une assise large adaptée à toutes les morphologies.\n\n- Réglable en hauteur de 44 à 54 cm\n- Se plie pour le rangement",
+  "descriptionAr": "كرسي مرحاض قابل للطي من الفولاذ المقاوم للصدأ بمقعد عريض يناسب جميع الأجسام.\n\n- قابل لتعديل الارتفاع من 44 إلى 54 سم\n- يُطوى للتخزين",
+  "images": [
+   "/catalogue/chaise-garde-robe-pliable-en-inox.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "chaise-garde-robe-3-en-1",
+  "collection": "hygiene-confort",
+  "sku": null,
+  "nameFr": "Chaise garde-robe 3 en 1",
+  "nameAr": "كرسي مرحاض 3 في 1",
+  "shortDescFr": "Chaise percée, cadre de toilettes et rehausseur WC, avec seau.",
+  "shortDescAr": "كرسي مرحاض وإطار للمرحاض ورافع لمقعده، مع دلو.",
+  "descriptionFr": "Chaise percée 3 en 1 en acier inoxydable : chaise garde-robe, cadre de sécurité de toilettes et rehausseur WC réglable en hauteur.\n\n- Seau inclus\n- Cadre en acier inoxydable",
+  "descriptionAr": "كرسي مرحاض 3 في 1 من الفولاذ المقاوم للصدأ: كرسي مرحاض، وإطار أمان للمرحاض، ورافع لمقعد المرحاض قابل لتعديل الارتفاع.\n\n- الدلو مرفق\n- إطار من الفولاذ المقاوم للصدأ",
+  "images": [
+   "/catalogue/chaise-garde-robe-3-en-1.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "chaise-garde-robe-a-roues",
+  "collection": "hygiene-confort",
+  "sku": null,
+  "nameFr": "Chaise garde-robe à roues",
+  "nameAr": "كرسي مرحاض بعجلات",
+  "shortDescFr": "Chaise percée mobile avec 4 roues dont 2 à frein.",
+  "shortDescAr": "كرسي مرحاض متنقل بأربع عجلات منها اثنتان بفرامل.",
+  "descriptionFr": "Chaise garde-robe pliable sur roues, pratique pour déplacer le patient.\n\n- Accoudoirs fixes et poignée de poussée\n- 4 roues dont 2 à frein\n- Hauteur réglable\n- Seau ergonomique, se retire par le côté ou par le dessus",
+  "descriptionAr": "كرسي مرحاض قابل للطي بعجلات، عملي لنقل المريض.\n\n- مساند ذراع ثابتة ومقبض للدفع\n- 4 عجلات منها اثنتان بفرامل\n- ارتفاع قابل للتعديل\n- دلو مريح يُنزع من الجانب أو من الأعلى",
+  "images": [
+   "/catalogue/chaise-garde-robe-a-roues.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "garrot-elastique-a-clip",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Garrot élastique à clip",
+  "nameAr": "رباط ضاغط مرن بمشبك",
+  "shortDescFr": "Garrot en tissu élastique à ouverture rapide.",
+  "shortDescAr": "رباط ضاغط من القماش المرن بفتح سريع.",
+  "descriptionFr": "Garrot en tissu élastique extensible avec clip à ouverture rapide, pour les prises de sang et les injections.\n\n- Coloris : bleu, vert, orange, rose",
+  "descriptionAr": "رباط ضاغط من القماش المرن بمشبك سريع الفتح، لسحب الدم والحقن.\n\n- الألوان: أزرق، أخضر، برتقالي، وردي",
+  "images": [
+   "/catalogue/garrot-elastique-a-clip.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "garrot-epais-en-caoutchouc-vert",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Garrot épais en caoutchouc vert",
+  "nameAr": "رباط ضاغط سميك من المطاط الأخضر",
+  "shortDescFr": "Garrot en caoutchouc extensible, 75 x 1,8 cm.",
+  "shortDescAr": "رباط ضاغط من المطاط المرن، 75 × 1.8 سم.",
+  "descriptionFr": "Garrot en caoutchouc vert extensible.\n\n- Dimensions : 75 x 1,8 x 0,12 cm",
+  "descriptionAr": "رباط ضاغط من المطاط الأخضر المرن.\n\n- المقاسات: 75 × 1.8 × 0.12 سم",
+  "images": [
+   "/catalogue/garrot-epais-en-caoutchouc-vert.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "garrot-plat-en-caoutchouc-bleu",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Garrot plat en caoutchouc bleu",
+  "nameAr": "رباط ضاغط مسطح من المطاط الأزرق",
+  "shortDescFr": "Garrot plat en caoutchouc fin, 50 x 2,5 cm.",
+  "shortDescAr": "رباط ضاغط مسطح من المطاط الرقيق، 50 × 2.5 سم.",
+  "descriptionFr": "Garrot plat en caoutchouc fin bleu.\n\n- Dimensions : 50 x 2,5 x 0,1 cm",
+  "descriptionAr": "رباط ضاغط مسطح من المطاط الأزرق الرقيق.\n\n- المقاسات: 50 × 2.5 × 0.1 سم",
+  "images": [
+   "/catalogue/garrot-plat-en-caoutchouc-bleu.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "humidificateur-pour-detendeur-d-oxygene",
+  "collection": "respiratoire",
+  "sku": "OS-652",
+  "nameFr": "Humidificateur pour détendeur d'oxygène",
+  "nameAr": "مرطب لمنظم الأكسجين",
+  "shortDescFr": "Flacon humidificateur 200 cc pour oxygénothérapie.",
+  "shortDescAr": "قارورة ترطيب 200 سم³ للعلاج بالأكسجين.",
+  "descriptionFr": "Humidificateur à visser sur le détendeur d'oxygène : il humidifie l'oxygène pour éviter le dessèchement des voies respiratoires.\n\n- Capacité : 200 cc\n- Référence : OS-652",
+  "descriptionAr": "مرطب يُركب على منظم الأكسجين: يرطب الأكسجين لتفادي جفاف المجاري التنفسية.\n\n- السعة: 200 سم³\n- المرجع: OS-652",
+  "images": [
+   "/catalogue/humidificateur-pour-detendeur-d-oxygene.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "kit-d-accessoires-pour-nebuliseur-ih18",
+  "collection": "respiratoire",
+  "sku": "60108",
+  "nameFr": "Kit d'accessoires pour nébuliseur IH18",
+  "nameAr": "مجموعة ملحقات لجهاز البخار IH18",
+  "shortDescFr": "Embout buccal, ampoule, masques adulte et enfant, filtre et tuyau.",
+  "shortDescAr": "قطعة فم، أمبولة، أقنعة للكبار والأطفال، فلتر وأنبوب.",
+  "descriptionFr": "Kit de rechange pour le nébuliseur Beurer IH18.\n\n- Embout buccal\n- Ampoule de nébulisation\n- Masque adulte et masque enfant\n- Filtre de rechange\n- Tuyau de raccord\n- Référence : 60108",
+  "descriptionAr": "مجموعة احتياطية لجهاز البخار Beurer IH18.\n\n- قطعة للفم\n- أمبولة البخار\n- قناع للكبار وقناع للأطفال\n- فلتر احتياطي\n- أنبوب توصيل\n- المرجع: 60108",
+  "images": [
+   "/catalogue/kit-d-accessoires-pour-nebuliseur-ih18.webp"
+  ],
+  "brand": "beurer"
+ },
+ {
+  "slug": "insufflateur-en-silicone-adulte",
+  "collection": "respiratoire",
+  "sku": "34244",
+  "nameFr": "Insufflateur en silicone adulte",
+  "nameAr": "جهاز إنعاش يدوي من السيليكون للكبار",
+  "shortDescFr": "Ballon de réanimation transparent, autoclavable à 134 °C.",
+  "shortDescAr": "بالون إنعاش شفاف، قابل للتعقيم على 134 درجة.",
+  "descriptionFr": "Kit insufflateur manuel (type Ambu) pour adulte, en silicone et polysulfone transparents.\n\n- Totalement autoclavable à 134 °C, sans limite\n- Référence : 34244",
+  "descriptionAr": "جهاز إنعاش يدوي (نوع Ambu) للكبار، من السيليكون والبوليسلفون الشفافين.\n\n- قابل للتعقيم بالكامل على 134 درجة دون حدود\n- المرجع: 34244",
+  "images": [
+   "/catalogue/insufflateur-en-silicone-adulte.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "insufflateur-en-silicone-enfant",
+  "collection": "respiratoire",
+  "sku": "34246",
+  "nameFr": "Insufflateur en silicone enfant",
+  "nameAr": "جهاز إنعاش يدوي من السيليكون للأطفال",
+  "shortDescFr": "Ballon de réanimation pédiatrique, autoclavable à 134 °C.",
+  "shortDescAr": "بالون إنعاش للأطفال، قابل للتعقيم على 134 درجة.",
+  "descriptionFr": "Kit insufflateur manuel pour enfant, en silicone et polysulfone transparents.\n\n- Totalement autoclavable à 134 °C, sans limite\n- Référence : 34246",
+  "descriptionAr": "جهاز إنعاش يدوي للأطفال، من السيليكون والبوليسلفون الشفافين.\n\n- قابل للتعقيم بالكامل على 134 درجة دون حدود\n- المرجع: 34246",
+  "images": [
+   "/catalogue/insufflateur-en-silicone-enfant.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "kit-tension-spengler-lian-scenic-s-stethocolor",
+  "collection": "appareil-tension",
+  "sku": "620321",
+  "nameFr": "Kit tension Spengler Lian Scenic-S Stéthocolor",
+  "nameAr": "مجموعة قياس الضغط Spengler Lian Scenic-S",
+  "shortDescFr": "Tensiomètre manuel de précision avec stéthoscope, en trousse.",
+  "shortDescAr": "جهاز ضغط يدوي دقيق مع سماعة طبية، في حقيبة.",
+  "descriptionFr": "Kit tensiomètre manuel Lian Scenic-S avec stéthoscope Stéthocolor, précis et robuste pour les praticiens exigeants.\n\n- Large manomètre de 69 mm, boîtier en zamac chromé mat\n- Protège-manomètre en PVC souple\n- Valve de décompression très précise\n- Brassard velcro en nylon gris\n- Livré en trousse nylon zippée\n- Référence : 620321",
+  "descriptionAr": "مجموعة جهاز ضغط يدوي Lian Scenic-S مع سماعة Stéthocolor، دقيقة ومتينة للأطباء.\n\n- مانومتر كبير 69 ملم بعلبة من الزماك المكروم\n- واقٍ للمانومتر من PVC المرن\n- صمام تفريغ دقيق جداً\n- كم بالفيلكرو من النايلون الرمادي\n- في حقيبة نايلون بسحاب\n- المرجع: 620321",
+  "images": [
+   "/catalogue/kit-tension-spengler-lian-scenic-s-stethocolor.webp"
+  ],
+  "brand": "spengler"
+ },
+ {
+  "slug": "lame-de-scie-a-platre",
+  "collection": "diagnostic",
+  "sku": "HB-8896-03",
+  "nameFr": "Lame de scie à plâtre",
+  "nameAr": "شفرة منشار الجبس",
+  "shortDescFr": "Lame en acier rapide HSS, jusqu'à 4 fois plus durable.",
+  "shortDescAr": "شفرة من الفولاذ السريع HSS، تدوم حتى 4 مرات أكثر.",
+  "descriptionFr": "Lame de rechange pour scie à plâtre oscillante, en acier rapide haute performance (HSS).\n\n- Durée de vie environ 4 fois supérieure à une lame classique\n- Coupe nette des plâtres et résines\n- Référence : HB-8896-03",
+  "descriptionAr": "شفرة احتياطية لمنشار الجبس الاهتزازي، من الفولاذ السريع عالي الأداء (HSS).\n\n- تدوم حوالي 4 مرات أكثر من الشفرة العادية\n- قطع نظيف للجبس والراتنج\n- المرجع: HB-8896-03",
+  "images": [
+   "/catalogue/lame-de-scie-a-platre.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "lampe-chirurgicale-led-sur-flexible",
+  "collection": "diagnostic",
+  "sku": "OP-08N",
+  "nameFr": "Lampe chirurgicale LED sur flexible",
+  "nameAr": "مصباح جراحي LED بذراع مرن",
+  "shortDescFr": "Lampe LED 6 W très puissante (59 000 lx à 30 cm), flexible 76 cm.",
+  "shortDescAr": "مصباح LED بقوة 6 واط قوي جداً (59000 لوكس على 30 سم)، ذراع مرن 76 سم.",
+  "descriptionFr": "Lampe d'examen et de petite chirurgie à LED.\n\n- Intensité : 59 000 lx à 30 cm, 31 000 lx à 50 cm\n- 6 LED, durée de vie 50 000 heures\n- Lumière blanche 6 000 K\n- Tête compacte de 80 mm, flexible de 76 cm\n- Puissance : 6 W\n- Référence : OP-08N",
+  "descriptionAr": "مصباح للفحص والجراحة الصغرى بتقنية LED.\n\n- الشدة: 59000 لوكس على 30 سم، 31000 لوكس على 50 سم\n- 6 مصابيح LED، عمرها 50000 ساعة\n- ضوء أبيض 6000 كلفن\n- رأس صغير 80 ملم وذراع مرن 76 سم\n- القوة: 6 واط\n- المرجع: OP-08N",
+  "images": [
+   "/catalogue/lampe-chirurgicale-led-sur-flexible.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "lampe-d-examen-a-bras-articule",
+  "collection": "diagnostic",
+  "sku": null,
+  "nameFr": "Lampe d'examen à bras articulé",
+  "nameAr": "مصباح فحص بذراع مفصلي",
+  "shortDescFr": "Lampe sur pied roulant, bras articulé et ampoule 50 W.",
+  "shortDescAr": "مصباح على قاعدة بعجلات، ذراع مفصلي ومصباح 50 واط.",
+  "descriptionFr": "Lampe d'examen sur pied à 5 branches avec roulettes.\n\n- Bras articulé à large réflecteur\n- Tige en époxy blanc\n- Ampoule 50 W, lumière jaune\n- 220 V, sans variateur",
+  "descriptionAr": "مصباح فحص على قاعدة بخمسة أرجل وعجلات.\n\n- ذراع مفصلي بعاكس كبير\n- عمود من الإيبوكسي الأبيض\n- مصباح 50 واط بضوء أصفر\n- 220 فولت، بدون مُعدّل",
+  "images": [
+   "/catalogue/lampe-d-examen-a-bras-articule.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "lampe-d-examen-a-bras-flexible",
+  "collection": "diagnostic",
+  "sku": null,
+  "nameFr": "Lampe d'examen à bras flexible",
+  "nameAr": "مصباح فحص بذراع مرن",
+  "shortDescFr": "Lampe sur pied roulant, bras flexible et ampoule 35 W.",
+  "shortDescAr": "مصباح على قاعدة بعجلات، ذراع مرن ومصباح 35 واط.",
+  "descriptionFr": "Lampe d'examen sur pied à 5 branches avec roulettes.\n\n- Bras flexible sur tige réglable en hauteur\n- Ampoule 35 W, lumière jaune\n- 220 V, sans variateur",
+  "descriptionAr": "مصباح فحص على قاعدة بخمسة أرجل وعجلات.\n\n- ذراع مرن على عمود قابل لتعديل الارتفاع\n- مصباح 35 واط بضوء أصفر\n- 220 فولت، بدون مُعدّل",
+  "images": [
+   "/catalogue/lampe-d-examen-a-bras-flexible.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "lampe-d-examen-led-avec-variateur",
+  "collection": "diagnostic",
+  "sku": null,
+  "nameFr": "Lampe d'examen LED avec variateur",
+  "nameAr": "مصباح فحص LED بمُعدّل",
+  "shortDescFr": "Lampe LED blanche 13 W sur pied roulant, intensité réglable.",
+  "shortDescAr": "مصباح LED أبيض 13 واط على قاعدة بعجلات، شدة قابلة للتعديل.",
+  "descriptionFr": "Lampe d'examen sur pied à 5 branches avec roulettes.\n\n- Lumière LED blanche froide, 13 W\n- Variateur d'intensité\n- Bras flexible sur tige inox\n- 220 V",
+  "descriptionAr": "مصباح فحص على قاعدة بخمسة أرجل وعجلات.\n\n- ضوء LED أبيض بارد، 13 واط\n- مُعدّل للشدة\n- ذراع مرن على عمود من الفولاذ\n- 220 فولت",
+  "images": [
+   "/catalogue/lampe-d-examen-led-avec-variateur.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "lampe-d-examen-led-a-bras-flexible",
+  "collection": "diagnostic",
+  "sku": "OP-06B",
+  "nameFr": "Lampe d'examen LED à bras flexible",
+  "nameAr": "مصباح فحص LED بذراع مرن",
+  "shortDescFr": "Éclairage LED à intensité variable, bras orientable dans tous les sens.",
+  "shortDescAr": "إضاءة LED بشدة متغيرة وذراع يتحرك في كل الاتجاهات.",
+  "descriptionFr": "Lampe d'examen LED pour un éclairage optimal en consultation.\n\n- Bras flexible orientable dans toutes les directions\n- Intensité variable avec variateur\n- Références : OP-06N (noir), OP-06B (blanc)",
+  "descriptionAr": "مصباح فحص LED لإضاءة مثالية أثناء الفحص.\n\n- ذراع مرن يتحرك في جميع الاتجاهات\n- شدة متغيرة بمُعدّل\n- المراجع: OP-06N (أسود)، OP-06B (أبيض)",
+  "images": [
+   "/catalogue/lampe-d-examen-led-a-bras-flexible.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "lit-medical-electrique-3-positions",
+  "collection": "lit-medical",
+  "sku": null,
+  "nameFr": "Lit médical électrique 3 positions",
+  "nameAr": "سرير طبي كهربائي 3 وضعيات",
+  "shortDescFr": "Lit électrique avec relève-buste, relève-jambes et barrières pliantes.",
+  "shortDescAr": "سرير كهربائي برافع للظهر ورافع للأرجل وحواجز قابلة للطي.",
+  "descriptionFr": "Lit médicalisé électrique pour le maintien à domicile.\n\n- Cadre en acier laminé, finition époxy\n- Sommier grillagé 4 sections\n- Têtes de lit amovibles en ABS\n- Barrières latérales pliantes en aluminium\n- Relève-buste de 0 à 80°\n- Relève-jambes 40° avec plicature des genoux\n- Roulettes avec freins",
+  "descriptionAr": "سرير طبي كهربائي للرعاية في المنزل.\n\n- إطار من الفولاذ بطلاء إيبوكسي\n- قاعدة شبكية من 4 أجزاء\n- رأس وقدم السرير من ABS قابلة للنزع\n- حواجز جانبية قابلة للطي من الألومنيوم\n- رافع الظهر من 0 إلى 80 درجة\n- رافع الأرجل 40 درجة مع ثني الركبتين\n- عجلات بفرامل",
+  "images": [
+   "/catalogue/lit-medical-electrique-3-positions.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "lit-medical-electrique-3-fonctions",
+  "collection": "lit-medical",
+  "sku": null,
+  "nameFr": "Lit médical électrique 3 fonctions",
+  "nameAr": "سرير طبي كهربائي 3 وظائف",
+  "shortDescFr": "Lit électrique avec potence, ridelles en aluminium et roulettes à frein.",
+  "shortDescAr": "سرير كهربائي بعمود تعليق وحواجز من الألومنيوم وعجلات بفرامل.",
+  "descriptionFr": "Lit médicalisé électrique à 3 fonctions.\n\n- Relève-buste 80°, relève-jambes et réglage en hauteur\n- Cadre en tubes d'acier, sommier perforé époxy 4 sections\n- Têtes de lit amovibles en ABS\n- Ridelles latérales en aluminium rabattables (35 cm)\n- Potence télescopique à 2 crochets\n- Supports pour poches de drainage\n- Roulettes de 12,5 cm avec freins",
+  "descriptionAr": "سرير طبي كهربائي بثلاث وظائف.\n\n- رافع الظهر 80 درجة، رافع الأرجل، وتعديل الارتفاع\n- إطار من أنابيب الفولاذ وقاعدة مثقوبة من 4 أجزاء\n- رأس وقدم السرير من ABS قابلة للنزع\n- حواجز جانبية من الألومنيوم قابلة للطي (35 سم)\n- عمود تعليق تلسكوبي بخطافين\n- حوامل لأكياس التصريف\n- عجلات 12.5 سم بفرامل",
+  "images": [
+   "/catalogue/lit-medical-electrique-3-fonctions.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "lit-medical-electrique-5-fonctions",
+  "collection": "lit-medical",
+  "sku": null,
+  "nameFr": "Lit médical électrique 5 fonctions",
+  "nameAr": "سرير طبي كهربائي 5 وظائف",
+  "shortDescFr": "Lit haut de gamme avec moteur Linak, 4 ridelles et vérin de secours.",
+  "shortDescAr": "سرير فاخر بمحرك Linak و4 حواجز ورافعة يدوية احتياطية.",
+  "descriptionFr": "Lit médicalisé électrique luxueux à 5 fonctions.\n\n- Moteur électrique LINAK\n- Vérin manuel de secours pour le relève-buste en cas de coupure de courant\n- Jeu de 4 ridelles en ABS rabattables\n- Têtes de lit amovibles en ABS\n- 4 roulettes silencieuses de 12,5 cm avec freins\n- Potence amovible et crochet pour poche à urine",
+  "descriptionAr": "سرير طبي كهربائي فاخر بخمس وظائف.\n\n- محرك كهربائي LINAK\n- رافعة يدوية احتياطية لرفع الظهر عند انقطاع الكهرباء\n- 4 حواجز من ABS قابلة للطي\n- رأس وقدم السرير من ABS قابلة للنزع\n- 4 عجلات هادئة 12.5 سم بفرامل\n- عمود تعليق قابل للنزع وخطاف لكيس البول",
+  "images": [
+   "/catalogue/lit-medical-electrique-5-fonctions.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "lit-de-reanimation-electrique-5-fonctions",
+  "collection": "lit-medical",
+  "sku": null,
+  "nameFr": "Lit de réanimation électrique 5 fonctions",
+  "nameAr": "سرير إنعاش كهربائي 5 وظائف",
+  "shortDescFr": "Lit avec commandes intégrées aux ridelles et freinage centralisé.",
+  "shortDescAr": "سرير بأزرار تحكم مدمجة في الحواجز وفرملة مركزية.",
+  "descriptionFr": "Lit médicalisé électrique à 5 fonctions pour les soins intensifs.\n\n- Commandes intégrées dans les ridelles (côté patient et côté soignant)\n- Commande infirmière au pied du lit\n- 4 ridelles en ABS escamotables (33 cm)\n- 4 roues silencieuses de 15 cm, freinage centralisé à pédale\n- Sommier en acier perforé époxy",
+  "descriptionAr": "سرير طبي كهربائي بخمس وظائف للعناية المركزة.\n\n- أزرار تحكم مدمجة في الحواجز (جهة المريض وجهة الممرض)\n- لوحة تحكم للممرض في أسفل السرير\n- 4 حواجز من ABS قابلة للطي (33 سم)\n- 4 عجلات هادئة 15 سم بفرملة مركزية بالدواسة\n- قاعدة من الفولاذ المثقوب بطلاء إيبوكسي",
+  "images": [
+   "/catalogue/lit-de-reanimation-electrique-5-fonctions.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "lit-medical-mecanique-2-manivelles",
+  "collection": "lit-medical",
+  "sku": null,
+  "nameFr": "Lit médical mécanique 2 manivelles",
+  "nameAr": "سرير طبي يدوي بذراعين",
+  "shortDescFr": "Lit manuel avec relève-buste et relève-jambes, potence incluse.",
+  "shortDescAr": "سرير يدوي برافع للظهر ورافع للأرجل، مع عمود تعليق.",
+  "descriptionFr": "Lit d'hôpital mécanique réglé par manivelles.\n\n- Relève-buste de 0 à 80°\n- Relève-jambes de 0 à 40°\n- 2 ridelles en aluminium rabattables\n- Potence inox à 2 branches et crochet pour poche de drainage\n- Étagère porte-urinal et bassin\n- 4 roues dont 2 à frein\n- Dimensions : 212 x 97 x 50 cm",
+  "descriptionAr": "سرير مستشفى يدوي يُعدل بالذراع.\n\n- رافع الظهر من 0 إلى 80 درجة\n- رافع الأرجل من 0 إلى 40 درجة\n- حاجزان من الألومنيوم قابلان للطي\n- عمود تعليق من الفولاذ بفرعين وخطاف لكيس التصريف\n- رف لحامل البول والنونية\n- 4 عجلات منها اثنتان بفرامل\n- المقاسات: 212 × 97 × 50 سم",
+  "images": [
+   "/catalogue/lit-medical-mecanique-2-manivelles.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "lit-medical-mecanique-3-manivelles",
+  "collection": "lit-medical",
+  "sku": null,
+  "nameFr": "Lit médical mécanique 3 manivelles",
+  "nameAr": "سرير طبي يدوي بثلاثة أذرع",
+  "shortDescFr": "Lit manuel réglable en hauteur de 50 à 70 cm, pour soins intensifs.",
+  "shortDescAr": "سرير يدوي قابل لتعديل الارتفاع من 50 إلى 70 سم، للعناية المركزة.",
+  "descriptionFr": "Lit d'hôpital mécanique à 3 fonctions, réglé par manivelles.\n\n- Relève-buste de 0 à 80°\n- Relève-jambes de 0 à 40°\n- Hauteur réglable de 50 à 70 cm\n- 2 ridelles en aluminium rabattables\n- Potence inox et crochet pour poche à urine\n- 4 roues dont 2 à frein",
+  "descriptionAr": "سرير مستشفى يدوي بثلاث وظائف يُعدل بالذراع.\n\n- رافع الظهر من 0 إلى 80 درجة\n- رافع الأرجل من 0 إلى 40 درجة\n- ارتفاع قابل للتعديل من 50 إلى 70 سم\n- حاجزان من الألومنيوم قابلان للطي\n- عمود تعليق من الفولاذ وخطاف لكيس البول\n- 4 عجلات منها اثنتان بفرامل",
+  "images": [
+   "/catalogue/lit-medical-mecanique-3-manivelles.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "lunette-a-oxygene",
+  "collection": "respiratoire",
+  "sku": "Kosg-24",
+  "nameFr": "Lunette à oxygène",
+  "nameAr": "قنية الأكسجين الأنفية",
+  "shortDescFr": "Lunette nasale en PVC souple pour oxygénothérapie.",
+  "shortDescAr": "قنية أنفية من PVC المرن للعلاج بالأكسجين.",
+  "descriptionFr": "Lunette à oxygène en PVC transparent avec embouts nasaux fins et souples.\n\n- Languette flexible qui stabilise la lunette sur la lèvre supérieure\n- Référence : Kosg-24",
+  "descriptionAr": "قنية أكسجين من PVC الشفاف بأطراف أنفية رقيقة ولينة.\n\n- لسان مرن يثبت القنية على الشفة العليا\n- المرجع: Kosg-24",
+  "images": [
+   "/catalogue/lunette-a-oxygene.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "matelas-a-eau-anti-escarres",
+  "collection": "matelas-anti-escarre",
+  "sku": "WT-2000",
+  "nameFr": "Matelas à eau anti-escarres",
+  "nameAr": "مرتبة مائية ضد قرح الفراش",
+  "shortDescFr": "Matelas à eau compartimenté qui répartit le poids du corps.",
+  "shortDescAr": "مرتبة مائية مقسمة توزع وزن الجسم.",
+  "descriptionFr": "Matelas à eau en 3 parties : une enveloppe d'air stabilisatrice et un compartiment d'eau divisé en 3 pour éviter l'effet de flottement.\n\n- Répartit la pression du corps sur une grande surface\n- Prévient l'apparition des escarres\n- Contient environ 17 litres d'eau\n- Référence : WT-2000",
+  "descriptionAr": "مرتبة مائية من 3 أجزاء: غلاف هوائي للتثبيت وحجرة ماء مقسمة إلى 3 لتفادي التموج.\n\n- توزع ضغط الجسم على مساحة كبيرة\n- تقي من ظهور قرح الفراش\n- تحتوي على حوالي 17 لتر من الماء\n- المرجع: WT-2000",
+  "images": [
+   "/catalogue/matelas-a-eau-anti-escarres.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "matelas-anti-escarres-basic-plus",
+  "collection": "matelas-anti-escarre",
+  "sku": "BASICPLUS",
+  "nameFr": "Matelas anti-escarres Basic Plus",
+  "nameAr": "مرتبة ضد قرح الفراش Basic Plus",
+  "shortDescFr": "Matelas en mousse qui réduit la pression aux points d'appui.",
+  "shortDescAr": "مرتبة إسفنجية تخفف الضغط على نقاط الارتكاز.",
+  "descriptionFr": "Matelas anti-escarres en mousse qui assure une vraie immersion du corps.\n\n- Réduit la pression aux points d'appui\n- Très confortable, suit les articulations des lits médicalisés\n- Pour un seul patient (hygiène)\n- Référence : BASICPLUS",
+  "descriptionAr": "مرتبة إسفنجية ضد قرح الفراش تضمن انغماساً حقيقياً للجسم.\n\n- تخفف الضغط على نقاط الارتكاز\n- مريحة جداً وتتبع مفاصل الأسرّة الطبية\n- لمريض واحد فقط (لأسباب صحية)\n- المرجع: BASICPLUS",
+  "images": [
+   "/catalogue/matelas-anti-escarres-basic-plus.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "membrane-pour-stethoscope-laubry",
+  "collection": "stethoscope",
+  "sku": "507936",
+  "nameFr": "Membrane pour stéthoscope Laubry",
+  "nameAr": "غشاء لسماعة Laubry الطبية",
+  "shortDescFr": "Membrane, bague et joint de rechange pour stéthoscope Spengler Laubry.",
+  "shortDescAr": "غشاء وحلقة وحشوة احتياطية لسماعة Spengler Laubry.",
+  "descriptionFr": "Kit de pièces détachées pour le stéthoscope Laubry de Spengler.\n\n- Membrane\n- Bague noire\n- Joint torique\n- Référence : 507936",
+  "descriptionAr": "مجموعة قطع غيار لسماعة Laubry من Spengler.\n\n- غشاء\n- حلقة سوداء\n- حشوة دائرية\n- المرجع: 507936",
+  "images": [
+   "/catalogue/membrane-pour-stethoscope-laubry.webp"
+  ],
+  "brand": "spengler"
+ },
+ {
+  "slug": "moteur-pour-lit-electrique-fs3230",
+  "collection": "lit-medical",
+  "sku": "MOTEUR-3230",
+  "nameFr": "Moteur pour lit électrique FS3230",
+  "nameAr": "محرك للسرير الكهربائي FS3230",
+  "shortDescFr": "Moteur de rechange avec boîtier de commande.",
+  "shortDescAr": "محرك احتياطي مع علبة التحكم.",
+  "descriptionFr": "Moteur de rechange pour le lit électrique FS3230, avec boîtier de contrôle.\n\n- Bouge séparément la partie haute (tête et épaules) et la partie basse (cuisses et pieds)\n- Référence : MOTEUR-3230",
+  "descriptionAr": "محرك احتياطي للسرير الكهربائي FS3230 مع علبة التحكم.\n\n- يحرك الجزء العلوي (الرأس والكتفين) والجزء السفلي (الفخذين والقدمين) كلاً على حدة\n- المرجع: MOTEUR-3230",
+  "images": [
+   "/catalogue/moteur-pour-lit-electrique-fs3230.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "nebuliseur-electrique-compact",
+  "collection": "respiratoire",
+  "sku": null,
+  "nameFr": "Nébuliseur électrique compact",
+  "nameAr": "جهاز بخار كهربائي صغير",
+  "shortDescFr": "Nébuliseur à compresseur pour les traitements par aérosol.",
+  "shortDescAr": "جهاز بخار بضاغط للعلاج بالرذاذ.",
+  "descriptionFr": "Nébuliseur à compresseur compact pour les traitements respiratoires à domicile.\n\n- Débit de nébulisation supérieur à 0,1 ml/min\n- Pression du compresseur supérieure à 0,15 MPa\n- Débit d'air supérieur à 10 L/min\n- Niveau sonore inférieur à 65 dB",
+  "descriptionAr": "جهاز بخار صغير بضاغط للعلاجات التنفسية في المنزل.\n\n- معدل الرذاذ أكثر من 0.1 مل في الدقيقة\n- ضغط الضاغط أكثر من 0.15 ميغاباسكال\n- تدفق الهواء أكثر من 10 لتر في الدقيقة\n- مستوى الضجيج أقل من 65 ديسيبل",
+  "images": [
+   "/catalogue/nebuliseur-electrique-compact.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "nebuliseur-ultrasonique",
+  "collection": "respiratoire",
+  "sku": null,
+  "nameFr": "Nébuliseur ultrasonique",
+  "nameAr": "جهاز بخار بالموجات فوق الصوتية",
+  "shortDescFr": "Nébuliseur silencieux à ultrasons, fonctionnement continu plus de 4 h.",
+  "shortDescAr": "جهاز بخار هادئ بالموجات فوق الصوتية، يعمل باستمرار أكثر من 4 ساعات.",
+  "descriptionFr": "Nébuliseur à ultrasons (1,7 MHz), silencieux et rapide.\n\n- Fonctionnement continu de plus de 4 heures\n- Débit de nébulisation supérieur à 3 ml/min\n- Réservoir de 300 ml, godets de 150 et 350 ml\n- Minuterie de 0 à 60 min\n- Niveau sonore inférieur à 50 dB\n- Consommation inférieure à 50 W, poids 2,2 kg",
+  "descriptionAr": "جهاز بخار بالموجات فوق الصوتية (1.7 ميغاهرتز)، هادئ وسريع.\n\n- يعمل باستمرار أكثر من 4 ساعات\n- معدل الرذاذ أكثر من 3 مل في الدقيقة\n- خزان 300 مل وكؤوس 150 و350 مل\n- مؤقت من 0 إلى 60 دقيقة\n- مستوى الضجيج أقل من 50 ديسيبل\n- الاستهلاك أقل من 50 واط، الوزن 2.2 كغ",
+  "images": [
+   "/catalogue/nebuliseur-ultrasonique.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "oreiller-orthopedique-a-memoire-de-forme-visco",
+  "collection": "oreiller-medical",
+  "sku": "MLVC-01",
+  "nameFr": "Oreiller orthopédique à mémoire de forme Visco",
+  "nameAr": "وسادة طبية بالذاكرة الشكلية Visco",
+  "shortDescFr": "Oreiller viscoélastique qui soutient la nuque et aligne la colonne.",
+  "shortDescAr": "وسادة من الإسفنج اللزج المرن تدعم الرقبة وتحافظ على استقامة العمود الفقري.",
+  "descriptionFr": "Oreiller orthopédique en mousse viscoélastique qui s'adapte à la température du corps.\n\n- Soutien complet de la nuque contre les douleurs chroniques\n- Aligne la colonne vertébrale pendant le sommeil\n- Hygiénique et antiallergique\n- Sans CFC ni substance cancérigène\n- Référence : MLVC-01",
+  "descriptionAr": "وسادة طبية من الإسفنج اللزج المرن تتكيف مع حرارة الجسم.\n\n- دعم كامل للرقبة ضد الآلام المزمنة\n- تحافظ على استقامة العمود الفقري أثناء النوم\n- صحية ومضادة للحساسية\n- خالية من CFC والمواد المسرطنة\n- المرجع: MLVC-01",
+  "images": [
+   "/catalogue/oreiller-orthopedique-a-memoire-de-forme-visco.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "orthese-de-cheville-air-gel",
+  "collection": "attelle-de-zimmer",
+  "sku": null,
+  "nameFr": "Orthèse de cheville Air Gel",
+  "nameAr": "دعامة الكاحل Air Gel",
+  "shortDescFr": "Stabilisateur de cheville avec poches de gel chaud/froid.",
+  "shortDescAr": "مثبت للكاحل بجيوب جل للحرارة والبرودة.",
+  "descriptionFr": "Stabilisateur de cheville à deux valves latérales anatomiques en polypropylène, avec poches de gel.\n\n- Stabilisation médio-latérale (varus / valgus)\n- Thérapie par le froid ou le chaud grâce aux coussins de gel\n- Bandes velcro réglables, coussinets anti-frottement\n- Pied droit ou gauche",
+  "descriptionAr": "مثبت للكاحل بصمامين جانبيين تشريحيين من البولي بروبيلين، مع جيوب جل.\n\n- تثبيت جانبي للكاحل\n- علاج بالبرودة أو الحرارة بفضل وسائد الجل\n- أشرطة فيلكرو قابلة للتعديل ووسائد ضد الاحتكاك\n- للقدم اليمنى أو اليسرى",
+  "images": [
+   "/catalogue/orthese-de-cheville-air-gel.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "orthese-de-cheville-gonflable-valfeet-air",
+  "collection": "attelle-de-zimmer",
+  "sku": null,
+  "nameFr": "Orthèse de cheville gonflable Valfeet-Air",
+  "nameAr": "دعامة الكاحل المنفوخة Valfeet-Air",
+  "shortDescFr": "Orthèse à valves thermoplastiques et coussins gonflables.",
+  "shortDescAr": "دعامة بصمامات من البلاستيك الحراري ووسائد منفوخة.",
+  "descriptionFr": "Orthèse stabilisatrice de cheville avec deux valves thermoplastiques articulées et doublures gonflables autour des malléoles.\n\n- Ajustement personnalisé par gonflage\n- Bonne stabilisation de la cheville\n- Coussinets anti-frottement sur les sangles",
+  "descriptionAr": "دعامة مثبتة للكاحل بصمامين من البلاستيك الحراري وبطانات منفوخة حول عظم الكاحل.\n\n- ضبط شخصي بالنفخ\n- تثبيت جيد للكاحل\n- وسائد ضد الاحتكاك على الأحزمة",
+  "images": [
+   "/catalogue/orthese-de-cheville-gonflable-valfeet-air.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "orthese-de-cheville-valtec",
+  "collection": "attelle-de-zimmer",
+  "sku": null,
+  "nameFr": "Orthèse de cheville Valtec",
+  "nameAr": "دعامة الكاحل Valtec",
+  "shortDescFr": "Orthèse bivalve rigide avec mousse à mémoire, sans gel.",
+  "shortDescAr": "دعامة صلبة بصمامين وإسفنج بالذاكرة، بدون جل.",
+  "descriptionFr": "Orthèse de cheville bivalve en thermoplastique rigide, avec coussinet intérieur en mousse à mémoire.\n\n- Réglage au niveau de la cheville\n- Fermeture velcro\n- Stabilise et immobilise l'articulation de la cheville",
+  "descriptionAr": "دعامة كاحل بصمامين من البلاستيك الحراري الصلب، مع وسادة داخلية من الإسفنج بالذاكرة.\n\n- تعديل على مستوى الكاحل\n- إغلاق بالفيلكرو\n- تثبت وتشل مفصل الكاحل",
+  "images": [
+   "/catalogue/orthese-de-cheville-valtec.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "orthese-de-poignet-elastique",
+  "collection": "attelle-de-zimmer",
+  "sku": null,
+  "nameFr": "Orthèse de poignet élastique",
+  "nameAr": "دعامة المعصم المرنة",
+  "shortDescFr": "Maintien souple du poignet, tailles S, M, L.",
+  "shortDescAr": "دعم مرن للمعصم، مقاسات S وM وL.",
+  "descriptionFr": "Orthèse de poignet élastique pour un maintien souple au quotidien, en cas de douleur ou de légère entorse.\n\n- Tailles : S, M, L",
+  "descriptionAr": "دعامة مرنة للمعصم لدعم خفيف يومي في حالة الألم أو الالتواء الخفيف.\n\n- المقاسات: S وM وL",
+  "images": [
+   "/catalogue/orthese-de-poignet-elastique.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "orthese-de-poignet-avec-attelle-de-pouce",
+  "collection": "attelle-de-zimmer",
+  "sku": null,
+  "nameFr": "Orthèse de poignet avec attelle de pouce",
+  "nameAr": "دعامة المعصم مع جبيرة الإبهام",
+  "shortDescFr": "Néoprène 5 mm avec attelle de pouce malléable.",
+  "shortDescAr": "نيوبرين 5 ملم مع جبيرة إبهام قابلة للتشكيل.",
+  "descriptionFr": "Orthèse de poignet en néoprène de 5 mm avec fermeture velcro et attelle de pouce malléable.\n\n- Effets : thermocompression et stabilisation\n- Immobilise et protège les articulations du pouce\n- Indications : instabilités légères du poignet, tendinites du pouce",
+  "descriptionAr": "دعامة معصم من النيوبرين 5 ملم بإغلاق فيلكرو وجبيرة إبهام قابلة للتشكيل.\n\n- التأثير: ضغط حراري وتثبيت\n- تثبت وتحمي مفاصل الإبهام\n- الاستعمال: عدم ثبات خفيف للمعصم، التهاب أوتار الإبهام",
+  "images": [
+   "/catalogue/orthese-de-poignet-avec-attelle-de-pouce.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "botte-de-stabilisation-de-la-cheville",
+  "collection": "attelle-de-zimmer",
+  "sku": null,
+  "nameFr": "Botte de stabilisation de la cheville",
+  "nameAr": "حذاء تثبيت الكاحل",
+  "shortDescFr": "Botte de marche légère avec semelle antidérapante.",
+  "shortDescAr": "حذاء مشي خفيف بنعل مانع للانزلاق.",
+  "descriptionFr": "Botte d'immobilisation monobloc, légère et résistante, à talon ouvert.\n\n- Sangles de fixation pour une compression circonférentielle\n- Rembourrage respirant pour la jambe, le pied et la cheville\n- Renfort de protection du tibia et du mollet\n- Semelle basse antidérapante pour marcher\n- Indications : entorses graves, fractures stables, suites d'opération",
+  "descriptionAr": "حذاء تثبيت من قطعة واحدة، خفيف ومتين، بكعب مفتوح.\n\n- أحزمة تثبيت لضغط دائري\n- حشوة تسمح بالتهوية للساق والقدم والكاحل\n- تقوية لحماية الساق وربلة الساق\n- نعل منخفض مانع للانزلاق للمشي\n- الاستعمال: الالتواءات الحادة، الكسور المستقرة، ما بعد العمليات",
+  "images": [
+   "/catalogue/botte-de-stabilisation-de-la-cheville.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "oxymetre-de-pouls-beurer-po-30",
+  "collection": "diagnostic",
+  "sku": "PO-30",
+  "nameFr": "Oxymètre de pouls Beurer PO 30",
+  "nameAr": "مقياس الأكسجين Beurer PO 30",
+  "shortDescFr": "Mesure la saturation en oxygène (SpO2) et le pouls au bout du doigt.",
+  "shortDescAr": "يقيس نسبة الأكسجين في الدم (SpO2) والنبض من طرف الإصبع.",
+  "descriptionFr": "Oxymètre de doigt Beurer PO 30 pour mesurer la saturation en oxygène et la fréquence cardiaque.\n\n- Mesure simple et sans douleur\n- Petit et léger, pour la maison ou les déplacements\n- Utile aussi pour les sports en altitude\n- Référence : PO-30",
+  "descriptionAr": "مقياس الأكسجين Beurer PO 30 لقياس نسبة الأكسجين في الدم ونبضات القلب.\n\n- قياس بسيط ودون ألم\n- صغير وخفيف، للمنزل أو السفر\n- مفيد أيضاً للرياضات في المرتفعات\n- المرجع: PO-30",
+  "images": [
+   "/catalogue/oxymetre-de-pouls-beurer-po-30.webp"
+  ],
+  "brand": "beurer"
+ },
+ {
+  "slug": "oxymetre-de-pouls-bluetooth-beurer-po-60",
+  "collection": "diagnostic",
+  "sku": "PO-60",
+  "nameFr": "Oxymètre de pouls Bluetooth Beurer PO 60",
+  "nameAr": "مقياس الأكسجين Beurer PO 60 بالبلوتوث",
+  "shortDescFr": "Oxymètre connecté : résultats sur smartphone via Bluetooth.",
+  "shortDescAr": "مقياس أكسجين متصل: النتائج على الهاتف عبر البلوتوث.",
+  "descriptionFr": "Oxymètre de pouls Beurer PO 60 qui mesure la SpO2 et le pouls, et envoie les résultats sur votre smartphone.\n\n- Transfert Bluetooth® Low Energy\n- Suivi dans l'application Beurer HealthManager\n- Idéal pour suivre une maladie respiratoire ou cardiaque\n- Référence : PO-60",
+  "descriptionAr": "مقياس الأكسجين Beurer PO 60 يقيس SpO2 والنبض ويرسل النتائج إلى هاتفك.\n\n- نقل بالبلوتوث منخفض الطاقة\n- متابعة عبر تطبيق Beurer HealthManager\n- مثالي لمتابعة أمراض التنفس أو القلب\n- المرجع: PO-60",
+  "images": [
+   "/catalogue/oxymetre-de-pouls-bluetooth-beurer-po-60.webp"
+  ],
+  "brand": "beurer"
+ },
+ {
+  "slug": "pese-personne-beurer-gs-300",
+  "collection": "pesage",
+  "sku": "GS300",
+  "nameFr": "Pèse-personne Beurer GS 300",
+  "nameAr": "ميزان الأشخاص Beurer GS 300",
+  "shortDescFr": "Pèse-personne ultraplat, portée 180 kg, grands chiffres.",
+  "shortDescAr": "ميزان رقيق جداً، حمولة 180 كغ، أرقام كبيرة.",
+  "descriptionFr": "Pèse-personne électronique au design classique.\n\n- Surface en silicone antidérapant\n- Écran LCD, chiffres de 30 mm\n- Ultraplat : 1,8 cm\n- Portée 180 kg, graduation 100 g\n- Allumage et arrêt automatiques\n- Référence : GS300",
+  "descriptionAr": "ميزان أشخاص إلكتروني بتصميم كلاسيكي.\n\n- سطح من السيليكون مانع للانزلاق\n- شاشة LCD بأرقام 30 ملم\n- رقيق جداً: 1.8 سم\n- حمولة 180 كغ ودقة 100 غرام\n- تشغيل وإطفاء تلقائي\n- المرجع: GS300",
+  "images": [
+   "/catalogue/pese-personne-beurer-gs-300.webp",
+   "/catalogue/pese-personne-beurer-gs-300-2.webp",
+   "/catalogue/pese-personne-beurer-gs-300-3.webp"
+  ],
+  "brand": "beurer"
+ },
+ {
+  "slug": "pese-personne-impedancemetre-en-verre",
+  "collection": "pesage",
+  "sku": null,
+  "nameFr": "Pèse-personne impédancemètre en verre",
+  "nameAr": "ميزان زجاجي لتحليل الجسم",
+  "shortDescFr": "Mesure poids, masse grasse, eau, muscles et masse osseuse.",
+  "shortDescAr": "يقيس الوزن والدهون والماء والعضلات وكتلة العظام.",
+  "descriptionFr": "Pèse-personne digital en verre avec analyse de la composition corporelle.\n\n- Poids, taux de graisse, d'eau et de muscle\n- Masse osseuse et besoins caloriques\n- Poids idéal conseillé\n- Écran LCD, graduation 100 g",
+  "descriptionAr": "ميزان رقمي زجاجي مع تحليل مكونات الجسم.\n\n- الوزن ونسبة الدهون والماء والعضلات\n- كتلة العظام والاحتياجات من السعرات\n- الوزن المثالي المقترح\n- شاشة LCD ودقة 100 غرام",
+  "images": [
+   "/catalogue/pese-personne-impedancemetre-en-verre.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "pese-personne-mecanique-a-cadran",
+  "collection": "pesage",
+  "sku": "6163-02-001",
+  "nameFr": "Pèse-personne mécanique à cadran",
+  "nameAr": "ميزان أشخاص ميكانيكي بقرص",
+  "shortDescFr": "Pèse-personne robuste en acier, grand cadran de 18 cm.",
+  "shortDescAr": "ميزان متين من الفولاذ بقرص كبير 18 سم.",
+  "descriptionFr": "Pèse-personne mécanique sans piles, simple et solide.\n\n- Grand cadran lisible de 18 cm\n- Précision au kilo près, remise à zéro manuelle\n- Boîtier robuste en acier, cercle chromé\n- Référence : 6163-02-001",
+  "descriptionAr": "ميزان أشخاص ميكانيكي بدون بطاريات، بسيط ومتين.\n\n- قرص كبير وواضح 18 سم\n- دقة بالكيلوغرام وإعادة الضبط يدوياً\n- علبة متينة من الفولاذ وإطار مكروم\n- المرجع: 6163-02-001",
+  "images": [
+   "/catalogue/pese-personne-mecanique-a-cadran.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "pese-personne-mecanique-beurer-ms-50",
+  "collection": "pesage",
+  "sku": "MS50",
+  "nameFr": "Pèse-personne mécanique Beurer MS 50",
+  "nameAr": "ميزان أشخاص ميكانيكي Beurer MS 50",
+  "shortDescFr": "Très grand cadran, sans piles, portée 135 kg.",
+  "shortDescAr": "قرص كبير جداً، بدون بطاريات، حمولة 135 كغ.",
+  "descriptionFr": "Pèse-personne mécanique à très grand cadran analogique.\n\n- Fonctionne sans piles\n- Grande surface antidérapante facile à nettoyer\n- Portée 135 kg, graduation 1 kg\n- Référence : MS50",
+  "descriptionAr": "ميزان أشخاص ميكانيكي بقرص تناظري كبير جداً.\n\n- يعمل بدون بطاريات\n- سطح كبير مانع للانزلاق وسهل التنظيف\n- حمولة 135 كغ ودقة 1 كغ\n- المرجع: MS50",
+  "images": [
+   "/catalogue/pese-personne-mecanique-beurer-ms-50.webp"
+  ],
+  "brand": "beurer"
+ },
+ {
+  "slug": "balance-electronique-a-toise-ultrasonique",
+  "collection": "pesage",
+  "sku": null,
+  "nameFr": "Balance électronique à toise ultrasonique",
+  "nameAr": "ميزان إلكتروني بمقياس طول بالموجات فوق الصوتية",
+  "shortDescFr": "Mesure poids et taille sans contact, calcule l'IMC et imprime un ticket.",
+  "shortDescAr": "يقيس الوزن والطول دون لمس، ويحسب مؤشر كتلة الجسم ويطبع تذكرة.",
+  "descriptionFr": "Station de pesée professionnelle pour pharmacies et cabinets.\n\n- Sonde ultrasonique qui mesure la taille à distance\n- Capteur de précision pour le poids\n- Calcul automatique de l'IMC\n- Impression thermique d'un ticket\n- Grand écran LCD",
+  "descriptionAr": "محطة وزن احترافية للصيدليات والعيادات.\n\n- مسبار بالموجات فوق الصوتية يقيس الطول عن بعد\n- حساس دقيق للوزن\n- حساب تلقائي لمؤشر كتلة الجسم\n- طباعة حرارية لتذكرة\n- شاشة LCD كبيرة",
+  "images": [
+   "/catalogue/balance-electronique-a-toise-ultrasonique.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "pese-bebe-electronique-beurer-by-80",
+  "collection": "pesage",
+  "sku": "BY80",
+  "nameFr": "Pèse-bébé électronique Beurer BY 80",
+  "nameAr": "ميزان الرضع الإلكتروني Beurer BY 80",
+  "shortDescFr": "Pèse-bébé précis à 5 g près, portée 20 kg.",
+  "shortDescAr": "ميزان رضع دقيق إلى 5 غرام، حمولة 20 كغ.",
+  "descriptionFr": "Pèse-bébé avec plateau profilé, pour suivre la croissance de votre enfant.\n\n- Grand écran LCD (chiffres de 23 mm)\n- Stabilisation pour les bébés qui bougent\n- Fonction tare\n- Graduation 5 g, portée 20 kg\n- Arrêt automatique\n- Référence : BY80",
+  "descriptionAr": "ميزان رضع بسطح مقعر لمتابعة نمو طفلك.\n\n- شاشة LCD كبيرة (أرقام 23 ملم)\n- تثبيت للرضع الذين يتحركون\n- وظيفة الطرح\n- دقة 5 غرام وحمولة 20 كغ\n- إطفاء تلقائي\n- المرجع: BY80",
+  "images": [
+   "/catalogue/pese-bebe-electronique-beurer-by-80.webp"
+  ],
+  "brand": "beurer"
+ },
+ {
+  "slug": "sparadrap-neoplast-perfore",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Sparadrap Neoplast perforé",
+  "nameAr": "شريط لاصق Neoplast مثقب",
+  "shortDescFr": "Sparadrap à l'oxyde de zinc, se déchire à la main.",
+  "shortDescAr": "شريط لاصق بأكسيد الزنك، يُقطع باليد.",
+  "descriptionFr": "Sparadrap perforé Neoplast (Pharmat) à base d'oxyde de zinc, blanc ou couleur chair.\n\n- Très bonne adhésivité sur peau normale\n- Fixation des compresses, drains et tubulures\n- Perméable à l'air, se déchire à la main\n- Format : 5 m x 10 cm (autres dimensions disponibles)",
+  "descriptionAr": "شريط لاصق مثقب Neoplast من Pharmat بأكسيد الزنك، أبيض أو بلون البشرة.\n\n- التصاق جيد جداً على البشرة العادية\n- لتثبيت الكمادات والأنابيب\n- يسمح بمرور الهواء ويُقطع باليد\n- المقاس: 5 م × 10 سم (مقاسات أخرى متوفرة)",
+  "images": [
+   "/catalogue/sparadrap-neoplast-perfore.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "poche-et-support-de-stomie-coloplast",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Poche et support de stomie Coloplast",
+  "nameAr": "كيس وقاعدة الفغرة Coloplast",
+  "shortDescFr": "Appareillage de stomie Coloplast, tailles 50, 60 et 70.",
+  "shortDescAr": "مستلزمات الفغرة من Coloplast، مقاسات 50 و60 و70.",
+  "descriptionFr": "Poches et supports Coloplast pour colostomie et urostomie.\n\n- Tailles : 50, 60 et 70 mm",
+  "descriptionAr": "أكياس وقواعد Coloplast لفغرة القولون والمسالك البولية.\n\n- المقاسات: 50 و60 و70 ملم",
+  "images": [
+   "/catalogue/poche-et-support-de-stomie-coloplast.webp"
+  ],
+  "brand": "coloplast"
+ },
+ {
+  "slug": "poignee-de-rechange-pour-bequille",
+  "collection": "aide-a-la-marche",
+  "sku": "POIGNET",
+  "nameFr": "Poignée de rechange pour béquille",
+  "nameAr": "مقبض احتياطي للعكاز",
+  "shortDescFr": "Poignée de remplacement pour béquille.",
+  "shortDescAr": "مقبض بديل للعكاز.",
+  "descriptionFr": "Poignée de rechange pour béquille, confortable en main.\n\n- Référence : POIGNET",
+  "descriptionAr": "مقبض احتياطي للعكاز، مريح في اليد.\n\n- المرجع: POIGNET",
+  "images": [
+   "/catalogue/poignee-de-rechange-pour-bequille.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "poire-pour-tensiometre-spengler",
+  "collection": "appareil-tension",
+  "sku": "311130",
+  "nameFr": "Poire pour tensiomètre Spengler",
+  "nameAr": "منفاخ لجهاز الضغط Spengler",
+  "shortDescFr": "Poire noire de rechange pour tensiomètre manuel.",
+  "shortDescAr": "منفاخ أسود احتياطي لجهاز الضغط اليدوي.",
+  "descriptionFr": "Poire de gonflage noire de rechange pour les tensiomètres manuels Spengler.\n\n- Référence : 311130",
+  "descriptionAr": "منفاخ أسود احتياطي لأجهزة الضغط اليدوية Spengler.\n\n- المرجع: 311130",
+  "images": [
+   "/catalogue/poire-pour-tensiometre-spengler.webp"
+  ],
+  "brand": "spengler"
+ },
+ {
+  "slug": "seau-pour-chaise-garde-robe",
+  "collection": "hygiene-confort",
+  "sku": "POT",
+  "nameFr": "Seau pour chaise garde-robe",
+  "nameAr": "دلو لكرسي المرحاض",
+  "shortDescFr": "Seau de rechange pour chaises garde-robe.",
+  "shortDescAr": "دلو احتياطي لكراسي المرحاض.",
+  "descriptionFr": "Pot de rechange pour les chaises garde-robe.\n\n- Compatible : FS696, FS896, FS894L, FS609\n- Référence : POT",
+  "descriptionAr": "دلو احتياطي لكراسي المرحاض.\n\n- متوافق مع: FS696 وFS896 وFS894L وFS609\n- المرجع: POT",
+  "images": [
+   "/catalogue/seau-pour-chaise-garde-robe.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "potence-de-lit",
+  "collection": "lit-medical",
+  "sku": "FS577",
+  "nameFr": "Potence de lit",
+  "nameAr": "عمود رفع للسرير",
+  "shortDescFr": "Potence en époxy pour se redresser seul dans le lit.",
+  "shortDescAr": "عمود من الإيبوكسي يساعد على النهوض وحده في السرير.",
+  "descriptionFr": "Potence (soulève-malade) qui aide le patient à se redresser et à changer de position.\n\n- Finition époxy\n- Adaptée au lit FS3244WM\n- Référence : FS577",
+  "descriptionAr": "عمود رفع يساعد المريض على النهوض وتغيير وضعيته.\n\n- طلاء إيبوكسي\n- مناسب للسرير FS3244WM\n- المرجع: FS577",
+  "images": [
+   "/catalogue/potence-de-lit.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "fauteuil-roulant-de-confort-a-dossier-reglable",
+  "collection": "chaise-roulante",
+  "sku": null,
+  "nameFr": "Fauteuil roulant de confort à dossier réglable",
+  "nameAr": "كرسي متحرك مريح بظهر قابل للتعديل",
+  "shortDescFr": "Fauteuil en aluminium avec appui-tête et roues gonflables.",
+  "shortDescAr": "كرسي من الألومنيوم بمسند للرأس وعجلات منفوخة.",
+  "descriptionFr": "Fauteuil roulant de confort en aluminium pour personnes tétraplégiques ou hémiplégiques.\n\n- Dossier réglable\n- Appui-tête réglable\n- Accoudoirs amovibles\n- Repose-pieds fixes\n- Roues gonflables\n- Ceinture de sécurité",
+  "descriptionAr": "كرسي متحرك مريح من الألومنيوم لمرضى الشلل الرباعي أو النصفي.\n\n- ظهر قابل للتعديل\n- مسند رأس قابل للتعديل\n- مساند ذراع قابلة للنزع\n- مساند أقدام ثابتة\n- عجلات منفوخة\n- حزام أمان",
+  "images": [
+   "/catalogue/fauteuil-roulant-de-confort-a-dossier-reglable.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "protecteur-d-hallux-valgus-avec-separateur",
+  "collection": "attelle-de-zimmer",
+  "sku": null,
+  "nameFr": "Protecteur d'hallux valgus avec séparateur",
+  "nameAr": "واقي انحراف الإبهام مع فاصل",
+  "shortDescFr": "Protège l'oignon et aligne le gros orteil.",
+  "shortDescAr": "يحمي البروز ويقوّم إبهام القدم.",
+  "descriptionFr": "Protecteur d'hallux valgus avec séparateur d'orteils en forme de bobine.\n\n- Apaise la douleur liée à l'oignon\n- Aligne le gros orteil\n- Amortit la pression entre l'orteil et la chaussure\n- Se porte dans la chaussure",
+  "descriptionAr": "واقي لانحراف إبهام القدم مع فاصل للأصابع على شكل بكرة.\n\n- يخفف الألم الناتج عن البروز\n- يقوّم إبهام القدم\n- يمتص الضغط بين الإصبع والحذاء\n- يُلبس داخل الحذاء",
+  "images": [
+   "/catalogue/protecteur-d-hallux-valgus-avec-separateur.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "protege-oignon-en-gel",
+  "collection": "attelle-de-zimmer",
+  "sku": null,
+  "nameFr": "Protège-oignon en gel",
+  "nameAr": "واقي البروز من الجل",
+  "shortDescFr": "Protecteur en gel et tissu, tailles S et L.",
+  "shortDescAr": "واقي من الجل والقماش، مقاسات S وL.",
+  "descriptionFr": "Protège-oignon en gel recouvert de tissu, qui réduit le frottement de l'hallux valgus dans la chaussure.\n\n- Tailles : S, L",
+  "descriptionAr": "واقي من الجل مغطى بالقماش، يخفف احتكاك بروز الإبهام داخل الحذاء.\n\n- المقاسات: S وL",
+  "images": [
+   "/catalogue/protege-oignon-en-gel.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "pyjama-medical",
+  "collection": null,
+  "sku": null,
+  "nameFr": "Pyjama médical",
+  "nameAr": "بدلة طبية",
+  "shortDescFr": "Tenue de soins deux pièces pour le personnel médical.",
+  "shortDescAr": "بدلة عمل من قطعتين للطاقم الطبي.",
+  "descriptionFr": "Pyjama médical deux pièces (tunique et pantalon), confortable pour le travail en clinique, au cabinet ou à la pharmacie.\n\n- Plusieurs coloris et tailles : contactez-nous",
+  "descriptionAr": "بدلة طبية من قطعتين (قميص وسروال)، مريحة للعمل في المصحة أو العيادة أو الصيدلية.\n\n- عدة ألوان ومقاسات: اتصلوا بنا",
+  "images": [
+   "/catalogue/pyjama-medical.webp",
+   "/catalogue/pyjama-medical-2.webp",
+   "/catalogue/pyjama-medical-3.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "redresse-dos-postural-renforce",
+  "collection": "ceinture-lombaire",
+  "sku": null,
+  "nameFr": "Redresse-dos postural renforcé",
+  "nameAr": "مقوم الظهر المدعم",
+  "shortDescFr": "Corrige la posture et ramène les épaules en arrière.",
+  "shortDescAr": "يصحح وضعية الجسم ويعيد الكتفين إلى الخلف.",
+  "descriptionFr": "Redresse-dos postural renforcé qui aide à garder le dos droit et les épaules en arrière.\n\n- Corrige les mauvaises postures (bureau, écran)\n- Soulage les tensions du haut du dos\n- Taille : Small (autres tailles sur demande)",
+  "descriptionAr": "مقوم ظهر مدعم يساعد على إبقاء الظهر مستقيماً والكتفين إلى الخلف.\n\n- يصحح الوضعيات الخاطئة (المكتب، الشاشة)\n- يخفف توتر أعلى الظهر\n- المقاس: Small (مقاسات أخرى عند الطلب)",
+  "images": [
+   "/catalogue/redresse-dos-postural-renforce.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "repose-nuque-orthopedique",
+  "collection": "oreiller-medical",
+  "sku": "MLVC-02",
+  "nameFr": "Repose-nuque orthopédique",
+  "nameAr": "وسادة الرقبة الطبية",
+  "shortDescFr": "Coussin de voyage qui soutient la nuque.",
+  "shortDescAr": "وسادة سفر تدعم الرقبة.",
+  "descriptionFr": "Repose-nuque au design orthopédique, idéal en voyage.\n\n- Soutient la nuque et prévient douleurs et crampes\n- Recommandé en cas de fragilité cervicale\n- Dimensions : 31 x 27 x 7 cm\n- Référence : MLVC-02",
+  "descriptionAr": "وسادة رقبة بتصميم طبي، مثالية للسفر.\n\n- تدعم الرقبة وتقي من الآلام والتشنجات\n- يُنصح بها في حالة هشاشة الفقرات العنقية\n- المقاسات: 31 × 27 × 7 سم\n- المرجع: MLVC-02",
+  "images": [
+   "/catalogue/repose-nuque-orthopedique.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "repose-pied-pour-fauteuil-roulant-fs809",
+  "collection": "chaise-roulante",
+  "sku": "REP-FS809",
+  "nameFr": "Repose-pied pour fauteuil roulant FS809",
+  "nameAr": "مسند قدم للكرسي المتحرك FS809",
+  "shortDescFr": "Repose-pied de rechange.",
+  "shortDescAr": "مسند قدم احتياطي.",
+  "descriptionFr": "Repose-pied de rechange pour fauteuil roulant FS809.\n\n- Référence : REP-FS809",
+  "descriptionAr": "مسند قدم احتياطي للكرسي المتحرك FS809.\n\n- المرجع: REP-FS809",
+  "images": [
+   "/catalogue/repose-pied-pour-fauteuil-roulant-fs809.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "repose-pied-pour-fauteuil-roulant-fs864l",
+  "collection": "chaise-roulante",
+  "sku": "REP-FS864",
+  "nameFr": "Repose-pied pour fauteuil roulant FS864L",
+  "nameAr": "مسند قدم للكرسي المتحرك FS864L",
+  "shortDescFr": "Repose-pied en PVC de rechange.",
+  "shortDescAr": "مسند قدم احتياطي من PVC.",
+  "descriptionFr": "Repose-pied en PVC pour le fauteuil roulant en aluminium FS864L.\n\n- Référence : REP-FS864",
+  "descriptionAr": "مسند قدم من PVC للكرسي المتحرك من الألومنيوم FS864L.\n\n- المرجع: REP-FS864",
+  "images": [
+   "/catalogue/repose-pied-pour-fauteuil-roulant-fs864l.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "rollator-3-roues-en-acier",
+  "collection": "aide-a-la-marche",
+  "sku": "FS-969H",
+  "nameFr": "Rollator 3 roues en acier",
+  "nameAr": "مشاية بثلاث عجلات من الفولاذ",
+  "shortDescFr": "Déambulateur pliant à 3 roues avec freins et panier.",
+  "shortDescAr": "مشاية قابلة للطي بثلاث عجلات مع فرامل وسلة.",
+  "descriptionFr": "Rollator pliant à trois roues en acier, pour les personnes qui ont des difficultés à marcher.\n\n- Poignées moletées\n- Freins sur les roues arrière\n- Panier de rangement en métal\n- Référence : FS-969H",
+  "descriptionAr": "مشاية قابلة للطي بثلاث عجلات من الفولاذ، للأشخاص الذين يجدون صعوبة في المشي.\n\n- مقابض محززة\n- فرامل على العجلات الخلفية\n- سلة معدنية للتخزين\n- المرجع: FS-969H",
+  "images": [
+   "/catalogue/rollator-3-roues-en-acier.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "rollator-4-roues-en-aluminium-avec-siege",
+  "collection": "aide-a-la-marche",
+  "sku": null,
+  "nameFr": "Rollator 4 roues en aluminium avec siège",
+  "nameAr": "مشاية بأربع عجلات من الألومنيوم بمقعد",
+  "shortDescFr": "Rollator pliable avec siège, 2 freins et panier.",
+  "shortDescAr": "مشاية قابلة للطي بمقعد وفرامل وسلة.",
+  "descriptionFr": "Rollator à 4 roues en aluminium, pliable et démontable.\n\n- Siège de 36 cm en simili-cuir noir pour se reposer\n- 2 freins\n- Panier",
+  "descriptionAr": "مشاية بأربع عجلات من الألومنيوم، قابلة للطي والتفكيك.\n\n- مقعد 36 سم من الجلد الصناعي الأسود للراحة\n- فرامل اثنتان\n- سلة",
+  "images": [
+   "/catalogue/rollator-4-roues-en-aluminium-avec-siege.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "rollator-3-roues-en-epoxy",
+  "collection": "aide-a-la-marche",
+  "sku": null,
+  "nameFr": "Rollator 3 roues en époxy",
+  "nameAr": "مشاية بثلاث عجلات بطلاء إيبوكسي",
+  "shortDescFr": "Rollator pliable avec panier et freins.",
+  "shortDescAr": "مشاية قابلة للطي مع سلة وفرامل.",
+  "descriptionFr": "Rollator à 3 roues avec finition époxy, pliable et démontable.\n\n- Panier\n- Freins",
+  "descriptionAr": "مشاية بثلاث عجلات بطلاء إيبوكسي، قابلة للطي والتفكيك.\n\n- سلة\n- فرامل",
+  "images": [
+   "/catalogue/rollator-3-roues-en-epoxy.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "sabot-medical-lavable-nube",
+  "collection": "sabot-medical",
+  "sku": null,
+  "nameFr": "Sabot médical lavable Nube",
+  "nameAr": "حذاء طبي قابل للغسل Nube",
+  "shortDescFr": "Sabot léger et lavable pour les professionnels de santé.",
+  "shortDescAr": "حذاء خفيف قابل للغسل لمهنيي الصحة.",
+  "descriptionFr": "Sabot médical Nube, léger et confortable pour les longues journées debout.\n\n- Lavable\n- Semelle antidérapante\n- Plusieurs coloris et pointures : contactez-nous",
+  "descriptionAr": "حذاء طبي Nube، خفيف ومريح للأيام الطويلة وقوفاً.\n\n- قابل للغسل\n- نعل مانع للانزلاق\n- عدة ألوان ومقاسات: اتصلوا بنا",
+  "images": [
+   "/catalogue/sabot-medical-lavable-nube.webp",
+   "/catalogue/sabot-medical-lavable-nube-2.webp",
+   "/catalogue/sabot-medical-lavable-nube-3.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "leve-jambe",
+  "collection": "aide-a-la-marche",
+  "sku": "REP-902C",
+  "nameFr": "Lève-jambe",
+  "nameAr": "رافع الساق",
+  "shortDescFr": "Aide au transfert pour soulever une jambe lourde ou paralysée.",
+  "shortDescAr": "أداة مساعدة لرفع الساق الثقيلة أو المشلولة.",
+  "descriptionFr": "Le lève-jambe aide à soulever une jambe lourde ou paralysée, pour monter dans le lit ou la voiture.\n\n- Référence : REP-902C",
+  "descriptionAr": "يساعد رافع الساق على رفع الساق الثقيلة أو المشلولة للصعود إلى السرير أو السيارة.\n\n- المرجع: REP-902C",
+  "images": [
+   "/catalogue/leve-jambe.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "appui-sous-axillaire-pour-bequille",
+  "collection": "aide-a-la-marche",
+  "sku": "S-AISS-925",
+  "nameFr": "Appui sous-axillaire pour béquille",
+  "nameAr": "مسند الإبط للعكاز",
+  "shortDescFr": "Coussinet de rechange pour béquille axillaire.",
+  "shortDescAr": "وسادة احتياطية لعكاز الإبط.",
+  "descriptionFr": "Appui sous-aisselle de rechange pour béquille.\n\n- Référence : S-AISS-925",
+  "descriptionAr": "مسند إبط احتياطي للعكاز.\n\n- المرجع: S-AISS-925",
+  "images": [
+   "/catalogue/appui-sous-axillaire-pour-bequille.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "speculums-auriculaires-rigides",
+  "collection": "otoscope",
+  "sku": "570798",
+  "nameFr": "Spéculums auriculaires rigides",
+  "nameAr": "منظار أذن صلب للاستعمال الواحد",
+  "shortDescFr": "Spéculums à usage unique pour otoscope vidéo Otoscreen.",
+  "shortDescAr": "منظار للاستعمال مرة واحدة لمنظار الأذن بالفيديو Otoscreen.",
+  "descriptionFr": "Spéculums auriculaires rigides à usage unique, compatibles avec l'otoscope vidéo sans fil Otoscreen.\n\n- Référence : 570798",
+  "descriptionAr": "منظار أذن صلب للاستعمال مرة واحدة، متوافق مع منظار الأذن بالفيديو اللاسلكي Otoscreen.\n\n- المرجع: 570798",
+  "images": [
+   "/catalogue/speculums-auriculaires-rigides.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "speculums-auriculaires-souples",
+  "collection": "otoscope",
+  "sku": "570793",
+  "nameFr": "Spéculums auriculaires souples",
+  "nameAr": "منظار أذن لين للاستعمال الواحد",
+  "shortDescFr": "Spéculums souples à usage unique pour otoscope vidéo Otoscreen.",
+  "shortDescAr": "منظار لين للاستعمال مرة واحدة لمنظار الأذن Otoscreen.",
+  "descriptionFr": "Spéculums auriculaires souples à usage unique, compatibles avec l'otoscope vidéo sans fil Otoscreen.\n\n- Référence : 570793",
+  "descriptionAr": "منظار أذن لين للاستعمال مرة واحدة، متوافق مع منظار الأذن بالفيديو اللاسلكي Otoscreen.\n\n- المرجع: 570793",
+  "images": [
+   "/catalogue/speculums-auriculaires-souples.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "tensiometre-spengler-lian-nano-adulte",
+  "collection": "appareil-tension",
+  "sku": "513210",
+  "nameFr": "Tensiomètre Spengler Lian Nano adulte",
+  "nameAr": "جهاز الضغط Spengler Lian Nano للكبار",
+  "shortDescFr": "Tensiomètre manuel léger avec grand cadran, en trousse.",
+  "shortDescAr": "جهاز ضغط يدوي خفيف بقرص كبير، في حقيبة.",
+  "descriptionFr": "Tensiomètre manuel Lian Nano, léger et résistant aux chocs.\n\n- Boîtier en ABS, grand cadran facile à lire\n- Brassard adulte en nylon Oxford noir, raccord métal à vis\n- Poire ergonomique, valve en laiton\n- Livré en trousse nylon\n- Référence : 513210",
+  "descriptionAr": "جهاز ضغط يدوي Lian Nano، خفيف ومقاوم للصدمات.\n\n- علبة من ABS وقرص كبير سهل القراءة\n- كم للكبار من نايلون Oxford الأسود بوصلة معدنية\n- منفاخ مريح وصمام من النحاس\n- في حقيبة نايلون\n- المرجع: 513210",
+  "images": [
+   "/catalogue/tensiometre-spengler-lian-nano-adulte.webp"
+  ],
+  "brand": "spengler"
+ },
+ {
+  "slug": "tensiometre-spengler-lian-nano-enfant",
+  "collection": "appareil-tension",
+  "sku": "513220",
+  "nameFr": "Tensiomètre Spengler Lian Nano enfant",
+  "nameAr": "جهاز الضغط Spengler Lian Nano للأطفال",
+  "shortDescFr": "Tensiomètre manuel avec brassard enfant, en trousse.",
+  "shortDescAr": "جهاز ضغط يدوي بكم للأطفال، في حقيبة.",
+  "descriptionFr": "Tensiomètre manuel Lian Nano avec brassard pédiatrique.\n\n- Boîtier en ABS, grand cadran facile à lire\n- Brassard enfant en nylon Oxford noir\n- Poire ergonomique, valve en laiton\n- Livré en trousse nylon\n- Référence : 513220",
+  "descriptionAr": "جهاز ضغط يدوي Lian Nano بكم للأطفال.\n\n- علبة من ABS وقرص كبير سهل القراءة\n- كم للأطفال من نايلون Oxford الأسود\n- منفاخ مريح وصمام من النحاس\n- في حقيبة نايلون\n- المرجع: 513220",
+  "images": [
+   "/catalogue/tensiometre-spengler-lian-nano-enfant.webp"
+  ],
+  "brand": "spengler"
+ },
+ {
+  "slug": "tensiometre-mural-spengler-maxi",
+  "collection": "appareil-tension",
+  "sku": "522001",
+  "nameFr": "Tensiomètre mural Spengler Maxi",
+  "nameAr": "جهاز الضغط الحائطي Spengler Maxi",
+  "shortDescFr": "Tensiomètre manuel à fixer au mur, boîtier métal anti-chocs.",
+  "shortDescAr": "جهاز ضغط يدوي يُثبت على الحائط، علبة معدنية مقاومة للصدمات.",
+  "descriptionFr": "Tensiomètre mural pour cabinet médical, très précis et robuste.\n\n- Boîtier en métal indéformable et anticorrosion\n- Mécanisme haute précision\n- Brassard à double tubulure pour un gonflage rapide\n- Tube spiralé vers le manomètre\n- Référence : 522001",
+  "descriptionAr": "جهاز ضغط حائطي للعيادات، دقيق جداً ومتين.\n\n- علبة معدنية لا تتشوه ومقاومة للصدأ\n- آلية عالية الدقة\n- كم بأنبوبين لنفخ سريع\n- أنبوب حلزوني نحو المانومتر\n- المرجع: 522001",
+  "images": [
+   "/catalogue/tensiometre-mural-spengler-maxi.webp"
+  ],
+  "brand": "spengler"
+ },
+ {
+  "slug": "tensiometre-spengler-vaquez-laubry-classic-a-sangles",
+  "collection": "appareil-tension",
+  "sku": "518112",
+  "nameFr": "Tensiomètre Spengler Vaquez-Laubry Classic à sangles",
+  "nameAr": "جهاز الضغط Spengler Vaquez-Laubry Classic بالأحزمة",
+  "shortDescFr": "Le grand classique des tensiomètres manuels, brassard à sangles.",
+  "shortDescAr": "الجهاز الكلاسيكي الأشهر لقياس الضغط اليدوي، بكم بالأحزمة.",
+  "descriptionFr": "Le plus célèbre des tensiomètres Vaquez-Laubry, en version sangles.\n\n- Brassard en polycoton\n- Support de manomètre en cuir pleine fleur\n- Poire grand volume\n- Livré en trousse nylon\n- Référence : 518112",
+  "descriptionAr": "أشهر أجهزة الضغط Vaquez-Laubry، بنسخة الأحزمة.\n\n- كم من البوليكوتون\n- حامل المانومتر من الجلد الطبيعي\n- منفاخ كبير الحجم\n- في حقيبة نايلون\n- المرجع: 518112",
+  "images": [
+   "/catalogue/tensiometre-spengler-vaquez-laubry-classic-a-sangles.webp"
+  ],
+  "brand": "spengler"
+ },
+ {
+  "slug": "tensiometre-spengler-vaquez-laubry-hopital-a-sangles",
+  "collection": "appareil-tension",
+  "sku": "518612",
+  "nameFr": "Tensiomètre Spengler Vaquez-Laubry Hôpital à sangles",
+  "nameAr": "جهاز الضغط Spengler Vaquez-Laubry Hôpital بالأحزمة",
+  "shortDescFr": "Tensiomètre hospitalier, adapté aux bras forts.",
+  "shortDescAr": "جهاز ضغط للمستشفيات، مناسب للأذرع الكبيرة.",
+  "descriptionFr": "Tensiomètre manuel hospitalier à sangles.\n\n- Valve de décompression ultra-précise\n- Boîtier métal anticorrosion et anti-chocs\n- Lecture facile sous tous les angles\n- Brassard en polycoton lavable et indéformable\n- Indiqué pour les patients aux bras forts\n- Référence : 518612",
+  "descriptionAr": "جهاز ضغط يدوي للمستشفيات بالأحزمة.\n\n- صمام تفريغ دقيق جداً\n- علبة معدنية مقاومة للصدأ والصدمات\n- قراءة سهلة من جميع الزوايا\n- كم من البوليكوتون قابل للغسل\n- مناسب للمرضى ذوي الأذرع الكبيرة\n- المرجع: 518612",
+  "images": [
+   "/catalogue/tensiometre-spengler-vaquez-laubry-hopital-a-sangles.webp"
+  ],
+  "brand": "spengler"
+ },
+ {
+  "slug": "tensiometre-spengler-vaquez-laubry-hopital-velcro",
+  "collection": "appareil-tension",
+  "sku": "518511",
+  "nameFr": "Tensiomètre Spengler Vaquez-Laubry Hôpital velcro",
+  "nameAr": "جهاز الضغط Spengler Vaquez-Laubry Hôpital بالفيلكرو",
+  "shortDescFr": "Tensiomètre hospitalier à velcro, pour patients sous perfusion.",
+  "shortDescAr": "جهاز ضغط للمستشفيات بالفيلكرو، للمرضى تحت السيروم.",
+  "descriptionFr": "Tensiomètre manuel hospitalier à brassard velcro.\n\n- Valve de décompression ultra-précise\n- Boîtier métal anticorrosion et anti-chocs\n- Lecture facile sous tous les angles\n- Brassard en polycoton lavable\n- Indiqué pour les patients hospitalisés sous perfusion\n- Référence : 518511",
+  "descriptionAr": "جهاز ضغط يدوي للمستشفيات بكم بالفيلكرو.\n\n- صمام تفريغ دقيق جداً\n- علبة معدنية مقاومة للصدأ والصدمات\n- قراءة سهلة من جميع الزوايا\n- كم من البوليكوتون قابل للغسل\n- مناسب للمرضى في المستشفى تحت السيروم\n- المرجع: 518511",
+  "images": [
+   "/catalogue/tensiometre-spengler-vaquez-laubry-hopital-velcro.webp"
+  ],
+  "brand": "spengler"
+ },
+ {
+  "slug": "tensiometre-spengler-vaquez-laubry-nano",
+  "collection": "appareil-tension",
+  "sku": "512210",
+  "nameFr": "Tensiomètre Spengler Vaquez-Laubry Nano",
+  "nameAr": "جهاز الضغط Spengler Vaquez-Laubry Nano",
+  "shortDescFr": "Tensiomètre manuel léger avec manomètre de 54 mm.",
+  "shortDescAr": "جهاز ضغط يدوي خفيف بمانومتر 54 ملم.",
+  "descriptionFr": "Tensiomètre manuel Vaquez-Laubry Nano, léger et résistant.\n\n- Boîtier et protège-manomètre en ABS, double coque anti-chocs\n- Manomètre de 54 mm facile à lire\n- Poire PVC grand volume\n- Brassard en nylon Oxford noir (obèse, adulte ou enfant)\n- Référence : 512210",
+  "descriptionAr": "جهاز ضغط يدوي Vaquez-Laubry Nano، خفيف ومتين.\n\n- علبة وواقٍ للمانومتر من ABS بغلاف مزدوج ضد الصدمات\n- مانومتر 54 ملم سهل القراءة\n- منفاخ PVC كبير الحجم\n- كم من نايلون Oxford الأسود (للبدناء أو الكبار أو الأطفال)\n- المرجع: 512210",
+  "images": [
+   "/catalogue/tensiometre-spengler-vaquez-laubry-nano.webp"
+  ],
+  "brand": "spengler"
+ },
+ {
+  "slug": "tensiometre-bras-omron-m2",
+  "collection": "appareil-tension",
+  "sku": null,
+  "nameFr": "Tensiomètre bras OMRON M2",
+  "nameAr": "جهاز ضغط الذراع OMRON M2",
+  "shortDescFr": "Tensiomètre automatique simple et précis, technologie Intellisense.",
+  "shortDescAr": "جهاز ضغط أوتوماتيكي بسيط ودقيق بتقنية Intellisense.",
+  "descriptionFr": "Le tensiomètre OMRON M2 mesure la tension au bras de façon rapide, confortable et précise grâce à la technologie Intellisense.\n\n- Entièrement automatique\n- Brassard standard 22-32 cm (grand brassard disponible)\n- Grand écran facile à lire",
+  "descriptionAr": "جهاز OMRON M2 يقيس الضغط في الذراع بسرعة وراحة ودقة بفضل تقنية Intellisense.\n\n- أوتوماتيكي بالكامل\n- كم عادي 22-32 سم (كم كبير متوفر)\n- شاشة كبيرة سهلة القراءة",
+  "images": [
+   "/catalogue/tensiometre-bras-omron-m2.webp"
+  ],
+  "brand": "omron"
+ },
+ {
+  "slug": "bande-adhesive-tensoplast-10-cm-x-2-5-m",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Bande adhésive Tensoplast 10 cm x 2,5 m",
+  "nameAr": "شريط ضاغط لاصق Tensoplast 10 سم × 2.5 م",
+  "shortDescFr": "Bande élastique adhésive pour contention et strapping.",
+  "shortDescAr": "شريط مرن لاصق للضغط والتثبيت.",
+  "descriptionFr": "Bande élastique adhésive Tensoplast pour la contention, le strapping et le maintien des articulations.\n\n- Largeur : 10 cm\n- Longueur : 2,5 m",
+  "descriptionAr": "شريط مرن لاصق Tensoplast للضغط والتثبيت ودعم المفاصل.\n\n- العرض: 10 سم\n- الطول: 2.5 م",
+  "images": [
+   "/catalogue/bande-adhesive-tensoplast-10-cm-x-2-5-m.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "bande-adhesive-tensoplast-15-cm-x-2-5-m",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Bande adhésive Tensoplast 15 cm x 2,5 m",
+  "nameAr": "شريط ضاغط لاصق Tensoplast 15 سم × 2.5 م",
+  "shortDescFr": "Bande élastique adhésive pour contention et strapping.",
+  "shortDescAr": "شريط مرن لاصق للضغط والتثبيت.",
+  "descriptionFr": "Bande élastique adhésive Tensoplast pour la contention, le strapping et le maintien des articulations.\n\n- Largeur : 15 cm\n- Longueur : 2,5 m",
+  "descriptionAr": "شريط مرن لاصق Tensoplast للضغط والتثبيت ودعم المفاصل.\n\n- العرض: 15 سم\n- الطول: 2.5 م",
+  "images": [
+   "/catalogue/bande-adhesive-tensoplast-15-cm-x-2-5-m.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "bande-adhesive-tensoplast-20-cm-x-2-5-m",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Bande adhésive Tensoplast 20 cm x 2,5 m",
+  "nameAr": "شريط ضاغط لاصق Tensoplast 20 سم × 2.5 م",
+  "shortDescFr": "Bande élastique adhésive pour contention et strapping.",
+  "shortDescAr": "شريط مرن لاصق للضغط والتثبيت.",
+  "descriptionFr": "Bande élastique adhésive Tensoplast pour la contention, le strapping et le maintien des articulations.\n\n- Largeur : 20 cm\n- Longueur : 2,5 m",
+  "descriptionAr": "شريط مرن لاصق Tensoplast للضغط والتثبيت ودعم المفاصل.\n\n- العرض: 20 سم\n- الطول: 2.5 م",
+  "images": [
+   "/catalogue/bande-adhesive-tensoplast-20-cm-x-2-5-m.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "test-de-grossesse",
+  "collection": "diagnostic",
+  "sku": null,
+  "nameFr": "Test de grossesse",
+  "nameAr": "اختبار الحمل",
+  "shortDescFr": "Test urinaire rapide et fiable, résultat en quelques minutes.",
+  "shortDescAr": "اختبار بولي سريع وموثوق، النتيجة في دقائق.",
+  "descriptionFr": "Test de grossesse urinaire à faire à la maison.\n\n- Résultat en quelques minutes\n- Simple à utiliser\n- Usage unique",
+  "descriptionAr": "اختبار حمل بولي يُجرى في المنزل.\n\n- النتيجة في بضع دقائق\n- سهل الاستعمال\n- للاستعمال مرة واحدة",
+  "images": [
+   "/catalogue/test-de-grossesse.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "thermometre-digital-beurer-ft-09",
+  "collection": "diagnostic",
+  "sku": "FT-09",
+  "nameFr": "Thermomètre digital Beurer FT 09",
+  "nameAr": "ميزان حرارة رقمي Beurer FT 09",
+  "shortDescFr": "Thermomètre sans mercure, étanche, précision ± 0,1 °C.",
+  "shortDescAr": "ميزان حرارة بدون زئبق، مقاوم للماء، دقة ± 0.1 درجة.",
+  "descriptionFr": "Thermomètre médical digital, sans verre ni mercure.\n\n- Grand écran à 3 chiffres\n- Étanche et désinfectable\n- Précision ± 0,1 °C entre 35,5 et 42 °C\n- Signal sonore en fin de mesure\n- Mémorise la dernière valeur\n- Référence : FT-09",
+  "descriptionAr": "ميزان حرارة طبي رقمي، بدون زجاج ولا زئبق.\n\n- شاشة كبيرة بثلاثة أرقام\n- مقاوم للماء وقابل للتعقيم\n- دقة ± 0.1 درجة بين 35.5 و42 درجة\n- إشارة صوتية عند نهاية القياس\n- يحفظ آخر قياس\n- المرجع: FT-09",
+  "images": [
+   "/catalogue/thermometre-digital-beurer-ft-09.webp"
+  ],
+  "brand": "beurer"
+ },
+ {
+  "slug": "thermometre-frontal-infrarouge-sans-contact",
+  "collection": "diagnostic",
+  "sku": "KI-8280",
+  "nameFr": "Thermomètre frontal infrarouge sans contact",
+  "nameAr": "ميزان حرارة جبهي بالأشعة تحت الحمراء دون لمس",
+  "shortDescFr": "Mesure en 1 seconde, sans contact, alarme de fièvre.",
+  "shortDescAr": "قياس في ثانية واحدة دون لمس، مع إنذار للحمى.",
+  "descriptionFr": "Thermomètre frontal infrarouge sans contact : aucun risque de contamination.\n\n- Mesure en 1 seconde, à 3-8 cm du front\n- Alarme de fièvre et écran rétroéclairé\n- 10 mémoires\n- Bip désactivable, arrêt automatique\n- Référence : KI-8280",
+  "descriptionAr": "ميزان حرارة جبهي بالأشعة تحت الحمراء دون لمس: لا خطر للعدوى.\n\n- قياس في ثانية واحدة على بعد 3-8 سم من الجبهة\n- إنذار للحمى وشاشة مضيئة\n- 10 ذاكرات\n- صوت قابل للإيقاف وإطفاء تلقائي\n- المرجع: KI-8280",
+  "images": [
+   "/catalogue/thermometre-frontal-infrarouge-sans-contact.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "thermometre-infrarouge-thermofocus",
+  "collection": "diagnostic",
+  "sku": "01500",
+  "nameFr": "Thermomètre infrarouge Thermofocus",
+  "nameAr": "ميزان حرارة Thermofocus بالأشعة تحت الحمراء",
+  "shortDescFr": "Thermomètre sans contact précis, adapté aux enfants.",
+  "shortDescAr": "ميزان حرارة دقيق دون لمس، مناسب للأطفال.",
+  "descriptionFr": "Thermofocus détecte le rayonnement infrarouge de la peau pour mesurer la température sans contact.\n\n- Sans contact : aucun risque de contamination\n- Non invasif, idéal pour les enfants qui dorment\n- Haute précision grâce à son microprocesseur\n- Économique : pas d'embouts à racheter\n- Référence : 01500",
+  "descriptionAr": "يلتقط Thermofocus الأشعة تحت الحمراء من الجلد لقياس الحرارة دون لمس.\n\n- دون لمس: لا خطر للعدوى\n- غير مزعج، مثالي للأطفال أثناء النوم\n- دقة عالية بفضل المعالج\n- اقتصادي: لا حاجة لأغطية احتياطية\n- المرجع: 01500",
+  "images": [
+   "/catalogue/thermometre-infrarouge-thermofocus.webp"
+  ],
+  "brand": "thermofocus"
+ },
+ {
+  "slug": "thermometre-multifonction-beurer-ft-65",
+  "collection": "diagnostic",
+  "sku": "FT-65",
+  "nameFr": "Thermomètre multifonction Beurer FT 65",
+  "nameAr": "ميزان حرارة متعدد الوظائف Beurer FT 65",
+  "shortDescFr": "Mesure à l'oreille, au front, et la température des objets et liquides.",
+  "shortDescAr": "قياس في الأذن والجبهة، وحرارة الأشياء والسوائل.",
+  "descriptionFr": "Thermomètre multifonction pour toute la famille.\n\n- Mesure instantanée dans l'oreille\n- Mesure frontale en quelques secondes\n- Température des objets et liquides (biberon, bain)\n- Alarme visuelle de fièvre\n- 10 mémoires avec date et heure\n- Référence : FT-65",
+  "descriptionAr": "ميزان حرارة متعدد الوظائف لكل العائلة.\n\n- قياس فوري في الأذن\n- قياس جبهي في ثوانٍ\n- حرارة الأشياء والسوائل (الرضّاعة، الحمام)\n- إنذار مرئي للحمى\n- 10 ذاكرات مع التاريخ والوقت\n- المرجع: FT-65",
+  "images": [
+   "/catalogue/thermometre-multifonction-beurer-ft-65.webp"
+  ],
+  "brand": "beurer"
+ },
+ {
+  "slug": "toise-electronique-pour-bebe",
+  "collection": "pesage",
+  "sku": "5005-10-001",
+  "nameFr": "Toise électronique pour bébé",
+  "nameAr": "مقياس طول إلكتروني للرضع",
+  "shortDescFr": "Mesure la taille du bébé simplement, affichage LCD.",
+  "shortDescAr": "يقيس طول الرضيع ببساطة، مع شاشة LCD.",
+  "descriptionFr": "Toise électronique pour mesurer les nourrissons rapidement et précisément.\n\n- Fonction mémoire : la valeur reste affichée\n- Écran LCD\n- Extinction automatique\n- Fonctionne avec 2 piles AAA (fournies)\n- Référence : 5005-10-001",
+  "descriptionAr": "مقياس طول إلكتروني لقياس الرضع بسرعة ودقة.\n\n- وظيفة الذاكرة: تبقى القيمة معروضة\n- شاشة LCD\n- إطفاء تلقائي\n- يعمل ببطاريتين AAA (مرفقتين)\n- المرجع: 5005-10-001",
+  "images": [
+   "/catalogue/toise-electronique-pour-bebe.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "toise-murale-a-ruban",
+  "collection": "pesage",
+  "sku": "5002-01-001",
+  "nameFr": "Toise murale à ruban",
+  "nameAr": "مقياس طول حائطي بشريط",
+  "shortDescFr": "Toise à fixer au mur, inusable et sans entretien.",
+  "shortDescAr": "مقياس طول يُثبت على الحائط، لا يتلف ولا يحتاج صيانة.",
+  "descriptionFr": "Toise à ruban pour montage mural, idéale pour les cabinets médicaux et pharmacies.\n\n- Inusable et sans entretien\n- Référence : 5002-01-001",
+  "descriptionAr": "مقياس طول بشريط يُثبت على الحائط، مثالي للعيادات والصيدليات.\n\n- لا يتلف ولا يحتاج صيانة\n- المرجع: 5002-01-001",
+  "images": [
+   "/catalogue/toise-murale-a-ruban.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "bande-velpeau-avec-attache-10-cm-x-4-m",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Bande Velpeau avec attache 10 cm x 4 m",
+  "nameAr": "ضمادة Velpeau بمشبك 10 سم × 4 م",
+  "shortDescFr": "Bande crêpe extensible avec attache.",
+  "shortDescAr": "ضمادة كريب مرنة مع مشبك.",
+  "descriptionFr": "Bande Velpeau en crêpe extensible, avec attache, pour le maintien des pansements et la contention légère.\n\n- Largeur : 10 cm\n- Longueur : 4 m",
+  "descriptionAr": "ضمادة Velpeau من الكريب المرن مع مشبك، لتثبيت الضمادات والضغط الخفيف.\n\n- العرض: 10 سم\n- الطول: 4 م",
+  "images": [
+   "/catalogue/bande-velpeau-avec-attache-10-cm-x-4-m.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "bande-velpeau-avec-attache-20-cm-x-4-m",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Bande Velpeau avec attache 20 cm x 4 m",
+  "nameAr": "ضمادة Velpeau بمشبك 20 سم × 4 م",
+  "shortDescFr": "Bande crêpe extensible avec attache.",
+  "shortDescAr": "ضمادة كريب مرنة مع مشبك.",
+  "descriptionFr": "Bande Velpeau en crêpe extensible, avec attache, pour le maintien des pansements et la contention légère.\n\n- Largeur : 20 cm\n- Longueur : 4 m",
+  "descriptionAr": "ضمادة Velpeau من الكريب المرن مع مشبك، لتثبيت الضمادات والضغط الخفيف.\n\n- العرض: 20 سم\n- الطول: 4 م",
+  "images": [
+   "/catalogue/bande-velpeau-avec-attache-20-cm-x-4-m.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "bande-velpeau-avec-attache-7-5-cm-x-4-m",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Bande Velpeau avec attache 7,5 cm x 4 m",
+  "nameAr": "ضمادة Velpeau بمشبك 7.5 سم × 4 م",
+  "shortDescFr": "Bande crêpe extensible avec attache.",
+  "shortDescAr": "ضمادة كريب مرنة مع مشبك.",
+  "descriptionFr": "Bande Velpeau en crêpe extensible, avec attache, pour le maintien des pansements et la contention légère.\n\n- Largeur : 7,5 cm\n- Longueur : 4 m",
+  "descriptionAr": "ضمادة Velpeau من الكريب المرن مع مشبك، لتثبيت الضمادات والضغط الخفيف.\n\n- العرض: 7.5 سم\n- الطول: 4 م",
+  "images": [
+   "/catalogue/bande-velpeau-avec-attache-7-5-cm-x-4-m.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "bande-adhesive-tensoplast-6-cm-x-2-5-m",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Bande adhésive Tensoplast 6 cm x 2,5 m",
+  "nameAr": "شريط ضاغط لاصق Tensoplast 6 سم × 2.5 م",
+  "shortDescFr": "Bande élastique adhésive pour contention et strapping.",
+  "shortDescAr": "شريط مرن لاصق للضغط والتثبيت.",
+  "descriptionFr": "Bande élastique adhésive Tensoplast pour la contention, le strapping et le maintien des articulations.\n\n- Largeur : 6 cm\n- Longueur : 2,5 m",
+  "descriptionAr": "شريط مرن لاصق Tensoplast للضغط والتثبيت ودعم المفاصل.\n\n- العرض: 6 سم\n- الطول: 2.5 م",
+  "images": [
+   "/catalogue/bande-adhesive-tensoplast-6-cm-x-2-5-m.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "bande-adhesive-tensoplast-8-cm-x-2-5-m",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Bande adhésive Tensoplast 8 cm x 2,5 m",
+  "nameAr": "شريط ضاغط لاصق Tensoplast 8 سم × 2.5 م",
+  "shortDescFr": "Bande élastique adhésive pour contention et strapping.",
+  "shortDescAr": "شريط مرن لاصق للضغط والتثبيت.",
+  "descriptionFr": "Bande élastique adhésive Tensoplast pour la contention, le strapping et le maintien des articulations.\n\n- Largeur : 8 cm\n- Longueur : 2,5 m",
+  "descriptionAr": "شريط مرن لاصق Tensoplast للضغط والتثبيت ودعم المفاصل.\n\n- العرض: 8 سم\n- الطول: 2.5 م",
+  "images": [
+   "/catalogue/bande-adhesive-tensoplast-8-cm-x-2-5-m.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "bande-velpeau-avec-attache-5-cm-x-4-m",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Bande Velpeau avec attache 5 cm x 4 m",
+  "nameAr": "ضمادة Velpeau بمشبك 5 سم × 4 م",
+  "shortDescFr": "Bande crêpe extensible avec attache.",
+  "shortDescAr": "ضمادة كريب مرنة مع مشبك.",
+  "descriptionFr": "Bande Velpeau en crêpe extensible, avec attache, pour le maintien des pansements et la contention légère.\n\n- Largeur : 5 cm\n- Longueur : 4 m",
+  "descriptionAr": "ضمادة Velpeau من الكريب المرن مع مشبك، لتثبيت الضمادات والضغط الخفيف.\n\n- العرض: 5 سم\n- الطول: 4 م",
+  "images": [
+   "/catalogue/bande-velpeau-avec-attache-5-cm-x-4-m.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "bande-velpeau-avec-attache-15-cm-x-4-m",
+  "collection": "consommables",
+  "sku": null,
+  "nameFr": "Bande Velpeau avec attache 15 cm x 4 m",
+  "nameAr": "ضمادة Velpeau بمشبك 15 سم × 4 م",
+  "shortDescFr": "Bande crêpe extensible avec attache.",
+  "shortDescAr": "ضمادة كريب مرنة مع مشبك.",
+  "descriptionFr": "Bande Velpeau en crêpe extensible, avec attache, pour le maintien des pansements et la contention légère.\n\n- Largeur : 15 cm\n- Longueur : 4 m",
+  "descriptionAr": "ضمادة Velpeau من الكريب المرن مع مشبك، لتثبيت الضمادات والضغط الخفيف.\n\n- العرض: 15 سم\n- الطول: 4 م",
+  "images": [
+   "/catalogue/bande-velpeau-avec-attache-15-cm-x-4-m.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "bassin-de-lit",
+  "collection": "hygiene-confort",
+  "sku": null,
+  "nameFr": "Bassin de lit",
+  "nameAr": "نونية السرير",
+  "shortDescFr": "Bassin en plastique avec poignée, pour personnes alitées.",
+  "shortDescAr": "نونية من البلاستيك بمقبض، للأشخاص طريحي الفراش.",
+  "descriptionFr": "Bassin de lit en plastique avec poignée, pour les personnes qui ne peuvent pas se lever.\n\n- Léger et facile à nettoyer",
+  "descriptionAr": "نونية سرير من البلاستيك بمقبض، للأشخاص الذين لا يستطيعون النهوض.\n\n- خفيفة وسهلة التنظيف",
+  "images": [
+   "/catalogue/bassin-de-lit.webp"
+  ],
+  "brand": null
+ },
+ {
+  "slug": "bouillotte-electrique-beurer-hk-44",
+  "collection": "hygiene-confort",
+  "sku": "HK-44",
+  "nameFr": "Bouillotte électrique Beurer HK 44",
+  "nameAr": "قربة ماء ساخن كهربائية Beurer HK 44",
+  "shortDescFr": "Bouillotte sans eau en polaire, 3 niveaux de chaleur.",
+  "shortDescAr": "قربة دافئة بدون ماء من الصوف، 3 مستويات حرارة.",
+  "descriptionFr": "Coussin chauffant en forme de bouillotte, sans eau bouillante : plus sûr et plus pratique.\n\n- Polaire douce et respirante\n- 3 niveaux de température, chauffe rapidement\n- Arrêt automatique après environ 90 minutes\n- Système de sécurité Beurer (BSS)\n- Référence : HK-44",
+  "descriptionAr": "وسادة تدفئة على شكل قربة ماء ساخن، بدون ماء مغلي: أكثر أماناً وعملية.\n\n- صوف ناعم يسمح بالتهوية\n- 3 مستويات حرارة وتسخين سريع\n- إطفاء تلقائي بعد حوالي 90 دقيقة\n- نظام أمان Beurer (BSS)\n- المرجع: HK-44",
+  "images": [
+   "/catalogue/bouillotte-electrique-beurer-hk-44.webp"
+  ],
+  "brand": "beurer"
+ },
+ {
+  "slug": "echographe-mobile-avec-chariot",
+  "collection": "diagnostic",
+  "sku": null,
+  "nameFr": "Échographe mobile avec chariot",
+  "nameAr": "جهاز الإيكوغرافيا المتنقل مع عربة",
+  "shortDescFr": "Échographe polyvalent avec sonde convexe 3,5 MHz, livré sur chariot.",
+  "shortDescAr": "جهاز إيكوغرافيا متعدد الاستعمالات بمسبار محدب 3.5 ميغاهرتز، مع عربة.",
+  "descriptionFr": "Échographe multifonction, simple à utiliser, livré avec chariot (sans imprimante).\n\n- Usage en pédiatrie, cardiologie, médecine interne et abdominale\n- Sonde convexe 3,5 MHz\n- Grand écran LCD\n- Réglages : contraste, luminosité, gain, modes d'image",
+  "descriptionAr": "جهاز إيكوغرافيا متعدد الوظائف، سهل الاستعمال، مع عربة (بدون طابعة).\n\n- للاستعمال في طب الأطفال والقلب والطب الباطني والبطن\n- مسبار محدب 3.5 ميغاهرتز\n- شاشة LCD كبيرة\n- إعدادات: التباين، السطوع، الكسب، أوضاع الصورة",
+  "images": [
+   "/catalogue/echographe-mobile-avec-chariot.webp"
+  ],
+  "brand": null
+ }
+]
