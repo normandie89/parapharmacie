@@ -13,6 +13,6 @@ export const site = {
   // Images used by the design (drop files in /public/assets and set the paths here)
   heroImage: "/assets/hero-poster.webp" as string | null, // shown while the video loads, e.g. "/assets/hero.jpg"
   heroVideo: "/assets/hero.mp4" as string | null, // e.g. "/assets/hero.mp4"
-  editorialImage: null as string | null, // e.g. "/assets/editorial.jpg"
+  editorialImage: "/assets/editorial.webp" as string | null, // e.g. "/assets/editorial.jpg"
   atelierImage: "/assets/atelier.webp" as string | null, // "Orthopédie et mobilité" story card, e.g. "/assets/ortho.jpg"
 };

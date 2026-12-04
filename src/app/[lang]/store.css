@@ -562,3 +562,10 @@ a.tile:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgba(9
 /* Story card with a photo: darker fade so the white text stays readable */
 .format-story > img ~ div { background: linear-gradient(to top, rgba(9,30,41,.92) 0%, rgba(9,30,41,.6) 55%, transparent); padding-top: 120px; }
 .format-story > img { object-position: center 35%; }
+
+/* Editorial banner photo: subject on the right, a fade over the whole banner keeps the text readable */
+.detail-cinema > img { object-position: 75% center; z-index: 0; }
+.detail-cinema:has(> img)::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(9,30,41,.7) 0%, rgba(9,30,41,.35) 45%, transparent 70%), linear-gradient(to top, rgba(9,30,41,.55), transparent 60%); }
+[dir=rtl] .detail-cinema:has(> img)::before { background: linear-gradient(270deg, rgba(9,30,41,.8) 0%, rgba(9,30,41,.5) 50%, rgba(9,30,41,.15) 80%), linear-gradient(to top, rgba(9,30,41,.55), transparent 60%); }
+.detail-cinema > img ~ div { z-index: 2; background: none; }
+@media (max-width: 640px) { .detail-cinema:has(> img)::before, [dir=rtl] .detail-cinema:has(> img)::before { background: linear-gradient(to top, rgba(9,30,41,.85), rgba(9,30,41,.2) 75%); } }
