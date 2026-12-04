@@ -1,4 +1,4 @@
-import { PrismaClient } from "@prisma/client";
+import { PrismaClient, type Espace } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -28,6 +28,27 @@ const BRANDS: Record<string, string> = {
   thermofocus: "Thermofocus",
 };
 
+// Espace médecin + clinique (prisma/data/supplier-products-2.json). Runs once, like v1.
+// "links" add products that are already on the site to another collection.
+async function importSupplierProducts2() {
+  const flag = "supplierImport:v2";
+  if (await prisma.setting.findUnique({ where: { key: flag } })) return;
+  const data: { products: SupplierProduct[]; links: { slug: string; collection: string }[] } = JSON.parse(
+    readFileSync(join(__dirname, "data", "supplier-products-2.json"), "utf8"),
+  );
+  // Doctors' tools move to the médecin espace (menu grouping only)
+  await prisma.collection.updateMany({ where: { slug: { in: ["stethoscope", "otoscope"] } }, data: { espace: "MEDECIN" } });
+  const created = await createSupplierProducts(data.products);
+  const slugs = new Set((await prisma.collection.findMany({ select: { slug: true } })).map((c) => c.slug));
+  for (const l of data.links) {
+    if (!slugs.has(l.collection)) continue;
+    const p = await prisma.product.findUnique({ where: { slug: l.slug }, select: { id: true } });
+    if (p) await prisma.product.update({ where: { id: p.id }, data: { collections: { connect: [{ slug: l.collection }] } } });
+  }
+  await prisma.setting.create({ data: { key: flag, value: new Date().toISOString() } });
+  console.log(`Supplier catalogue (médecin + clinique): ${created} products imported`);
+}
+
 // Supplier catalogue (prisma/data/supplier-products.json, images in public/catalogue).
 // Runs once: a Setting flag is stored afterwards, so products deleted from the admin
 // are never recreated. Existing slugs or references are skipped. Prices are "on request".
@@ -37,6 +58,13 @@ async function importSupplierProducts() {
   const items: SupplierProduct[] = JSON.parse(
     readFileSync(join(__dirname, "data", "supplier-products.json"), "utf8"),
   );
+  const created = await createSupplierProducts(items);
+  await prisma.setting.create({ data: { key: flag, value: new Date().toISOString() } });
+  console.log(`Supplier catalogue: ${created} products imported`);
+}
+
+/** Creates the products as "price on request". Existing slugs or references are skipped. */
+async function createSupplierProducts(items: SupplierProduct[]) {
   const brandIds: Record<string, string> = {};
   for (const [slug, name] of Object.entries(BRANDS)) {
     const b = await prisma.brand.upsert({ where: { slug }, update: {}, create: { name, slug } });
@@ -76,8 +104,7 @@ async function importSupplierProducts() {
     });
     created++;
   }
-  await prisma.setting.create({ data: { key: flag, value: new Date().toISOString() } });
-  console.log(`Supplier catalogue: ${created} products imported`);
+  return created;
 }
 
 async function main() {
@@ -104,7 +131,7 @@ async function main() {
 
   // Starter collections (edit or delete them from the admin panel).
   // Slugs match the old site's /product-category/{slug} so the redirects below keep the SEO.
-  const collections = [
+  const collections: { slug: string; icon: string; espace?: Espace; nameFr: string; nameAr: string; descriptionFr: string | null; descriptionAr: string | null }[] = [
     { slug: "appareil-tension", icon: "tension", nameFr: "Tensiomètres", nameAr: "أجهزة قياس الضغط", descriptionFr: "Au bras, au poignet ou manuels", descriptionAr: "على الذراع أو المعصم أو يدوية" },
     { slug: "stethoscope", icon: "stethoscope", nameFr: "Stéthoscopes", nameAr: "السماعات الطبية", descriptionFr: "Littmann, Spengler et Pinard", descriptionAr: "Littmann وSpengler وPinard" },
     { slug: "pesage", icon: "scale", nameFr: "Pesage", nameAr: "الموازين", descriptionFr: "Pèse-personnes et pèse-bébé", descriptionAr: "موازين الأشخاص وموازين الرضع" },
@@ -122,6 +149,18 @@ async function main() {
     { slug: "diagnostic", icon: "thermometer", nameFr: "Diagnostic", nameAr: "التشخيص", descriptionFr: "Thermomètres, oxymètres et éclairage médical", descriptionAr: "موازين الحرارة ومقاييس الأكسجين والإضاءة الطبية" },
     { slug: "consommables", icon: "bandage", nameFr: "Consommables", nameAr: "المستهلكات الطبية", descriptionFr: "Gants, bandes, compresses et pansements", descriptionAr: "قفازات وأشرطة وكمادات وضمادات" },
     { slug: "hygiene-confort", icon: "drop", nameFr: "Hygiène et confort", nameAr: "النظافة والراحة", descriptionFr: "Chaises garde-robe, bassins et bouillottes", descriptionAr: "كراسي المرحاض والنونيات وقرب الماء الساخن" },
+    // Espace médecin
+    { slug: "instruments-chirurgicaux", icon: "scissors", espace: "MEDECIN", nameFr: "Instruments chirurgicaux", nameAr: "الأدوات الجراحية", descriptionFr: "Ciseaux, pinces, manches de bistouri et stérilisation", descriptionAr: "مقصات وملاقط ومقابض المشرط والتعقيم" },
+    { slug: "consommables-medicaux", icon: "syringe", espace: "MEDECIN", nameFr: "Consommables médicaux", nameAr: "المستهلكات الطبية والجراحية", descriptionFr: "Sondes, lames, lancettes, spéculums et masques", descriptionAr: "أنابيب وشفرات وإبر ومناظير وكمامات" },
+    { slug: "diagnostic-medical", icon: "heart", espace: "MEDECIN", nameFr: "Matériel de diagnostic", nameAr: "معدات التشخيص", descriptionFr: "Dermatoscopes, laryngoscopes, marteaux et accessoires ECG", descriptionAr: "مناظير الجلد والحنجرة والمطارق وملحقات تخطيط القلب" },
+    { slug: "kinesitherapie", icon: "dumbbell", espace: "MEDECIN", nameFr: "Kinésithérapie", nameAr: "الترويض الطبي", descriptionFr: "Tables de massage et rééducation", descriptionAr: "طاولات التدليك وإعادة التأهيل" },
+    // Espace clinique
+    { slug: "bloc-operatoire", icon: "scalpel", espace: "CLINIQUE", nameFr: "Bloc opératoire", nameAr: "غرفة العمليات", descriptionFr: "Tables d'opération, aspirateurs et défibrillateurs", descriptionAr: "طاولات العمليات وأجهزة الشفط ومزيلات الرجفان" },
+    { slug: "monitoring-diagnostic", icon: "monitor", espace: "CLINIQUE", nameFr: "Monitoring et ECG", nameAr: "المراقبة وتخطيط القلب", descriptionFr: "Moniteurs, électrocardiographes, holters et échographes", descriptionAr: "أجهزة المراقبة وتخطيط القلب والهولتر والإيكوغرافيا" },
+    { slug: "mobilier-medical", icon: "trolley", espace: "CLINIQUE", nameFr: "Mobilier médical", nameAr: "الأثاث الطبي", descriptionFr: "Divans, guéridons, tabourets, paravents et escabeaux", descriptionAr: "أسرّة الفحص والطاولات المتنقلة والكراسي والستائر والدرج" },
+    { slug: "lits-hospitaliers", icon: "bed", espace: "CLINIQUE", nameFr: "Lits hospitaliers", nameAr: "أسرّة المستشفيات", descriptionFr: "Lits électriques et mécaniques", descriptionAr: "أسرّة كهربائية ويدوية" },
+    { slug: "potence-serum", icon: "drip", espace: "CLINIQUE", nameFr: "Potences à sérum", nameAr: "أعمدة المصل", descriptionFr: "Potences, tiges et paniers porte-sérum", descriptionAr: "أعمدة وقضبان وسلال حمل المصل" },
+    { slug: "berceau-medical", icon: "baby", espace: "CLINIQUE", nameFr: "Berceaux médicaux", nameAr: "المهود الطبية", descriptionFr: "Berceaux pour nouveau-nés", descriptionAr: "مهود للمواليد الجدد" },
   ];
   for (const [i, c] of collections.entries()) {
     await prisma.collection.upsert({
@@ -216,6 +255,7 @@ Avant de commander, vérifiez que la taille du brassard correspond à votre tour
   }
 
   await importSupplierProducts();
+  await importSupplierProducts2();
 
   // Old WordPress addresses -> new ones (301). "*" keeps the end of the address.
   const redirects = [

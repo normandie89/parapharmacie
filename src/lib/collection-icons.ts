@@ -77,6 +77,34 @@ export const COLLECTION_ICONS = {
     label: "Pansement / consommables",
     d: "M4.6 14.1l9.5-9.5a3 3 0 0 1 4.2 0l1.1 1.1a3 3 0 0 1 0 4.2l-9.5 9.5a3 3 0 0 1-4.2 0l-1.1-1.1a3 3 0 0 1 0-4.2zM10 10h.01M14 10h.01M10 14h.01M14 14h.01",
   },
+  scissors: {
+    label: "Instruments chirurgicaux",
+    d: "M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12",
+  },
+  syringe: {
+    label: "Seringue / consommables médicaux",
+    d: "M18 2l4 4M17 7l3-3M19 9 8.5 19.5H4.5v-4L15 5zM14 6l4 4M10 10l2 2M7 13l2 2M4.5 19.5 2 22",
+  },
+  dumbbell: {
+    label: "Kinésithérapie / rééducation",
+    d: "M2 10v4M5.5 7v10M18.5 7v10M22 10v4M5.5 12h13M2 12h3.5M18.5 12H22",
+  },
+  scalpel: {
+    label: "Bloc opératoire",
+    d: "M3 21l7-7M10 14 19.5 4.5a2.1 2.1 0 0 1 3 3L13 17zM3 21h6",
+  },
+  monitor: {
+    label: "Moniteur / ECG",
+    d: "M3 4h18v12H3zM8 20h8M12 16v4M6 10h3l1.5-3 2 6 1.5-3H18",
+  },
+  drip: {
+    label: "Potence / perfusion",
+    d: "M12 2v3M8 5h8v6a4 4 0 0 1-8 0zM12 15v4a2 2 0 0 0 2 2h4M10 8.5h4",
+  },
+  trolley: {
+    label: "Mobilier médical",
+    d: "M5 4h14M5 10.5h14M5 17h14M6 4v13M18 4v13M7 22a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17 22a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z",
+  },
 } as const;
 
 export type CollectionIconName = keyof typeof COLLECTION_ICONS;

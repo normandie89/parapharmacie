@@ -6,6 +6,7 @@ import { getBrands, getCollections, searchProducts, type ProductFilters, type So
 import { href } from "@/lib/routes";
 import { cn, localized } from "@/lib/utils";
 import { ProductGrid } from "./product-card";
+import { SortSelect } from "./sort-select";
 import { CollectionIcon, EspaceIcon } from "@/components/collection-icon";
 import { ESPACES, espaceName } from "@/lib/espaces";
 
@@ -63,6 +64,17 @@ export async function CatalogueView({
     return `${basePath}${qs ? `?${qs}` : ""}`;
   };
   const roots = collections.filter((c) => !c.parentId);
+  const isActive = (c: { id: string; slug: string }) =>
+    effective.collection === c.slug || collections.some((s) => s.parentId === c.id && s.slug === effective.collection);
+  // Collection links keep the search and the brand
+  const withQuery = (path: string) => {
+    const params = new URLSearchParams();
+    if (filters.q) params.set("q", filters.q);
+    if (filters.brand) params.set("brand", filters.brand);
+    if (filters.sort) params.set("sort", filters.sort);
+    const qs = params.toString();
+    return qs ? `${path}?${qs}` : path;
+  };
 
   return (
     <section className="catalogue section wrap">
@@ -86,7 +98,7 @@ export async function CatalogueView({
                 <span className="collection-espace-label"><EspaceIcon espace={e} size={16} /> {espaceName(e, locale)}</span>
                 <div className="collection-espace-icons">
                   {list.map((c) => {
-                    const active = effective.collection === c.slug || collections.some((s) => s.parentId === c.id && s.slug === effective.collection);
+                    const active = isActive(c);
                     return (
                       <Link key={c.id} href={href(locale, `/${c.slug}`)} className={cn("collection-pill", active && "selected")} aria-current={active ? "page" : undefined} aria-label={localized(c, "name", locale)} data-tip={localized(c, "name", locale)}>
                         <CollectionIcon name={c.icon} size={22} />
@@ -100,16 +112,6 @@ export async function CatalogueView({
         </nav>
       )}
 
-      {brands.length > 0 && (
-        <nav className="brand-directory" aria-label={t.catalogue.byBrand}>
-          <p>{t.catalogue.byBrand}</p>
-          {brands.map((b) => (
-            <Link key={b.id} href={url({ brand: filters.brand === b.slug ? undefined : b.slug, page: undefined })} className={cn("chip", filters.brand === b.slug && "selected")}>
-              {b.name}
-            </Link>
-          ))}
-        </nav>
-      )}
 
       <form id="catalogue-form" action={basePath} method="get">
         <div className="catalogue-toolbar" id="search">
@@ -117,6 +119,7 @@ export async function CatalogueView({
             <span aria-hidden>⌕</span>
             <input name="q" type="search" defaultValue={filters.q} placeholder={t.catalogue.searchPlaceholder} aria-label={t.nav.search} />
           </label>
+          {filters.brand && <input type="hidden" name="brand" value={filters.brand} />}
           <button type="submit" className="button primary">{t.nav.search}</button>
         </div>
         <div className="catalogue-layout">
@@ -125,34 +128,72 @@ export async function CatalogueView({
               <h2>{t.catalogue.refine}</h2>
               <Link className="text-link" href={basePath}>{t.catalogue.clear}</Link>
             </div>
-            {!fixedCollection && (
-              <label className="field">
-                <span>{t.catalogue.collection}</span>
-                <select name="collection" defaultValue={filters.collection ?? ""}>
-                  <option value="">{t.catalogue.allCollections}</option>
-                  {roots.map((c) => (
-                    <optgroup key={c.id} label={localized(c, "name", locale)}>
-                      <option value={c.slug}>{localized(c, "name", locale)}</option>
-                      {collections
-                        .filter((s) => s.parentId === c.id)
-                        .map((s) => (
-                          <option key={s.id} value={s.slug}>— {localized(s, "name", locale)}</option>
-                        ))}
-                    </optgroup>
+            {/* Collections grouped by espace, like the menu: clicking opens the collection page */}
+            <div className="filter-group">
+              <p className="filter-label">{t.catalogue.collection}</p>
+              <Link
+                href={withQuery(href(locale, "/catalogue"))}
+                className={cn("filter-link", !effective.collection && "selected")}
+                aria-current={!effective.collection ? "page" : undefined}
+              >
+                <span className="filter-icon"><CollectionIcon name="cross" size={18} /></span>
+                <span className="filter-name">{t.catalogue.allCollections}</span>
+              </Link>
+              {ESPACES.map((e) => {
+                const list = roots.filter((c) => c.espace === e);
+                if (list.length === 0) return null;
+                const hasActive = list.some((c) => isActive(c));
+                return (
+                  <details key={e} className="filter-espace" open={hasActive}>
+                    <summary>
+                      <EspaceIcon espace={e} size={18} />
+                      {espaceName(e, locale)}
+                    </summary>
+                    <div className="filter-espace-list">
+                      {list.map((c) => {
+                        const active = isActive(c);
+                        const children = collections.filter((s) => s.parentId === c.id);
+                        return (
+                          <div key={c.id}>
+                            <Link
+                              href={withQuery(href(locale, `/${c.slug}`))}
+                              className={cn("filter-link", active && "selected")}
+                              aria-current={effective.collection === c.slug ? "page" : undefined}
+                            >
+                              <span className="filter-icon"><CollectionIcon name={c.icon} size={18} /></span>
+                              <span className="filter-name">{localized(c, "name", locale)}</span>
+                              <span className="filter-count">{c._count.products}</span>
+                            </Link>
+                            {children.length > 0 && (
+                              <div className="filter-children">
+                                {children.map((s) => (
+                                  <Link key={s.id} href={withQuery(href(locale, `/${s.slug}`))} className={cn(effective.collection === s.slug && "selected")}>
+                                    {localized(s, "name", locale)}
+                                  </Link>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </details>
+                );
+              })}
+            </div>
+            {brands.length > 0 && (
+              <div className="filter-group">
+                <p className="filter-label">{t.catalogue.brand}</p>
+                <div className="filter-chips">
+                  <Link href={url({ brand: undefined, page: undefined })} className={cn("chip", !filters.brand && "selected")}>{t.catalogue.allBrands}</Link>
+                  {brands.map((b) => (
+                    <Link key={b.id} href={url({ brand: filters.brand === b.slug ? undefined : b.slug, page: undefined })} className={cn("chip", filters.brand === b.slug && "selected")}>
+                      {b.name}
+                    </Link>
                   ))}
-                </select>
-              </label>
+                </div>
+              </div>
             )}
-            <label className="field">
-              <span>{t.catalogue.brand}</span>
-              <select name="brand" defaultValue={filters.brand ?? ""}>
-                <option value="">{t.catalogue.allBrands}</option>
-                {brands.map((b) => (
-                  <option key={b.id} value={b.slug}>{b.name}</option>
-                ))}
-              </select>
-            </label>
-            <button type="submit" className="button primary justify-center">{t.catalogue.apply}</button>
           </aside>
 
           <div className="catalogue-results">
@@ -160,11 +201,7 @@ export async function CatalogueView({
               <p>{total} {t.catalogue.results}</p>
               <label className="flex items-center gap-2 text-sm">
                 {t.catalogue.sortBy}
-                <select name="sort" defaultValue={filters.sort ?? "featured"} form="catalogue-form">
-                  {SORTS.map((s) => (
-                    <option key={s} value={s}>{t.catalogue.sort[s]}</option>
-                  ))}
-                </select>
+                <SortSelect name="sort" defaultValue={filters.sort ?? "featured"} form="catalogue-form" options={SORTS.map((s) => ({ value: s, label: t.catalogue.sort[s] }))} />
               </label>
             </div>
             {products.length === 0 ? (

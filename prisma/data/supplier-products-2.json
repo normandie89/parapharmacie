@@ -1,0 +1,1750 @@
+{
+ "products": [
+  {
+   "slug": "aspirateur-de-mucosites-portable-phlegm",
+   "collection": "bloc-operatoire",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Aspirateur de mucosités portable Phlegm",
+   "nameAr": "جهاز شفط المخاط المحمول Phlegm",
+   "shortDescFr": "Aspirateur portable 12 V et 220 V avec bocal de 1 L.",
+   "shortDescAr": "جهاز شفط محمول 12 و220 فولت مع وعاء 1 لتر.",
+   "descriptionFr": "Aspirateur électrique portable pour l'aspiration des sécrétions, utilisable sur secteur ou en véhicule.\n\n- Alimentation 12 V et 220 V, amovible\n- Bocal de 1 litre\n- Manomètre de pression négative\n- Refroidissement circulaire\n- Puissance : 90 VA",
+   "descriptionAr": "جهاز شفط كهربائي محمول لشفط الإفرازات، يعمل بالكهرباء أو في السيارة.\n\n- تغذية 12 و220 فولت، قابلة للنزع\n- وعاء سعة 1 لتر\n- مقياس الضغط السلبي\n- تبريد دائري\n- القوة: 90 فولت أمبير",
+   "images": [
+    "/catalogue/aspirateur-de-mucosites-portable-phlegm.webp"
+   ]
+  },
+  {
+   "slug": "aspirateur-de-mucosites-manuel",
+   "collection": "bloc-operatoire",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Aspirateur de mucosités manuel",
+   "nameAr": "جهاز شفط المخاط اليدوي",
+   "shortDescFr": "Aspirateur à main léger (192 g), livré avec sondes et canule.",
+   "shortDescAr": "جهاز شفط يدوي خفيف (192 غرام)، مع أنابيب وقنية.",
+   "descriptionFr": "Aspirateur manuel pour dégager les voies respiratoires, sans électricité.\n\n- Réservoirs de 125 et 200 ml\n- Débit supérieur à 20 L/min\n- Poids : 192 g\n- Livré en trousse avec 2 sondes d'aspiration CH 12-06 et une canule transparente",
+   "descriptionAr": "جهاز شفط يدوي لتحرير المجاري التنفسية، بدون كهرباء.\n\n- خزانان 125 و200 مل\n- تدفق أكثر من 20 لتر في الدقيقة\n- الوزن: 192 غرام\n- في حقيبة مع أنبوبي شفط CH 12-06 وقنية شفافة",
+   "images": [
+    "/catalogue/aspirateur-de-mucosites-manuel.webp"
+   ]
+  },
+  {
+   "slug": "defibrillateur-externe-semi-automatique-heartplus",
+   "collection": "bloc-operatoire",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Défibrillateur externe semi-automatique HeartPlus",
+   "nameAr": "مزيل الرجفان الخارجي نصف الأوتوماتيكي HeartPlus",
+   "shortDescFr": "DAE simple et fiable qui guide le sauveteur pas à pas.",
+   "shortDescAr": "جهاز بسيط وموثوق يوجه المسعف خطوة بخطوة.",
+   "descriptionFr": "Défibrillateur automatisé externe (DAE) semi-automatique HeartPlus, simple à utiliser et fiable.\n\n- Guide vocal pas à pas\n- Analyse automatique du rythme cardiaque\n- Pour cliniques, cabinets, entreprises et lieux publics",
+   "descriptionAr": "مزيل رجفان خارجي نصف أوتوماتيكي HeartPlus، سهل الاستعمال وموثوق.\n\n- توجيه صوتي خطوة بخطوة\n- تحليل تلقائي لنظم القلب\n- للمصحات والعيادات والشركات والأماكن العامة",
+   "images": [
+    "/catalogue/defibrillateur-externe-semi-automatique-heartplus.webp"
+   ]
+  },
+  {
+   "slug": "ventouse-obstetricale-electrique-mobile",
+   "collection": "bloc-operatoire",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Ventouse obstétricale électrique mobile",
+   "nameAr": "جهاز الشفط التوليدي الكهربائي المتنقل",
+   "shortDescFr": "Pompe d'aspiration avec 2 bocaux de 500 ml et pédale.",
+   "shortDescAr": "مضخة شفط مع وعاءين 500 مل ودواسة.",
+   "descriptionFr": "Ventouse obstétricale électrique sur roulettes, aussi utilisée pour le curetage.\n\n- 2 bocaux de 500 ml et pédale de commande\n- Débit d'air supérieur à 20 L/min\n- Niveau sonore inférieur à 65 dB\n- 220 V",
+   "descriptionAr": "جهاز شفط توليدي كهربائي على عجلات، يستعمل أيضاً للكحت.\n\n- وعاءان 500 مل ودواسة تحكم\n- تدفق هواء أكثر من 20 لتر في الدقيقة\n- ضجيج أقل من 65 ديسيبل\n- 220 فولت",
+   "images": [
+    "/catalogue/ventouse-obstetricale-electrique-mobile.webp"
+   ]
+  },
+  {
+   "slug": "aspirateur-chirurgical-mobile-20-l-min",
+   "collection": "bloc-operatoire",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Aspirateur chirurgical mobile 20 L/min",
+   "nameAr": "جهاز شفط جراحي متنقل 20 لتر/دقيقة",
+   "shortDescFr": "Aspirateur sur roulettes, 2 bocaux de 2,5 L et pédale.",
+   "shortDescAr": "جهاز شفط على عجلات، وعاءان 2.5 لتر ودواسة.",
+   "descriptionFr": "Aspirateur chirurgical électrique mobile, silencieux et compact.\n\n- Débit : 20 L/min\n- 2 bocaux de 2,5 L et pédale\n- Carrosserie verticale en plastique sur 4 roulettes\n- Refroidissement circulaire avec récupérateur d'huile, anti-pollution",
+   "descriptionAr": "جهاز شفط جراحي كهربائي متنقل، هادئ وصغير.\n\n- التدفق: 20 لتر في الدقيقة\n- وعاءان 2.5 لتر ودواسة\n- هيكل عمودي من البلاستيك على 4 عجلات\n- تبريد دائري مع مجمع للزيت، مضاد للتلوث",
+   "images": [
+    "/catalogue/aspirateur-chirurgical-mobile-20-l-min.webp"
+   ]
+  },
+  {
+   "slug": "aspirateur-chirurgical-mobile-40-l-min",
+   "collection": "bloc-operatoire",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Aspirateur chirurgical mobile 40 L/min",
+   "nameAr": "جهاز شفط جراحي متنقل 40 لتر/دقيقة",
+   "shortDescFr": "Aspirateur puissant sur roulettes, 2 bocaux de 2,5 L et pédale.",
+   "shortDescAr": "جهاز شفط قوي على عجلات، وعاءان 2.5 لتر ودواسة.",
+   "descriptionFr": "Aspirateur chirurgical électrique mobile à fort débit pour le bloc opératoire.\n\n- Débit : 40 L/min\n- 2 bocaux de 2,5 L et pédale\n- Carrosserie verticale en plastique sur 4 roulettes\n- Silencieux, refroidissement avec récupérateur d'huile",
+   "descriptionAr": "جهاز شفط جراحي كهربائي متنقل بتدفق قوي لغرفة العمليات.\n\n- التدفق: 40 لتر في الدقيقة\n- وعاءان 2.5 لتر ودواسة\n- هيكل عمودي من البلاستيك على 4 عجلات\n- هادئ، تبريد مع مجمع للزيت",
+   "images": [
+    "/catalogue/aspirateur-chirurgical-mobile-40-l-min.webp"
+   ]
+  },
+  {
+   "slug": "moteur-chirurgical-a-batterie",
+   "collection": "bloc-operatoire",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Moteur chirurgical à batterie",
+   "nameAr": "محرك جراحي بالبطارية",
+   "shortDescFr": "Moteur sans fil pour la chirurgie orthopédique.",
+   "shortDescAr": "محرك لاسلكي للجراحة العظمية.",
+   "descriptionFr": "Moteur chirurgical sur batterie pour le perçage et le sciage en chirurgie orthopédique et traumatologique.\n\n- Sans fil, maniable\n- Caractéristiques et accessoires : contactez-nous",
+   "descriptionAr": "محرك جراحي بالبطارية للثقب والنشر في جراحة العظام والكسور.\n\n- لاسلكي وسهل الاستعمال\n- المواصفات والملحقات: اتصلوا بنا",
+   "images": [
+    "/catalogue/moteur-chirurgical-a-batterie.webp"
+   ]
+  },
+  {
+   "slug": "table-d-accouchement-electrique",
+   "collection": "bloc-operatoire",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Table d'accouchement électrique",
+   "nameAr": "طاولة الولادة الكهربائية",
+   "shortDescFr": "Table universelle pour consultations gynécologiques et accouchements.",
+   "shortDescAr": "طاولة متعددة الاستعمالات للفحص النسائي والولادة.",
+   "descriptionFr": "Table d'accouchement électrique pour les consultations gynécologiques, les accouchements et les opérations obstétricales.\n\n- Inclinaisons proclive et déclive électriques (télécommande ou pédales)\n- Structure en acier inoxydable\n- Sellerie en mousse recouverte de simili-cuir",
+   "descriptionAr": "طاولة ولادة كهربائية للفحص النسائي والولادة والعمليات التوليدية.\n\n- إمالة كهربائية للأمام والخلف (جهاز تحكم أو دواسات)\n- هيكل من الفولاذ المقاوم للصدأ\n- فرش من الإسفنج مغطى بالجلد الصناعي",
+   "images": [
+    "/catalogue/table-d-accouchement-electrique.webp"
+   ]
+  },
+  {
+   "slug": "table-d-operation-electrique-modele-2000",
+   "collection": "bloc-operatoire",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Table d'opération électrique Modèle 2000",
+   "nameAr": "طاولة العمليات الكهربائية موديل 2000",
+   "shortDescFr": "Table multifonction pour toutes les spécialités chirurgicales.",
+   "shortDescAr": "طاولة متعددة الوظائف لجميع التخصصات الجراحية.",
+   "descriptionFr": "Table d'opération électrique multifonction pour la chirurgie générale, la gynécologie, l'urologie, l'ophtalmologie, la neurologie, l'orthopédie et la traumatologie.\n\n- Pensée pour le confort du chirurgien, de l'équipe et du patient\n- Positionnement sécurisé et multilatéral\n- Réglages électriques",
+   "descriptionAr": "طاولة عمليات كهربائية متعددة الوظائف للجراحة العامة وأمراض النساء والمسالك البولية والعيون والأعصاب والعظام والكسور.\n\n- مصممة لراحة الجراح والفريق والمريض\n- وضعيات آمنة ومتعددة\n- تعديلات كهربائية",
+   "images": [
+    "/catalogue/table-d-operation-electrique-modele-2000.webp"
+   ]
+  },
+  {
+   "slug": "table-d-operation-mecanique-multifonction",
+   "collection": "bloc-operatoire",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Table d'opération mécanique multifonction",
+   "nameAr": "طاولة العمليات الميكانيكية متعددة الوظائف",
+   "shortDescFr": "Table chirurgicale à réglages mécaniques, toutes spécialités.",
+   "shortDescAr": "طاولة جراحية بتعديلات ميكانيكية، لجميع التخصصات.",
+   "descriptionFr": "Table d'opération mécanique pour la chirurgie générale, la gynécologie, l'urologie, l'ophtalmologie, l'orthopédie et la traumatologie.\n\n- Positionnement sécurisé et multilatéral\n- Réglages mécaniques fiables, sans électricité",
+   "descriptionAr": "طاولة عمليات ميكانيكية للجراحة العامة وأمراض النساء والمسالك البولية والعيون والعظام.\n\n- وضعيات آمنة ومتعددة\n- تعديلات ميكانيكية موثوقة بدون كهرباء",
+   "images": [
+    "/catalogue/table-d-operation-mecanique-multifonction.webp"
+   ]
+  },
+  {
+   "slug": "table-gyneco-obstetricale-electrique-multipositions",
+   "collection": "bloc-operatoire",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Table gynéco-obstétricale électrique multipositions",
+   "nameAr": "طاولة نسائية توليدية كهربائية متعددة الوضعيات",
+   "shortDescFr": "Table à 2 moteurs Linak commandés par pédales.",
+   "shortDescAr": "طاولة بمحركين Linak بالدواسات.",
+   "descriptionFr": "Table gynécologique et obstétricale électrique.\n\n- 2 moteurs électriques Linak commandés par pédales\n- Accès facile au patient sous tous les angles\n- Châssis renforcé en époxy, 2 appuis fixes et 4 roues",
+   "descriptionAr": "طاولة كهربائية لأمراض النساء والتوليد.\n\n- محركان كهربائيان Linak بالدواسات\n- وصول سهل للمريضة من جميع الزوايا\n- هيكل مقوى بالإيبوكسي، دعامتان ثابتتان و4 عجلات",
+   "images": [
+    "/catalogue/table-gyneco-obstetricale-electrique-multipositions.webp"
+   ]
+  },
+  {
+   "slug": "ecg-6-pistes-avec-interpretation",
+   "collection": "monitoring-diagnostic",
+   "brand": null,
+   "sku": null,
+   "nameFr": "ECG 6 pistes avec interprétation",
+   "nameAr": "جهاز تخطيط القلب 6 مسارات مع التفسير",
+   "shortDescFr": "Électrocardiographe avec analyse automatique et batterie.",
+   "shortDescAr": "جهاز تخطيط قلب مع تحليل تلقائي وبطارية.",
+   "descriptionFr": "Électrocardiographe 6 pistes avec interprétation automatique.\n\n- Modes manuel, automatique et analyse des arythmies\n- Batterie lithium-ion rechargeable 14,4 V (2 200 mAh)\n- Secteur 110-230 V\n- Interface USB / RS232\n- Papier en rouleau 112 mm",
+   "descriptionAr": "جهاز تخطيط قلب 6 مسارات مع تفسير تلقائي.\n\n- أوضاع يدوي وأوتوماتيكي وتحليل اضطرابات النظم\n- بطارية ليثيوم قابلة للشحن 14.4 فولت (2200 ملي أمبير)\n- كهرباء 110-230 فولت\n- واجهة USB / RS232\n- ورق ملفوف 112 ملم",
+   "images": [
+    "/catalogue/ecg-6-pistes-avec-interpretation.webp"
+   ]
+  },
+  {
+   "slug": "ecg-portable-12-pistes-avec-interpretation",
+   "collection": "monitoring-diagnostic",
+   "brand": null,
+   "sku": null,
+   "nameFr": "ECG portable 12 pistes avec interprétation",
+   "nameAr": "جهاز تخطيط القلب المحمول 12 مسار مع التفسير",
+   "shortDescFr": "Électrocardiographe 12 pistes portable, grosse batterie.",
+   "shortDescAr": "جهاز تخطيط قلب محمول 12 مسار ببطارية كبيرة.",
+   "descriptionFr": "Électrocardiographe portable 12 pistes avec interprétation automatique.\n\n- Modes manuel, automatique et analyse des arythmies\n- Batterie lithium-ion 14,4 V (4 400 mAh)\n- Secteur 110-230 V\n- Interface USB / RS232\n- Papier en rouleau",
+   "descriptionAr": "جهاز تخطيط قلب محمول 12 مسار مع تفسير تلقائي.\n\n- أوضاع يدوي وأوتوماتيكي وتحليل اضطرابات النظم\n- بطارية ليثيوم 14.4 فولت (4400 ملي أمبير)\n- كهرباء 110-230 فولت\n- واجهة USB / RS232\n- ورق ملفوف",
+   "images": [
+    "/catalogue/ecg-portable-12-pistes-avec-interpretation.webp"
+   ]
+  },
+  {
+   "slug": "ecg-portable-6-pistes-avec-interpretation",
+   "collection": "monitoring-diagnostic",
+   "brand": null,
+   "sku": null,
+   "nameFr": "ECG portable 6 pistes avec interprétation",
+   "nameAr": "جهاز تخطيط القلب المحمول 6 مسارات مع التفسير",
+   "shortDescFr": "Électrocardiographe portable avec interprétation automatique.",
+   "shortDescAr": "جهاز تخطيط قلب محمول مع تفسير تلقائي.",
+   "descriptionFr": "Électrocardiographe portable 6 pistes avec interprétation automatique, pratique pour les visites et les petits cabinets.\n\n- Batterie rechargeable\n- Caractéristiques détaillées : contactez-nous",
+   "descriptionAr": "جهاز تخطيط قلب محمول 6 مسارات مع تفسير تلقائي، عملي للزيارات والعيادات الصغيرة.\n\n- بطارية قابلة للشحن\n- المواصفات المفصلة: اتصلوا بنا",
+   "images": [
+    "/catalogue/ecg-portable-6-pistes-avec-interpretation.webp"
+   ]
+  },
+  {
+   "slug": "ecg-3-pistes-a-ecran-couleur-4-3",
+   "collection": "monitoring-diagnostic",
+   "brand": null,
+   "sku": null,
+   "nameFr": "ECG 3 pistes à écran couleur 4,3\"",
+   "nameAr": "جهاز تخطيط القلب 3 مسارات بشاشة ملونة 4.3 بوصة",
+   "shortDescFr": "ECG 12 dérivations simultanées avec interprétation.",
+   "shortDescAr": "تخطيط قلب بـ12 اشتقاقاً متزامناً مع التفسير.",
+   "descriptionFr": "Électrocardiographe 3 pistes avec interprétation.\n\n- Écran couleur 4,3\" (480 x 272)\n- Acquisition simultanée des 12 dérivations\n- Modes manuel, automatique et analyse des arythmies\n- Impression 80 mm sur 3 pistes avec bande de rythme",
+   "descriptionAr": "جهاز تخطيط قلب 3 مسارات مع التفسير.\n\n- شاشة ملونة 4.3 بوصة (480 × 272)\n- تسجيل متزامن لـ12 اشتقاقاً\n- أوضاع يدوي وأوتوماتيكي وتحليل اضطرابات النظم\n- طباعة 80 ملم على 3 مسارات",
+   "images": [
+    "/catalogue/ecg-3-pistes-a-ecran-couleur-4-3.webp"
+   ]
+  },
+  {
+   "slug": "ecg-3-pistes-cardiomaster-3000-optimium-pro",
+   "collection": "monitoring-diagnostic",
+   "brand": null,
+   "sku": null,
+   "nameFr": "ECG 3 pistes CardioMaster 3000 Optimium Pro",
+   "nameAr": "جهاز تخطيط القلب CardioMaster 3000 Optimium Pro",
+   "shortDescFr": "ECG à écran couleur 3,5\", mémoire de 1 000 examens.",
+   "shortDescAr": "جهاز بشاشة ملونة 3.5 بوصة وذاكرة 1000 فحص.",
+   "descriptionFr": "Électrocardiographe 3 pistes CardioMaster 3000.\n\n- Écran LCD couleur 3,5\"\n- 12 dérivations simultanées, affichage 3, 6 ou 12 dérivations\n- Stockage interne jusqu'à 1 000 examens\n- Logiciel ECG-Sync pour synchroniser et archiver sur ordinateur",
+   "descriptionAr": "جهاز تخطيط قلب 3 مسارات CardioMaster 3000.\n\n- شاشة LCD ملونة 3.5 بوصة\n- 12 اشتقاقاً متزامناً، عرض 3 أو 6 أو 12 اشتقاقاً\n- تخزين داخلي حتى 1000 فحص\n- برنامج ECG-Sync للمزامنة والأرشفة على الحاسوب",
+   "images": [
+    "/catalogue/ecg-3-pistes-cardiomaster-3000-optimium-pro.webp"
+   ]
+  },
+  {
+   "slug": "holter-ecg-3-pistes",
+   "collection": "monitoring-diagnostic",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Holter ECG 3 pistes",
+   "nameAr": "جهاز هولتر لتخطيط القلب 3 مسارات",
+   "shortDescFr": "Enregistrement de l'ECG sur 24 heures, transfert USB.",
+   "shortDescAr": "تسجيل تخطيط القلب لمدة 24 ساعة، نقل عبر USB.",
+   "descriptionFr": "Holter ECG 3 pistes pour enregistrer l'activité cardiaque pendant 24 heures.\n\n- Enregistrement 24 h\n- Échantillonnage 12 bits\n- Interface USB 2.0\n- Fonctionne avec 2 piles alcalines",
+   "descriptionAr": "جهاز هولتر 3 مسارات لتسجيل نشاط القلب لمدة 24 ساعة.\n\n- تسجيل 24 ساعة\n- دقة 12 بت\n- واجهة USB 2.0\n- يعمل ببطاريتين قلويتين",
+   "images": [
+    "/catalogue/holter-ecg-3-pistes.webp"
+   ]
+  },
+  {
+   "slug": "moniteur-de-surveillance-2-parametres",
+   "collection": "monitoring-diagnostic",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Moniteur de surveillance 2 paramètres",
+   "nameAr": "جهاز مراقبة بمعيارين",
+   "shortDescFr": "Moniteur compact : tension artérielle et SpO2, sur batterie.",
+   "shortDescAr": "جهاز مراقبة صغير: ضغط الدم ونسبة الأكسجين، بالبطارية.",
+   "descriptionFr": "Moniteur de surveillance compact et ergonomique.\n\n- Mesure de la tension (systolique, diastolique, moyenne)\n- Saturation en oxygène et pouls\n- Écran 2,8\"\n- Batterie rechargeable",
+   "descriptionAr": "جهاز مراقبة صغير ومريح.\n\n- قياس الضغط (الانقباضي والانبساطي والمتوسط)\n- نسبة الأكسجين والنبض\n- شاشة 2.8 بوصة\n- بطارية قابلة للشحن",
+   "images": [
+    "/catalogue/moniteur-de-surveillance-2-parametres.webp"
+   ]
+  },
+  {
+   "slug": "moniteur-multiparametres-ecran-8-4",
+   "collection": "monitoring-diagnostic",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Moniteur multiparamètres écran 8,4\"",
+   "nameAr": "جهاز مراقبة متعدد المعايير بشاشة 8.4 بوصة",
+   "shortDescFr": "5 paramètres : ECG, tension, respiration, SpO2 et température.",
+   "shortDescAr": "5 معايير: تخطيط القلب، الضغط، التنفس، الأكسجين والحرارة.",
+   "descriptionFr": "Moniteur multiparamètres professionnel, compact et portable.\n\n- Écran TFT couleur 8,4\"\n- ECG 5 dérivations\n- Pression artérielle non invasive\n- Respiration\n- SpO2 (oxymétrie de pouls)\n- Température",
+   "descriptionAr": "جهاز مراقبة احترافي متعدد المعايير، صغير ومحمول.\n\n- شاشة TFT ملونة 8.4 بوصة\n- تخطيط القلب بـ5 اشتقاقات\n- ضغط الدم غير الجراحي\n- التنفس\n- نسبة الأكسجين\n- الحرارة",
+   "images": [
+    "/catalogue/moniteur-multiparametres-ecran-8-4.webp"
+   ]
+  },
+  {
+   "slug": "moniteur-multiparametres-grand-ecran-12-1",
+   "collection": "monitoring-diagnostic",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Moniteur multiparamètres grand écran 12,1\"",
+   "nameAr": "جهاز مراقبة متعدد المعايير بشاشة 12.1 بوصة",
+   "shortDescFr": "Grand écran, 5 paramètres pour la réanimation et le bloc.",
+   "shortDescAr": "شاشة كبيرة، 5 معايير للإنعاش وغرفة العمليات.",
+   "descriptionFr": "Moniteur multiparamètres professionnel à grand écran.\n\n- Écran TFT couleur 12,1\"\n- ECG 5 dérivations\n- Pression artérielle non invasive\n- Respiration\n- SpO2\n- Température",
+   "descriptionAr": "جهاز مراقبة احترافي متعدد المعايير بشاشة كبيرة.\n\n- شاشة TFT ملونة 12.1 بوصة\n- تخطيط القلب بـ5 اشتقاقات\n- ضغط الدم غير الجراحي\n- التنفس\n- نسبة الأكسجين\n- الحرارة",
+   "images": [
+    "/catalogue/moniteur-multiparametres-grand-ecran-12-1.webp"
+   ]
+  },
+  {
+   "slug": "echographe-portable",
+   "collection": "monitoring-diagnostic",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Échographe portable",
+   "nameAr": "جهاز الإيكوغرافيا المحمول",
+   "shortDescFr": "Échographe compact pour le cabinet et les visites.",
+   "shortDescAr": "جهاز إيكوغرافيا صغير للعيادة والزيارات.",
+   "descriptionFr": "Échographe portable, léger et facile à transporter.\n\n- Pour la consultation, les urgences et les visites\n- Sondes et caractéristiques : contactez-nous",
+   "descriptionAr": "جهاز إيكوغرافيا محمول، خفيف وسهل النقل.\n\n- للفحص والمستعجلات والزيارات\n- المسابير والمواصفات: اتصلوا بنا",
+   "images": [
+    "/catalogue/echographe-portable.webp"
+   ]
+  },
+  {
+   "slug": "berceau-hospitalier-abs-a-coque-transparente",
+   "collection": "berceau-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Berceau hospitalier ABS à coque transparente",
+   "nameAr": "مهد مستشفى من ABS بغطاء شفاف",
+   "shortDescFr": "Berceau inclinable (Trendelenburg) et réglable en hauteur.",
+   "shortDescAr": "مهد قابل للإمالة والتعديل في الارتفاع.",
+   "descriptionFr": "Berceau pour nouveau-né en ABS avec coque en plexiglas transparent.\n\n- 3 réglages par vérin à gaz : Trendelenburg 12°, Trendelenburg inversé 12°, hauteur\n- Matelas en mousse\n- Roulettes silencieuses dont 2 à frein",
+   "descriptionAr": "مهد للمولود الجديد من ABS بغطاء من البليكسي الشفاف.\n\n- 3 تعديلات بالغاز: إمالة 12 درجة للأمام والخلف، والارتفاع\n- مرتبة إسفنجية\n- عجلات هادئة منها اثنتان بفرامل",
+   "images": [
+    "/catalogue/berceau-hospitalier-abs-a-coque-transparente.webp"
+   ]
+  },
+  {
+   "slug": "berceau-nouveau-ne-sur-chariot-inox-avec-panier",
+   "collection": "berceau-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Berceau nouveau-né sur chariot inox avec panier",
+   "nameAr": "مهد للمولود على عربة من الفولاذ مع سلة",
+   "shortDescFr": "Chariot inox avec panier et coque en plexiglas aérée.",
+   "shortDescAr": "عربة من الفولاذ مع سلة وغطاء بليكسي مهوى.",
+   "descriptionFr": "Berceau pour nouveau-né sur chariot en tube inox, avec panier de rangement.\n\n- Coque en plexiglas thermoformée et perforée\n- Matelas en mousse de 5 cm\n- 4 roues silencieuses dont 2 à frein\n- Chariot : 87,5 x 52,5 x 65 cm",
+   "descriptionAr": "مهد للمولود الجديد على عربة من أنابيب الفولاذ، مع سلة للتخزين.\n\n- غطاء من البليكسي مشكل ومثقب\n- مرتبة إسفنجية 5 سم\n- 4 عجلات هادئة منها اثنتان بفرامل\n- العربة: 87.5 × 52.5 × 65 سم",
+   "images": [
+    "/catalogue/berceau-nouveau-ne-sur-chariot-inox-avec-panier.webp"
+   ]
+  },
+  {
+   "slug": "berceau-nouveau-ne-sur-chariot-inox",
+   "collection": "berceau-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Berceau nouveau-né sur chariot inox",
+   "nameAr": "مهد للمولود على عربة من الفولاذ",
+   "shortDescFr": "Chariot inox, coque en plexiglas et matelas en skaï.",
+   "shortDescAr": "عربة من الفولاذ، غطاء بليكسي ومرتبة مغطاة.",
+   "descriptionFr": "Berceau pour nouveau-né sur chariot en tube inox.\n\n- Coque en plexiglas thermoformée avec ouvertures d'aération\n- Matelas en mousse recouvert de skaï\n- 4 roues silencieuses dont 2 à frein",
+   "descriptionAr": "مهد للمولود الجديد على عربة من أنابيب الفولاذ.\n\n- غطاء من البليكسي بفتحات للتهوية\n- مرتبة إسفنجية مغطاة بالجلد الصناعي\n- 4 عجلات هادئة منها اثنتان بفرامل",
+   "images": [
+    "/catalogue/berceau-nouveau-ne-sur-chariot-inox.webp"
+   ]
+  },
+  {
+   "slug": "divan-d-examen-a-tetiere-reglable",
+   "collection": "mobilier-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Divan d'examen à têtière réglable",
+   "nameAr": "سرير فحص برأسية قابلة للتعديل",
+   "shortDescFr": "Divan inox, têtière à double crémaillère, mousse 35 mm.",
+   "shortDescAr": "سرير من الفولاذ، رأسية بمسننين، إسفنج 35 ملم.",
+   "descriptionFr": "Divan d'examen à bâti en tubes carrés inox.\n\n- Têtière réglable par double crémaillère automatique\n- Mousse haute densité de 35 mm, revêtement simili-cuir\n- Dimensions : 190 x 62 x 70 cm",
+   "descriptionAr": "سرير فحص بهيكل من أنابيب الفولاذ المربعة.\n\n- رأسية قابلة للتعديل بمسننين أوتوماتيكيين\n- إسفنج عالي الكثافة 35 ملم مغطى بالجلد الصناعي\n- المقاسات: 190 × 62 × 70 سم",
+   "images": [
+    "/catalogue/divan-d-examen-a-tetiere-reglable.webp"
+   ]
+  },
+  {
+   "slug": "divan-d-examen-en-metal-epoxy",
+   "collection": "mobilier-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Divan d'examen en métal époxy",
+   "nameAr": "سرير فحص من المعدن المطلي",
+   "shortDescFr": "Table d'examen économique avec relève-buste à crémaillère.",
+   "shortDescAr": "طاولة فحص اقتصادية برافع ظهر مسنن.",
+   "descriptionFr": "Table d'examen en métal époxy.\n\n- Relève-buste à crémaillère\n- Mousse épaisse\n- Escabeau assorti disponible",
+   "descriptionAr": "طاولة فحص من المعدن المطلي بالإيبوكسي.\n\n- رافع ظهر مسنن\n- إسفنج سميك\n- درج مناسب متوفر",
+   "images": [
+    "/catalogue/divan-d-examen-en-metal-epoxy.webp"
+   ]
+  },
+  {
+   "slug": "divan-d-examen-en-inox",
+   "collection": "mobilier-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Divan d'examen en inox",
+   "nameAr": "سرير فحص من الفولاذ المقاوم للصدأ",
+   "shortDescFr": "Table d'examen inox avec relève-buste, 190 x 65 cm.",
+   "shortDescAr": "طاولة فحص من الفولاذ برافع ظهر، 190 × 65 سم.",
+   "descriptionFr": "Table d'examen à châssis en acier inoxydable.\n\n- Relève-buste à crémaillère\n- Mousse épaisse\n- Dimensions : 190 x 65 x 70 cm",
+   "descriptionAr": "طاولة فحص بهيكل من الفولاذ المقاوم للصدأ.\n\n- رافع ظهر مسنن\n- إسفنج سميك\n- المقاسات: 190 × 65 × 70 سم",
+   "images": [
+    "/catalogue/divan-d-examen-en-inox.webp"
+   ]
+  },
+  {
+   "slug": "divan-d-examen-inox-sur-roulettes",
+   "collection": "mobilier-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Divan d'examen inox sur roulettes",
+   "nameAr": "سرير فحص من الفولاذ على عجلات",
+   "shortDescFr": "Table d'examen inox mobile avec relève-buste.",
+   "shortDescAr": "طاولة فحص متنقلة من الفولاذ برافع ظهر.",
+   "descriptionFr": "Table d'examen en acier inoxydable montée sur roulettes.\n\n- Relève-buste\n- Mousse épaisse\n- Dimensions : 190 x 65 x 70 cm",
+   "descriptionAr": "طاولة فحص من الفولاذ المقاوم للصدأ على عجلات.\n\n- رافع ظهر\n- إسفنج سميك\n- المقاسات: 190 × 65 × 70 سم",
+   "images": [
+    "/catalogue/divan-d-examen-inox-sur-roulettes.webp"
+   ]
+  },
+  {
+   "slug": "table-d-examen-electrique-2-sections",
+   "collection": "mobilier-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Table d'examen électrique 2 sections",
+   "nameAr": "طاولة فحص كهربائية بجزأين",
+   "shortDescFr": "Hauteur réglable de 48 à 94 cm par pédale, moteur Timotion.",
+   "shortDescAr": "ارتفاع قابل للتعديل من 48 إلى 94 سم بالدواسة، محرك Timotion.",
+   "descriptionFr": "Table d'examen électrique à 2 sections.\n\n- Hauteur réglable de 48 à 94 cm par pédale\n- Moteur Timotion avec amortisseur\n- Accès facile au patient sous tous les angles\n- Châssis robuste en époxy",
+   "descriptionAr": "طاولة فحص كهربائية بجزأين.\n\n- ارتفاع قابل للتعديل من 48 إلى 94 سم بالدواسة\n- محرك Timotion مع ممتص صدمات\n- وصول سهل للمريض من جميع الزوايا\n- هيكل متين بالإيبوكسي",
+   "images": [
+    "/catalogue/table-d-examen-electrique-2-sections.webp"
+   ]
+  },
+  {
+   "slug": "table-d-examen-electrique-3-sections",
+   "collection": "mobilier-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Table d'examen électrique 3 sections",
+   "nameAr": "طاولة فحص كهربائية بثلاثة أجزاء",
+   "shortDescFr": "3 sections, hauteur de 48 à 94 cm, moteur Timotion.",
+   "shortDescAr": "3 أجزاء، ارتفاع من 48 إلى 94 سم، محرك Timotion.",
+   "descriptionFr": "Table d'examen électrique à 3 sections (haute, médiane, basse).\n\n- Hauteur réglable de 48 à 94 cm par pédale\n- Moteur Timotion avec amortisseur\n- Châssis robuste en époxy",
+   "descriptionAr": "طاولة فحص كهربائية بثلاثة أجزاء (علوي، أوسط، سفلي).\n\n- ارتفاع قابل للتعديل من 48 إلى 94 سم بالدواسة\n- محرك Timotion مع ممتص صدمات\n- هيكل متين بالإيبوكسي",
+   "images": [
+    "/catalogue/table-d-examen-electrique-3-sections.webp"
+   ]
+  },
+  {
+   "slug": "table-d-examen-gynecologique-en-inox",
+   "collection": "mobilier-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Table d'examen gynécologique en inox",
+   "nameAr": "طاولة الفحص النسائي من الفولاذ",
+   "shortDescFr": "Table gynécologique avec jambières et cuvette inox.",
+   "shortDescAr": "طاولة نسائية بمساند للأرجل وحوض من الفولاذ.",
+   "descriptionFr": "Table d'examen gynécologique à châssis en tube carré inox.\n\n- Relève-buste de 0 à 75°\n- Jambières réglables de 0 à 45°\n- Rallonge pieds rabattable\n- Cuvette inox amovible\n- Sellerie mousse et simili-cuir noir\n- Dimensions : 182 x 55 cm, hauteur 80 cm",
+   "descriptionAr": "طاولة فحص نسائي بهيكل من أنابيب الفولاذ المربعة.\n\n- رافع ظهر من 0 إلى 75 درجة\n- مساند أرجل قابلة للتعديل من 0 إلى 45 درجة\n- امتداد للقدمين قابل للطي\n- حوض من الفولاذ قابل للنزع\n- فرش من الإسفنج والجلد الصناعي الأسود\n- المقاسات: 182 × 55 سم، الارتفاع 80 سم",
+   "images": [
+    "/catalogue/table-d-examen-gynecologique-en-inox.webp"
+   ]
+  },
+  {
+   "slug": "escabeau-inox-2-marches-tapis-antiglisse",
+   "collection": "mobilier-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Escabeau inox 2 marches, tapis antiglisse",
+   "nameAr": "درج من الفولاذ بدرجتين وسجاد مانع للانزلاق",
+   "shortDescFr": "Escabeau médical inox avec marches antidérapantes.",
+   "shortDescAr": "درج طبي من الفولاذ بدرجات مانعة للانزلاق.",
+   "descriptionFr": "Escabeau médical à 2 marches pour accéder au divan d'examen.\n\n- Ossature en tube rond inox\n- Marches recouvertes de caoutchouc antidérapant\n- Marches de 20 x 39 cm",
+   "descriptionAr": "درج طبي بدرجتين للصعود إلى سرير الفحص.\n\n- هيكل من أنابيب الفولاذ الدائرية\n- درجات مغطاة بالمطاط المانع للانزلاق\n- الدرجات: 20 × 39 سم",
+   "images": [
+    "/catalogue/escabeau-inox-2-marches-tapis-antiglisse.webp"
+   ]
+  },
+  {
+   "slug": "escabeau-2-marches-en-metal-epoxy",
+   "collection": "mobilier-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Escabeau 2 marches en métal époxy",
+   "nameAr": "درج بدرجتين من المعدن المطلي",
+   "shortDescFr": "Escabeau assorti au divan d'examen en métal.",
+   "shortDescAr": "درج مناسب لسرير الفحص المعدني.",
+   "descriptionFr": "Escabeau médical à deux marches en métal époxy, assorti au divan d'examen en métal.",
+   "descriptionAr": "درج طبي بدرجتين من المعدن المطلي بالإيبوكسي، مناسب لسرير الفحص المعدني.",
+   "images": [
+    "/catalogue/escabeau-2-marches-en-metal-epoxy.webp"
+   ]
+  },
+  {
+   "slug": "escabeau-2-marches-inox-marches-pvc",
+   "collection": "mobilier-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Escabeau 2 marches inox, marches PVC",
+   "nameAr": "درج بدرجتين من الفولاذ بدرجات PVC",
+   "shortDescFr": "Escabeau antidérapant, hauteur 28 cm.",
+   "shortDescAr": "درج مانع للانزلاق، الارتفاع 28 سم.",
+   "descriptionFr": "Escabeau médical à deux marches en PVC antidérapant.\n\n- Dimensions : 50 x 41 cm\n- Hauteur : 28 cm",
+   "descriptionAr": "درج طبي بدرجتين من PVC المانع للانزلاق.\n\n- المقاسات: 50 × 41 سم\n- الارتفاع: 28 سم",
+   "images": [
+    "/catalogue/escabeau-2-marches-inox-marches-pvc.webp"
+   ]
+  },
+  {
+   "slug": "escabeau-inox-2-marches-aluminium",
+   "collection": "mobilier-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Escabeau inox 2 marches aluminium",
+   "nameAr": "درج من الفولاذ بدرجتين من الألومنيوم",
+   "shortDescFr": "Escabeau inox avec marches en aluminium antidérapant.",
+   "shortDescAr": "درج من الفولاذ بدرجات من الألومنيوم المانع للانزلاق.",
+   "descriptionFr": "Escabeau médical à ossature en tube rond inox.\n\n- 2 marches en aluminium antidérapant\n- Hauteur des marches : 20 cm et 36 cm",
+   "descriptionAr": "درج طبي بهيكل من أنابيب الفولاذ الدائرية.\n\n- درجتان من الألومنيوم المانع للانزلاق\n- ارتفاع الدرجتين: 20 سم و36 سم",
+   "images": [
+    "/catalogue/escabeau-inox-2-marches-aluminium.webp"
+   ]
+  },
+  {
+   "slug": "paravent-inox-2-volets",
+   "collection": "mobilier-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Paravent inox 2 volets",
+   "nameAr": "ستار فاصل من الفولاذ بلوحين",
+   "shortDescFr": "Paravent pliant sur roulettes, toile lavable.",
+   "shortDescAr": "ستار قابل للطي على عجلات، قماش قابل للغسل.",
+   "descriptionFr": "Paravent médical pliant à châssis inox, monté sur roulettes.\n\n- 2 panneaux de 60 cm\n- Toile lavable bleue ou blanche\n- Ouvert : 1,22 m de large, 1,80 m de haut\n- Poids : 4 kg",
+   "descriptionAr": "ستار طبي قابل للطي بهيكل من الفولاذ على عجلات.\n\n- لوحان من 60 سم\n- قماش قابل للغسل أزرق أو أبيض\n- مفتوحاً: عرض 1.22 م وارتفاع 1.80 م\n- الوزن: 4 كغ",
+   "images": [
+    "/catalogue/paravent-inox-2-volets.webp"
+   ]
+  },
+  {
+   "slug": "paravent-inox-3-volets",
+   "collection": "mobilier-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Paravent inox 3 volets",
+   "nameAr": "ستار فاصل من الفولاذ بثلاثة ألواح",
+   "shortDescFr": "Paravent pliant sur roulettes, 1,83 m ouvert.",
+   "shortDescAr": "ستار قابل للطي على عجلات، 1.83 م مفتوحاً.",
+   "descriptionFr": "Paravent médical pliant à châssis inox, monté sur roulettes.\n\n- 3 panneaux de 60 cm\n- Toile lavable bleue ou blanche\n- Ouvert : 1,83 m de large, 1,80 m de haut\n- Poids : 6 kg",
+   "descriptionAr": "ستار طبي قابل للطي بهيكل من الفولاذ على عجلات.\n\n- 3 ألواح من 60 سم\n- قماش قابل للغسل أزرق أو أبيض\n- مفتوحاً: عرض 1.83 م وارتفاع 1.80 م\n- الوزن: 6 كغ",
+   "images": [
+    "/catalogue/paravent-inox-3-volets.webp"
+   ]
+  },
+  {
+   "slug": "tabouret-medical-a-verin",
+   "collection": "mobilier-medical",
+   "brand": null,
+   "sku": "ML-076006",
+   "nameFr": "Tabouret médical à vérin",
+   "nameAr": "كرسي طبي بالغاز",
+   "shortDescFr": "Tabouret réglable de 48 à 70 cm, piètement à roulettes.",
+   "shortDescAr": "كرسي قابل للتعديل من 48 إلى 70 سم، قاعدة بعجلات.",
+   "descriptionFr": "Tabouret médical réglable par vérin à gaz.\n\n- Hauteur de 48 à 70 cm\n- Assise de 32 cm\n- Piètement 5 branches sur roulettes\n- Structure en acier\n- Référence : ML-076006",
+   "descriptionAr": "كرسي طبي قابل للتعديل بالغاز.\n\n- الارتفاع من 48 إلى 70 سم\n- مقعد 32 سم\n- قاعدة بخمسة أرجل على عجلات\n- هيكل من الفولاذ\n- المرجع: ML-076006",
+   "images": [
+    "/catalogue/tabouret-medical-a-verin.webp"
+   ]
+  },
+  {
+   "slug": "tabouret-selle-chrome-avec-repose-pieds",
+   "collection": "mobilier-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Tabouret selle chromé avec repose-pieds",
+   "nameAr": "كرسي سرج مكروم مع مسند للقدمين",
+   "shortDescFr": "Assise ergonomique en selle, cerceau repose-pieds.",
+   "shortDescAr": "مقعد مريح على شكل سرج، حلقة لإسناد القدمين.",
+   "descriptionFr": "Tabouret à assise ergonomique en forme de selle, recouverte de cuir.\n\n- Réglage de hauteur par vérin\n- Piètement chromé deluxe 5 branches sur roulettes\n- Cerceau repose-pieds",
+   "descriptionAr": "كرسي بمقعد مريح على شكل سرج مغطى بالجلد.\n\n- تعديل الارتفاع بالغاز\n- قاعدة مكرومة فاخرة بخمسة أرجل على عجلات\n- حلقة لإسناد القدمين",
+   "images": [
+    "/catalogue/tabouret-selle-chrome-avec-repose-pieds.webp"
+   ]
+  },
+  {
+   "slug": "tabouret-selle-a-pietement-plastique",
+   "collection": "mobilier-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Tabouret selle à piètement plastique",
+   "nameAr": "كرسي سرج بقاعدة بلاستيكية",
+   "shortDescFr": "Assise en selle réglable, piètement 5 branches.",
+   "shortDescAr": "مقعد سرج قابل للتعديل، قاعدة بخمسة أرجل.",
+   "descriptionFr": "Tabouret à assise ergonomique en forme de selle, recouverte de cuir.\n\n- Réglage de hauteur par vérin\n- Piètement plastique 5 branches sur roulettes",
+   "descriptionAr": "كرسي بمقعد مريح على شكل سرج مغطى بالجلد.\n\n- تعديل الارتفاع بالغاز\n- قاعدة بلاستيكية بخمسة أرجل على عجلات",
+   "images": [
+    "/catalogue/tabouret-selle-a-pietement-plastique.webp"
+   ]
+  },
+  {
+   "slug": "tabouret-selle-a-pietement-chrome",
+   "collection": "mobilier-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Tabouret selle à piètement chromé",
+   "nameAr": "كرسي سرج بقاعدة مكرومة",
+   "shortDescFr": "Assise en selle réglable, piètement chromé.",
+   "shortDescAr": "مقعد سرج قابل للتعديل، قاعدة مكرومة.",
+   "descriptionFr": "Tabouret à assise ergonomique en forme de selle, recouverte de cuir.\n\n- Réglage de hauteur par vérin\n- Piètement chromé 5 branches sur roulettes",
+   "descriptionAr": "كرسي بمقعد مريح على شكل سرج مغطى بالجلد.\n\n- تعديل الارتفاع بالغاز\n- قاعدة مكرومة بخمسة أرجل على عجلات",
+   "images": [
+    "/catalogue/tabouret-selle-a-pietement-chrome.webp"
+   ]
+  },
+  {
+   "slug": "tabouret-d-examen-noir-italie",
+   "collection": "mobilier-medical",
+   "brand": null,
+   "sku": "811701",
+   "nameFr": "Tabouret d'examen noir (Italie)",
+   "nameAr": "كرسي فحص أسود (إيطاليا)",
+   "shortDescFr": "Tabouret à vérin de 48 à 70 cm, fabriqué en Italie.",
+   "shortDescAr": "كرسي بالغاز من 48 إلى 70 سم، صنع إيطالي.",
+   "descriptionFr": "Tabouret d'examen réglable par vérin à gaz.\n\n- Hauteur de 48 à 70 cm\n- Assise de 32 cm, assise et pied noirs\n- Piètement 5 branches sur roulettes\n- Fabriqué en Italie\n- Référence : 811701",
+   "descriptionAr": "كرسي فحص قابل للتعديل بالغاز.\n\n- الارتفاع من 48 إلى 70 سم\n- مقعد 32 سم، مقعد وقاعدة سوداء\n- قاعدة بخمسة أرجل على عجلات\n- صنع في إيطاليا\n- المرجع: 811701",
+   "images": [
+    "/catalogue/tabouret-d-examen-noir-italie.webp"
+   ]
+  },
+  {
+   "slug": "tabouret-roulant-avec-dossier-et-repose-pieds",
+   "collection": "mobilier-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Tabouret roulant avec dossier et repose-pieds",
+   "nameAr": "كرسي متحرك بظهر ومسند للقدمين",
+   "shortDescFr": "Assise cuir de 8 cm, dossier, hauteur 40 à 60 cm.",
+   "shortDescAr": "مقعد جلدي 8 سم، ظهر، ارتفاع من 40 إلى 60 سم.",
+   "descriptionFr": "Tabouret roulant confortable avec dossier.\n\n- Assise de 32 cm en mousse de 8 cm, cuir noir\n- Dossier en cuir noir\n- Hauteur de 40 à 60 cm par vérin\n- Piètement chromé 5 branches, cerceau repose-pieds",
+   "descriptionAr": "كرسي متحرك مريح بظهر.\n\n- مقعد 32 سم من إسفنج 8 سم وجلد أسود\n- ظهر من الجلد الأسود\n- الارتفاع من 40 إلى 60 سم بالغاز\n- قاعدة مكرومة بخمسة أرجل وحلقة لإسناد القدمين",
+   "images": [
+    "/catalogue/tabouret-roulant-avec-dossier-et-repose-pieds.webp"
+   ]
+  },
+  {
+   "slug": "panier-porte-serum-en-inox",
+   "collection": "potence-serum",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Panier porte-sérum en inox",
+   "nameAr": "سلة حامل المصل من الفولاذ",
+   "shortDescFr": "Panier à lamelles pour flacons de 250 et 500 ml.",
+   "shortDescAr": "سلة بشرائح لقوارير 250 و500 مل.",
+   "descriptionFr": "Panier porte-sérum à lamelles en acier inoxydable, à accrocher sur la potence.\n\n- Ajustable aux flacons de 250 et 500 ml",
+   "descriptionAr": "سلة لحمل المصل بشرائح من الفولاذ المقاوم للصدأ، تُعلق على العمود.\n\n- مناسبة لقوارير 250 و500 مل",
+   "images": [
+    "/catalogue/panier-porte-serum-en-inox.webp"
+   ]
+  },
+  {
+   "slug": "potence-a-serum-avec-porte-moniteur",
+   "collection": "potence-serum",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Potence à sérum avec porte-moniteur",
+   "nameAr": "عمود المصل مع حامل جهاز المراقبة",
+   "shortDescFr": "Potence inox réglable jusqu'à 2 m avec plateau pour moniteur.",
+   "shortDescAr": "عمود من الفولاذ قابل للتعديل حتى 2 م مع حامل لجهاز المراقبة.",
+   "descriptionFr": "Potence à sérum en inox avec support de moniteur.\n\n- Tige coulissante réglable jusqu'à 200 cm\n- Porte-moniteur de 19,5 x 21 cm et poignée ABS\n- 4 crochets inox\n- Piètement inox 5 branches sur roulettes",
+   "descriptionAr": "عمود مصل من الفولاذ مع حامل لجهاز المراقبة.\n\n- قضيب منزلق قابل للتعديل حتى 200 سم\n- حامل جهاز 19.5 × 21 سم ومقبض ABS\n- 4 خطافات من الفولاذ\n- قاعدة من الفولاذ بخمسة أرجل على عجلات",
+   "images": [
+    "/catalogue/potence-a-serum-avec-porte-moniteur.webp"
+   ]
+  },
+  {
+   "slug": "potence-a-serum-inox-pieds-plastique-bleu",
+   "collection": "potence-serum",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Potence à sérum inox, pieds plastique bleu",
+   "nameAr": "عمود المصل من الفولاذ بقاعدة زرقاء",
+   "shortDescFr": "Tige inox réglable de 1,30 à 2,20 m, 4 crochets.",
+   "shortDescAr": "قضيب من الفولاذ قابل للتعديل من 1.30 إلى 2.20 م، 4 خطافات.",
+   "descriptionFr": "Potence à sérum en inox sur roulettes.\n\n- Hauteur réglable de 1,30 à 2,20 m\n- Piètement 5 branches en plastique bleu\n- 4 crochets inox",
+   "descriptionAr": "عمود مصل من الفولاذ على عجلات.\n\n- ارتفاع قابل للتعديل من 1.30 إلى 2.20 م\n- قاعدة بخمسة أرجل من البلاستيك الأزرق\n- 4 خطافات من الفولاذ",
+   "images": [
+    "/catalogue/potence-a-serum-inox-pieds-plastique-bleu.webp"
+   ]
+  },
+  {
+   "slug": "potence-a-serum-inox-pieds-chromes",
+   "collection": "potence-serum",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Potence à sérum inox, pieds chromés",
+   "nameAr": "عمود المصل من الفولاذ بقاعدة مكرومة",
+   "shortDescFr": "Tige inox réglable de 1,30 à 2,20 m, piètement chromé.",
+   "shortDescAr": "قضيب من الفولاذ قابل للتعديل من 1.30 إلى 2.20 م، قاعدة مكرومة.",
+   "descriptionFr": "Potence à sérum en inox sur roulettes.\n\n- Hauteur réglable de 1,30 à 2,20 m\n- Piètement 5 branches chromé\n- 4 crochets inox",
+   "descriptionAr": "عمود مصل من الفولاذ على عجلات.\n\n- ارتفاع قابل للتعديل من 1.30 إلى 2.20 م\n- قاعدة مكرومة بخمسة أرجل\n- 4 خطافات من الفولاذ",
+   "images": [
+    "/catalogue/potence-a-serum-inox-pieds-chromes.webp"
+   ]
+  },
+  {
+   "slug": "potence-a-serum-inox-pieds-plastique-noir",
+   "collection": "potence-serum",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Potence à sérum inox, pieds plastique noir",
+   "nameAr": "عمود المصل من الفولاذ بقاعدة سوداء",
+   "shortDescFr": "Tige inox réglable de 1,30 à 2,20 m, crochets plastique.",
+   "shortDescAr": "قضيب من الفولاذ قابل للتعديل من 1.30 إلى 2.20 م، خطافات بلاستيكية.",
+   "descriptionFr": "Potence à sérum en inox sur roulettes.\n\n- Hauteur réglable de 1,30 à 2,20 m\n- Piètement 5 branches en plastique noir\n- 4 crochets en plastique",
+   "descriptionAr": "عمود مصل من الفولاذ على عجلات.\n\n- ارتفاع قابل للتعديل من 1.30 إلى 2.20 م\n- قاعدة بخمسة أرجل من البلاستيك الأسود\n- 4 خطافات بلاستيكية",
+   "images": [
+    "/catalogue/potence-a-serum-inox-pieds-plastique-noir.webp"
+   ]
+  },
+  {
+   "slug": "potence-a-serum-a-pietement-en-fonte",
+   "collection": "potence-serum",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Potence à sérum à piètement en fonte",
+   "nameAr": "عمود المصل بقاعدة من الحديد الصلب",
+   "shortDescFr": "Piètement lourd et très stable, hauteur 1,30 à 2,10 m.",
+   "shortDescAr": "قاعدة ثقيلة وثابتة جداً، ارتفاع من 1.30 إلى 2.10 م.",
+   "descriptionFr": "Potence à sérum très stable grâce à son piètement en fonte.\n\n- Tige inox coulissante, 4 crochets inox\n- Hauteur réglable de 1,30 à 2,10 m\n- Piètement en fonte 5 branches sur roulettes, caches blancs",
+   "descriptionAr": "عمود مصل ثابت جداً بفضل قاعدته من الحديد الصلب.\n\n- قضيب منزلق من الفولاذ و4 خطافات\n- ارتفاع قابل للتعديل من 1.30 إلى 2.10 م\n- قاعدة من الحديد بخمسة أرجل على عجلات وأغطية بيضاء",
+   "images": [
+    "/catalogue/potence-a-serum-a-pietement-en-fonte.webp"
+   ]
+  },
+  {
+   "slug": "tige-porte-serum-pour-lit-et-brancard",
+   "collection": "potence-serum",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Tige porte-sérum pour lit et brancard",
+   "nameAr": "قضيب حامل المصل للسرير والنقالة",
+   "shortDescFr": "Tige aluminium démontable, réglable de 0,85 à 1,55 m.",
+   "shortDescAr": "قضيب من الألومنيوم قابل للتفكيك، من 0.85 إلى 1.55 م.",
+   "descriptionFr": "Tige porte-sérum à fixer sur les lits et brancards.\n\n- Aluminium démontable\n- S'adapte aux tubes carrés et ronds\n- Hauteur réglable de 0,85 à 1,55 m\n- 2 crochets inox",
+   "descriptionAr": "قضيب حامل المصل يُثبت على الأسرّة والنقالات.\n\n- من الألومنيوم قابل للتفكيك\n- يناسب الأنابيب المربعة والدائرية\n- ارتفاع قابل للتعديل من 0.85 إلى 1.55 م\n- خطافان من الفولاذ",
+   "images": [
+    "/catalogue/tige-porte-serum-pour-lit-et-brancard.webp"
+   ]
+  },
+  {
+   "slug": "ciseaux-a-iridectomie",
+   "collection": "instruments-chirurgicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Ciseaux à iridectomie",
+   "nameAr": "مقص استئصال القزحية",
+   "shortDescFr": "Petits ciseaux fins et pointus pour la microchirurgie et l'ophtalmologie.",
+   "shortDescAr": "مقص صغير ودقيق ومدبب للجراحة الدقيقة وطب العيون.",
+   "descriptionFr": "Petits ciseaux fins et pointus pour la microchirurgie et l'ophtalmologie.\n\n- Instrument chirurgical réutilisable en acier inoxydable, stérilisable.",
+   "descriptionAr": "مقص صغير ودقيق ومدبب للجراحة الدقيقة وطب العيون.\n\n- أداة جراحية قابلة لإعادة الاستعمال من الفولاذ المقاوم للصدأ، قابلة للتعقيم.",
+   "images": [
+    "/catalogue/ciseaux-a-iridectomie.webp"
+   ]
+  },
+  {
+   "slug": "ciseaux-dauphin-courbes-16-cm",
+   "collection": "instruments-chirurgicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Ciseaux Dauphin courbes 16 cm",
+   "nameAr": "مقص Dauphin منحني 16 سم",
+   "shortDescFr": "Ciseaux courbes de 16 cm pour la dissection et la coupe des tissus.",
+   "shortDescAr": "مقص منحني 16 سم لتشريح وقطع الأنسجة.",
+   "descriptionFr": "Ciseaux courbes de 16 cm pour la dissection et la coupe des tissus.\n\n- Instrument chirurgical réutilisable en acier inoxydable, stérilisable.",
+   "descriptionAr": "مقص منحني 16 سم لتشريح وقطع الأنسجة.\n\n- أداة جراحية قابلة لإعادة الاستعمال من الفولاذ المقاوم للصدأ، قابلة للتعقيم.",
+   "images": [
+    "/catalogue/ciseaux-dauphin-courbes-16-cm.webp"
+   ]
+  },
+  {
+   "slug": "ciseaux-mayo-courbes-14-cm",
+   "collection": "instruments-chirurgicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Ciseaux Mayo courbes 14 cm",
+   "nameAr": "مقص Mayo منحني 14 سم",
+   "shortDescFr": "Ciseaux Mayo courbes de 14 cm pour couper les tissus résistants et les fils.",
+   "shortDescAr": "مقص Mayo منحني 14 سم لقطع الأنسجة القوية والخيوط.",
+   "descriptionFr": "Ciseaux Mayo courbes de 14 cm pour couper les tissus résistants et les fils.\n\n- Instrument chirurgical réutilisable en acier inoxydable, stérilisable.",
+   "descriptionAr": "مقص Mayo منحني 14 سم لقطع الأنسجة القوية والخيوط.\n\n- أداة جراحية قابلة لإعادة الاستعمال من الفولاذ المقاوم للصدأ، قابلة للتعقيم.",
+   "images": [
+    "/catalogue/ciseaux-mayo-courbes-14-cm.webp"
+   ]
+  },
+  {
+   "slug": "ciseaux-metzenbaum",
+   "collection": "instruments-chirurgicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Ciseaux Metzenbaum",
+   "nameAr": "مقص Metzenbaum",
+   "shortDescFr": "Ciseaux de dissection fins pour les tissus délicats.",
+   "shortDescAr": "مقص تشريح دقيق للأنسجة الرقيقة.",
+   "descriptionFr": "Ciseaux de dissection fins pour les tissus délicats.\n\n- Instrument chirurgical réutilisable en acier inoxydable, stérilisable.",
+   "descriptionAr": "مقص تشريح دقيق للأنسجة الرقيقة.\n\n- أداة جراحية قابلة لإعادة الاستعمال من الفولاذ المقاوم للصدأ، قابلة للتعقيم.",
+   "images": [
+    "/catalogue/ciseaux-metzenbaum.webp"
+   ]
+  },
+  {
+   "slug": "ciseaux-metzenbaum-droits-18-cm",
+   "collection": "instruments-chirurgicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Ciseaux Metzenbaum droits 18 cm",
+   "nameAr": "مقص Metzenbaum مستقيم 18 سم",
+   "shortDescFr": "Ciseaux de dissection droits de 18 cm pour les tissus délicats.",
+   "shortDescAr": "مقص تشريح مستقيم 18 سم للأنسجة الرقيقة.",
+   "descriptionFr": "Ciseaux de dissection droits de 18 cm pour les tissus délicats.\n\n- Instrument chirurgical réutilisable en acier inoxydable, stérilisable.",
+   "descriptionAr": "مقص تشريح مستقيم 18 سم للأنسجة الرقيقة.\n\n- أداة جراحية قابلة لإعادة الاستعمال من الفولاذ المقاوم للصدأ، قابلة للتعقيم.",
+   "images": [
+    "/catalogue/ciseaux-metzenbaum-droits-18-cm.webp"
+   ]
+  },
+  {
+   "slug": "ciseaux-mousses-droits-14-cm",
+   "collection": "instruments-chirurgicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Ciseaux mousses droits 14 cm",
+   "nameAr": "مقص بطرف مستدير مستقيم 14 سم",
+   "shortDescFr": "Ciseaux droits à bouts mousses de 14 cm pour les pansements et les soins.",
+   "shortDescAr": "مقص مستقيم بطرفين مستديرين 14 سم للضمادات والعلاجات.",
+   "descriptionFr": "Ciseaux droits à bouts mousses de 14 cm pour les pansements et les soins.\n\n- Instrument chirurgical réutilisable en acier inoxydable, stérilisable.",
+   "descriptionAr": "مقص مستقيم بطرفين مستديرين 14 سم للضمادات والعلاجات.\n\n- أداة جراحية قابلة لإعادة الاستعمال من الفولاذ المقاوم للصدأ، قابلة للتعقيم.",
+   "images": [
+    "/catalogue/ciseaux-mousses-droits-14-cm.webp"
+   ]
+  },
+  {
+   "slug": "ciseaux-de-kelly",
+   "collection": "instruments-chirurgicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Ciseaux de Kelly",
+   "nameAr": "مقص Kelly",
+   "shortDescFr": "Ciseaux Kelly droits ou courbes, 16 ou 18 cm.",
+   "shortDescAr": "مقص Kelly مستقيم أو منحني، 16 أو 18 سم.",
+   "descriptionFr": "Ciseaux de Kelly pour la chirurgie générale.\n\n- Droits : 16 cm ou 18 cm\n- Courbes : 16 cm ou 18 cm\n- Instrument chirurgical réutilisable en acier inoxydable, stérilisable.",
+   "descriptionAr": "مقص Kelly للجراحة العامة.\n\n- مستقيم: 16 سم أو 18 سم\n- منحني: 16 سم أو 18 سم\n- أداة جراحية قابلة لإعادة الاستعمال من الفولاذ المقاوم للصدأ، قابلة للتعقيم.",
+   "images": [
+    "/catalogue/ciseaux-de-kelly.webp"
+   ]
+  },
+  {
+   "slug": "pince-bengolea",
+   "collection": "instruments-chirurgicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Pince Bengolea",
+   "nameAr": "ملقط Bengolea",
+   "shortDescFr": "Pince hémostatique pour clamper les vaisseaux.",
+   "shortDescAr": "ملقط لوقف النزيف بإغلاق الأوعية الدموية.",
+   "descriptionFr": "Pince hémostatique pour clamper les vaisseaux.\n\n- Instrument chirurgical réutilisable en acier inoxydable, stérilisable.",
+   "descriptionAr": "ملقط لوقف النزيف بإغلاق الأوعية الدموية.\n\n- أداة جراحية قابلة لإعادة الاستعمال من الفولاذ المقاوم للصدأ، قابلة للتعقيم.",
+   "images": [
+    "/catalogue/pince-bengolea.webp"
+   ]
+  },
+  {
+   "slug": "pince-cheron",
+   "collection": "instruments-chirurgicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Pince Cheron",
+   "nameAr": "ملقط Cheron",
+   "shortDescFr": "Pince porte-tampon pour les soins gynécologiques.",
+   "shortDescAr": "ملقط لحمل الكمادات في العلاجات النسائية.",
+   "descriptionFr": "Pince porte-tampon pour les soins gynécologiques.\n\n- Instrument chirurgical réutilisable en acier inoxydable, stérilisable.",
+   "descriptionAr": "ملقط لحمل الكمادات في العلاجات النسائية.\n\n- أداة جراحية قابلة لإعادة الاستعمال من الفولاذ المقاوم للصدأ، قابلة للتعقيم.",
+   "images": [
+    "/catalogue/pince-cheron.webp"
+   ]
+  },
+  {
+   "slug": "pince-a-dissection-16-cm",
+   "collection": "instruments-chirurgicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Pince à dissection 16 cm",
+   "nameAr": "ملقط تشريح 16 سم",
+   "shortDescFr": "Pince à dissection de 16 cm, avec ou sans griffes.",
+   "shortDescAr": "ملقط تشريح 16 سم، بأسنان أو بدونها.",
+   "descriptionFr": "Pince à dissection de 16 cm, avec ou sans griffes.\n\n- Instrument chirurgical réutilisable en acier inoxydable, stérilisable.",
+   "descriptionAr": "ملقط تشريح 16 سم، بأسنان أو بدونها.\n\n- أداة جراحية قابلة لإعادة الاستعمال من الفولاذ المقاوم للصدأ، قابلة للتعقيم.",
+   "images": [
+    "/catalogue/pince-a-dissection-16-cm.webp"
+   ]
+  },
+  {
+   "slug": "pince-dumont",
+   "collection": "instruments-chirurgicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Pince Dumont",
+   "nameAr": "ملقط Dumont",
+   "shortDescFr": "Pince très fine de précision pour la microchirurgie.",
+   "shortDescAr": "ملقط دقيق جداً للجراحة الدقيقة.",
+   "descriptionFr": "Pince très fine de précision pour la microchirurgie.\n\n- Instrument chirurgical réutilisable en acier inoxydable, stérilisable.",
+   "descriptionAr": "ملقط دقيق جداً للجراحة الدقيقة.\n\n- أداة جراحية قابلة لإعادة الاستعمال من الفولاذ المقاوم للصدأ، قابلة للتعقيم.",
+   "images": [
+    "/catalogue/pince-dumont.webp"
+   ]
+  },
+  {
+   "slug": "pince-halstead-courbe",
+   "collection": "instruments-chirurgicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Pince Halstead courbe",
+   "nameAr": "ملقط Halstead منحني",
+   "shortDescFr": "Pince hémostatique fine type moustique.",
+   "shortDescAr": "ملقط دقيق لوقف النزيف من نوع البعوضة.",
+   "descriptionFr": "Pince hémostatique fine type moustique.\n\n- Instrument chirurgical réutilisable en acier inoxydable, stérilisable.",
+   "descriptionAr": "ملقط دقيق لوقف النزيف من نوع البعوضة.\n\n- أداة جراحية قابلة لإعادة الاستعمال من الفولاذ المقاوم للصدأ، قابلة للتعقيم.",
+   "images": [
+    "/catalogue/pince-halstead-courbe.webp"
+   ]
+  },
+  {
+   "slug": "pince-halstead-droite-13-cm",
+   "collection": "instruments-chirurgicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Pince Halstead droite 13 cm",
+   "nameAr": "ملقط Halstead مستقيم 13 سم",
+   "shortDescFr": "Pince hémostatique fine droite de 13 cm, avec ou sans griffes.",
+   "shortDescAr": "ملقط دقيق مستقيم 13 سم لوقف النزيف، بأسنان أو بدونها.",
+   "descriptionFr": "Pince hémostatique fine droite de 13 cm, avec ou sans griffes.\n\n- Instrument chirurgical réutilisable en acier inoxydable, stérilisable.",
+   "descriptionAr": "ملقط دقيق مستقيم 13 سم لوقف النزيف، بأسنان أو بدونها.\n\n- أداة جراحية قابلة لإعادة الاستعمال من الفولاذ المقاوم للصدأ، قابلة للتعقيم.",
+   "images": [
+    "/catalogue/pince-halstead-droite-13-cm.webp"
+   ]
+  },
+  {
+   "slug": "pince-kelly-droite-14-cm",
+   "collection": "instruments-chirurgicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Pince Kelly droite 14 cm",
+   "nameAr": "ملقط Kelly مستقيم 14 سم",
+   "shortDescFr": "Pince hémostatique droite de 14 cm.",
+   "shortDescAr": "ملقط مستقيم 14 سم لوقف النزيف.",
+   "descriptionFr": "Pince hémostatique droite de 14 cm.\n\n- Instrument chirurgical réutilisable en acier inoxydable, stérilisable.",
+   "descriptionAr": "ملقط مستقيم 14 سم لوقف النزيف.\n\n- أداة جراحية قابلة لإعادة الاستعمال من الفولاذ المقاوم للصدأ، قابلة للتعقيم.",
+   "images": [
+    "/catalogue/pince-kelly-droite-14-cm.webp"
+   ]
+  },
+  {
+   "slug": "pince-kocher",
+   "collection": "instruments-chirurgicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Pince Kocher",
+   "nameAr": "ملقط Kocher",
+   "shortDescFr": "Pince hémostatique à griffes pour saisir les tissus résistants.",
+   "shortDescAr": "ملقط بأسنان لوقف النزيف ومسك الأنسجة القوية.",
+   "descriptionFr": "Pince hémostatique à griffes pour saisir les tissus résistants.\n\n- Instrument chirurgical réutilisable en acier inoxydable, stérilisable.",
+   "descriptionAr": "ملقط بأسنان لوقف النزيف ومسك الأنسجة القوية.\n\n- أداة جراحية قابلة لإعادة الاستعمال من الفولاذ المقاوم للصدأ، قابلة للتعقيم.",
+   "images": [
+    "/catalogue/pince-kocher.webp"
+   ]
+  },
+  {
+   "slug": "pince-magill",
+   "collection": "instruments-chirurgicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Pince Magill",
+   "nameAr": "ملقط Magill",
+   "shortDescFr": "Pince coudée pour guider la sonde d'intubation, adulte ou enfant.",
+   "shortDescAr": "ملقط منحني لتوجيه أنبوب التنبيب، للكبار أو الأطفال.",
+   "descriptionFr": "Pince coudée pour guider la sonde d'intubation, adulte ou enfant.\n\n- Instrument chirurgical réutilisable en acier inoxydable, stérilisable.",
+   "descriptionAr": "ملقط منحني لتوجيه أنبوب التنبيب، للكبار أو الأطفال.\n\n- أداة جراحية قابلة لإعادة الاستعمال من الفولاذ المقاوم للصدأ، قابلة للتعقيم.",
+   "images": [
+    "/catalogue/pince-magill.webp",
+    "/catalogue/pince-magill-2.webp"
+   ]
+  },
+  {
+   "slug": "pince-pean",
+   "collection": "instruments-chirurgicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Pince Péan",
+   "nameAr": "ملقط Péan",
+   "shortDescFr": "Pince hémostatique classique pour la chirurgie générale.",
+   "shortDescAr": "ملقط كلاسيكي لوقف النزيف في الجراحة العامة.",
+   "descriptionFr": "Pince hémostatique classique pour la chirurgie générale.\n\n- Instrument chirurgical réutilisable en acier inoxydable, stérilisable.",
+   "descriptionAr": "ملقط كلاسيكي لوقف النزيف في الجراحة العامة.\n\n- أداة جراحية قابلة لإعادة الاستعمال من الفولاذ المقاوم للصدأ، قابلة للتعقيم.",
+   "images": [
+    "/catalogue/pince-pean.webp"
+   ]
+  },
+  {
+   "slug": "pince-pozzi-palmer",
+   "collection": "instruments-chirurgicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Pince Pozzi-Palmer",
+   "nameAr": "ملقط Pozzi-Palmer",
+   "shortDescFr": "Pince tire-col pour les examens et gestes gynécologiques.",
+   "shortDescAr": "ملقط لعنق الرحم للفحوص والتدخلات النسائية.",
+   "descriptionFr": "Pince tire-col pour les examens et gestes gynécologiques.\n\n- Instrument chirurgical réutilisable en acier inoxydable, stérilisable.",
+   "descriptionAr": "ملقط لعنق الرحم للفحوص والتدخلات النسائية.\n\n- أداة جراحية قابلة لإعادة الاستعمال من الفولاذ المقاوم للصدأ، قابلة للتعقيم.",
+   "images": [
+    "/catalogue/pince-pozzi-palmer.webp"
+   ]
+  },
+  {
+   "slug": "manches-de-bistouri",
+   "collection": "instruments-chirurgicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Manches de bistouri",
+   "nameAr": "مقابض المشرط",
+   "shortDescFr": "Manches de bistouri pour lames interchangeables.",
+   "shortDescAr": "مقابض مشرط لشفرات قابلة للتغيير.",
+   "descriptionFr": "Manches de bistouri pour lames interchangeables.\n\n- Instrument chirurgical réutilisable en acier inoxydable, stérilisable.",
+   "descriptionAr": "مقابض مشرط لشفرات قابلة للتغيير.\n\n- أداة جراحية قابلة لإعادة الاستعمال من الفولاذ المقاوم للصدأ، قابلة للتعقيم.",
+   "images": [
+    "/catalogue/manches-de-bistouri.webp"
+   ]
+  },
+  {
+   "slug": "cupules-inox",
+   "collection": "instruments-chirurgicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Cupules inox",
+   "nameAr": "أكواب صغيرة من الفولاذ",
+   "shortDescFr": "Cupules en inox de plusieurs tailles pour les solutions et les soins.",
+   "shortDescAr": "أكواب من الفولاذ بعدة أحجام للمحاليل والعلاجات.",
+   "descriptionFr": "Cupules en inox de plusieurs tailles pour les solutions et les soins.\n\n- Instrument chirurgical réutilisable en acier inoxydable, stérilisable.",
+   "descriptionAr": "أكواب من الفولاذ بعدة أحجام للمحاليل والعلاجات.\n\n- أداة جراحية قابلة لإعادة الاستعمال من الفولاذ المقاوم للصدأ، قابلة للتعقيم.",
+   "images": [
+    "/catalogue/cupules-inox.webp"
+   ]
+  },
+  {
+   "slug": "tambour-a-compresses-inox",
+   "collection": "instruments-chirurgicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Tambour à compresses inox",
+   "nameAr": "علبة الكمادات من الفولاذ",
+   "shortDescFr": "Tambour en inox pour stériliser et conserver les compresses.",
+   "shortDescAr": "علبة من الفولاذ لتعقيم وحفظ الكمادات.",
+   "descriptionFr": "Tambour en inox pour stériliser et conserver les compresses.\n\n- Instrument chirurgical réutilisable en acier inoxydable, stérilisable.",
+   "descriptionAr": "علبة من الفولاذ لتعقيم وحفظ الكمادات.\n\n- أداة جراحية قابلة لإعادة الاستعمال من الفولاذ المقاوم للصدأ، قابلة للتعقيم.",
+   "images": [
+    "/catalogue/tambour-a-compresses-inox.webp"
+   ]
+  },
+  {
+   "slug": "containers-de-sterilisation",
+   "collection": "instruments-chirurgicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Containers de stérilisation",
+   "nameAr": "حاويات التعقيم",
+   "shortDescFr": "Containers en inox pour stériliser et ranger les instruments.",
+   "shortDescAr": "حاويات من الفولاذ لتعقيم وترتيب الأدوات.",
+   "descriptionFr": "Containers en inox pour stériliser et ranger les instruments.\n\n- Instrument chirurgical réutilisable en acier inoxydable, stérilisable.",
+   "descriptionAr": "حاويات من الفولاذ لتعقيم وترتيب الأدوات.\n\n- أداة جراحية قابلة لإعادة الاستعمال من الفولاذ المقاوم للصدأ، قابلة للتعقيم.",
+   "images": [
+    "/catalogue/containers-de-sterilisation.webp"
+   ]
+  },
+  {
+   "slug": "aiguille-de-huber",
+   "collection": "consommables-medicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Aiguille de Huber",
+   "nameAr": "إبرة Huber",
+   "shortDescFr": "Aiguille stérile à usage unique pour piquer les chambres implantables.",
+   "shortDescAr": "إبرة معقمة للاستعمال مرة واحدة لوخز الحجرات المزروعة.",
+   "descriptionFr": "Aiguille stérile à usage unique pour piquer les chambres implantables.",
+   "descriptionAr": "إبرة معقمة للاستعمال مرة واحدة لوخز الحجرات المزروعة.",
+   "images": [
+    "/catalogue/aiguille-de-huber.webp"
+   ]
+  },
+  {
+   "slug": "canule-de-tracheotomie-en-argent",
+   "collection": "consommables-medicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Canule de trachéotomie en argent",
+   "nameAr": "قنية فغر الرغامى من الفضة",
+   "shortDescFr": "Canule de trachéotomie réutilisable en argent.",
+   "shortDescAr": "قنية فغر رغامى قابلة لإعادة الاستعمال من الفضة.",
+   "descriptionFr": "Canule de trachéotomie réutilisable en argent.",
+   "descriptionAr": "قنية فغر رغامى قابلة لإعادة الاستعمال من الفضة.",
+   "images": [
+    "/catalogue/canule-de-tracheotomie-en-argent.webp"
+   ]
+  },
+  {
+   "slug": "chambre-implantable",
+   "collection": "consommables-medicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Chambre implantable",
+   "nameAr": "حجرة مزروعة",
+   "shortDescFr": "Chambre implantable avec cathéter pour les traitements intraveineux de longue durée.",
+   "shortDescAr": "حجرة مزروعة مع قسطرة للعلاجات الوريدية الطويلة.",
+   "descriptionFr": "Chambre implantable avec cathéter pour les traitements intraveineux de longue durée.",
+   "descriptionAr": "حجرة مزروعة مع قسطرة للعلاجات الوريدية الطويلة.",
+   "images": [
+    "/catalogue/chambre-implantable.webp"
+   ]
+  },
+  {
+   "slug": "lames-de-bistouri-paramount",
+   "collection": "consommables-medicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Lames de bistouri Paramount",
+   "nameAr": "شفرات مشرط Paramount",
+   "shortDescFr": "Lames de bistouri stériles à usage unique, plusieurs numéros.",
+   "shortDescAr": "شفرات مشرط معقمة للاستعمال مرة واحدة، بعدة أرقام.",
+   "descriptionFr": "Lames de bistouri stériles à usage unique, plusieurs numéros.",
+   "descriptionAr": "شفرات مشرط معقمة للاستعمال مرة واحدة، بعدة أرقام.",
+   "images": [
+    "/catalogue/lames-de-bistouri-paramount.webp"
+   ]
+  },
+  {
+   "slug": "lames-de-bistouri-steriles",
+   "collection": "consommables-medicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Lames de bistouri stériles",
+   "nameAr": "شفرات مشرط معقمة",
+   "shortDescFr": "Lames de bistouri stériles à usage unique, en boîte.",
+   "shortDescAr": "شفرات مشرط معقمة للاستعمال مرة واحدة، في علبة.",
+   "descriptionFr": "Lames de bistouri stériles à usage unique, en boîte.",
+   "descriptionAr": "شفرات مشرط معقمة للاستعمال مرة واحدة، في علبة.",
+   "images": [
+    "/catalogue/lames-de-bistouri-steriles.webp"
+   ]
+  },
+  {
+   "slug": "lame-de-bistouri",
+   "collection": "consommables-medicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Lame de bistouri",
+   "nameAr": "شفرة مشرط",
+   "shortDescFr": "Lame de bistouri stérile à usage unique.",
+   "shortDescAr": "شفرة مشرط معقمة للاستعمال مرة واحدة.",
+   "descriptionFr": "Lame de bistouri stérile à usage unique.",
+   "descriptionAr": "شفرة مشرط معقمة للاستعمال مرة واحدة.",
+   "images": [
+    "/catalogue/lame-de-bistouri.webp"
+   ]
+  },
+  {
+   "slug": "lancettes-jetables",
+   "collection": "consommables-medicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Lancettes jetables",
+   "nameAr": "إبر وخز للاستعمال الواحد",
+   "shortDescFr": "Lancettes stériles pour les prélèvements capillaires (glycémie).",
+   "shortDescAr": "إبر معقمة لأخذ قطرة دم (قياس السكر).",
+   "descriptionFr": "Lancettes stériles pour les prélèvements capillaires (glycémie).",
+   "descriptionAr": "إبر معقمة لأخذ قطرة دم (قياس السكر).",
+   "images": [
+    "/catalogue/lancettes-jetables.webp"
+   ]
+  },
+  {
+   "slug": "masques-jetables",
+   "collection": "consommables-medicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Masques jetables",
+   "nameAr": "كمامات للاستعمال الواحد",
+   "shortDescFr": "Masques médicaux 3 plis à élastiques, boîte de 50.",
+   "shortDescAr": "كمامات طبية بثلاث طبقات بأربطة مطاطية، علبة من 50.",
+   "descriptionFr": "Masques médicaux 3 plis à élastiques, boîte de 50.",
+   "descriptionAr": "كمامات طبية بثلاث طبقات بأربطة مطاطية، علبة من 50.",
+   "images": [
+    "/catalogue/masques-jetables.webp"
+   ]
+  },
+  {
+   "slug": "sonde-d-intubation",
+   "collection": "consommables-medicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Sonde d'intubation",
+   "nameAr": "أنبوب التنبيب",
+   "shortDescFr": "Sonde endotrachéale stérile à ballonnet, plusieurs tailles.",
+   "shortDescAr": "أنبوب رغامي معقم ببالون، بعدة مقاسات.",
+   "descriptionFr": "Sonde endotrachéale stérile à ballonnet, plusieurs tailles.",
+   "descriptionAr": "أنبوب رغامي معقم ببالون، بعدة مقاسات.",
+   "images": [
+    "/catalogue/sonde-d-intubation.webp"
+   ]
+  },
+  {
+   "slug": "sonde-de-foley",
+   "collection": "consommables-medicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Sonde de Foley",
+   "nameAr": "قسطرة Foley",
+   "shortDescFr": "Sonde urinaire en latex à ballonnet, plusieurs tailles.",
+   "shortDescAr": "قسطرة بولية من اللاتكس ببالون، بعدة مقاسات.",
+   "descriptionFr": "Sonde urinaire en latex à ballonnet, plusieurs tailles.",
+   "descriptionAr": "قسطرة بولية من اللاتكس ببالون، بعدة مقاسات.",
+   "images": [
+    "/catalogue/sonde-de-foley.webp"
+   ]
+  },
+  {
+   "slug": "sonde-d-aspiration",
+   "collection": "consommables-medicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Sonde d'aspiration",
+   "nameAr": "أنبوب الشفط",
+   "shortDescFr": "Sonde d'aspiration stérile à usage unique, plusieurs calibres.",
+   "shortDescAr": "أنبوب شفط معقم للاستعمال مرة واحدة، بعدة أقطار.",
+   "descriptionFr": "Sonde d'aspiration stérile à usage unique, plusieurs calibres.",
+   "descriptionAr": "أنبوب شفط معقم للاستعمال مرة واحدة، بعدة أقطار.",
+   "images": [
+    "/catalogue/sonde-d-aspiration.webp"
+   ]
+  },
+  {
+   "slug": "sonde-gastrique",
+   "collection": "consommables-medicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Sonde gastrique",
+   "nameAr": "أنبوب المعدة",
+   "shortDescFr": "Sonde gastrique stérile à usage unique, plusieurs calibres.",
+   "shortDescAr": "أنبوب معدي معقم للاستعمال مرة واحدة، بعدة أقطار.",
+   "descriptionFr": "Sonde gastrique stérile à usage unique, plusieurs calibres.",
+   "descriptionAr": "أنبوب معدي معقم للاستعمال مرة واحدة، بعدة أقطار.",
+   "images": [
+    "/catalogue/sonde-gastrique.webp"
+   ]
+  },
+  {
+   "slug": "speculum-vaginal-cusco-inox",
+   "collection": "consommables-medicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Spéculum vaginal Cusco inox",
+   "nameAr": "منظار مهبلي Cusco من الفولاذ",
+   "shortDescFr": "Spéculum réutilisable à vis latérale, autoclavable.",
+   "shortDescAr": "منظار قابل لإعادة الاستعمال ببرغي جانبي، قابل للتعقيم.",
+   "descriptionFr": "Spéculum réutilisable à vis latérale, autoclavable.",
+   "descriptionAr": "منظار قابل لإعادة الاستعمال ببرغي جانبي، قابل للتعقيم.",
+   "images": [
+    "/catalogue/speculum-vaginal-cusco-inox.webp"
+   ]
+  },
+  {
+   "slug": "speculum-vaginal-sterile-a-usage-unique",
+   "collection": "consommables-medicaux",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Spéculum vaginal stérile à usage unique",
+   "nameAr": "منظار مهبلي معقم للاستعمال الواحد",
+   "shortDescFr": "Spéculum en polystyrène cristal, réglage progressif à vis latérale.",
+   "shortDescAr": "منظار من البوليستيرين الشفاف، تعديل تدريجي ببرغي جانبي.",
+   "descriptionFr": "Spéculum en polystyrène cristal, réglage progressif à vis latérale.",
+   "descriptionAr": "منظار من البوليستيرين الشفاف، تعديل تدريجي ببرغي جانبي.",
+   "images": [
+    "/catalogue/speculum-vaginal-sterile-a-usage-unique.webp"
+   ]
+  },
+  {
+   "slug": "dermatoscope",
+   "collection": "diagnostic-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Dermatoscope",
+   "nameAr": "منظار الجلد",
+   "shortDescFr": "Loupe éclairée pour l'examen des grains de beauté et lésions de la peau.",
+   "shortDescAr": "مكبر مضيء لفحص الشامات وآفات الجلد.",
+   "descriptionFr": "Dermatoscope à éclairage intégré pour l'examen des grains de beauté et des lésions cutanées.\n\n- Grossissement et éclairage pour un diagnostic précis\n- Fonctionne sur piles ou batterie",
+   "descriptionAr": "منظار جلد بإضاءة مدمجة لفحص الشامات وآفات الجلد.\n\n- تكبير وإضاءة لتشخيص دقيق\n- يعمل بالبطاريات",
+   "images": [
+    "/catalogue/dermatoscope.webp"
+   ]
+  },
+  {
+   "slug": "diapasons-en-inox-jeu-de-8",
+   "collection": "diagnostic-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Diapasons en inox (jeu de 8)",
+   "nameAr": "شوكات رنانة من الفولاذ (8 قطع)",
+   "shortDescFr": "Diapasons pour les tests d'audition et de sensibilité.",
+   "shortDescAr": "شوكات رنانة لاختبارات السمع والإحساس.",
+   "descriptionFr": "Jeu de 8 diapasons en acier inoxydable de différentes fréquences.\n\n- Tests d'audition (Rinne, Weber)\n- Tests de sensibilité vibratoire",
+   "descriptionAr": "مجموعة من 8 شوكات رنانة من الفولاذ بترددات مختلفة.\n\n- اختبارات السمع (Rinne وWeber)\n- اختبارات الإحساس بالاهتزاز",
+   "images": [
+    "/catalogue/diapasons-en-inox-jeu-de-8.webp"
+   ]
+  },
+  {
+   "slug": "laryngoscope",
+   "collection": "diagnostic-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Laryngoscope",
+   "nameAr": "منظار الحنجرة",
+   "shortDescFr": "Laryngoscope pour l'intubation, lames adulte et enfant.",
+   "shortDescAr": "منظار حنجرة للتنبيب، شفرات للكبار والأطفال.",
+   "descriptionFr": "Laryngoscope avec manche à piles et lames, pour l'intubation trachéale.\n\n- Lames Macintosh adulte et enfant\n- Éclairage intégré",
+   "descriptionAr": "منظار حنجرة بمقبض بالبطاريات وشفرات، للتنبيب الرغامي.\n\n- شفرات Macintosh للكبار والأطفال\n- إضاءة مدمجة",
+   "images": [
+    "/catalogue/laryngoscope.webp"
+   ]
+  },
+  {
+   "slug": "marteau-a-reflexes",
+   "collection": "diagnostic-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Marteau à réflexes",
+   "nameAr": "مطرقة المنعكسات",
+   "shortDescFr": "Marteau pour l'examen neurologique des réflexes.",
+   "shortDescAr": "مطرقة للفحص العصبي للمنعكسات.",
+   "descriptionFr": "Marteau à réflexes pour l'examen neurologique.\n\n- Plusieurs modèles disponibles (Babinski, Taylor, Buck)",
+   "descriptionAr": "مطرقة منعكسات للفحص العصبي.\n\n- عدة نماذج متوفرة (Babinski وTaylor وBuck)",
+   "images": [
+    "/catalogue/marteau-a-reflexes.webp"
+   ]
+  },
+  {
+   "slug": "cable-ecg-patient",
+   "collection": "diagnostic-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Câble ECG patient",
+   "nameAr": "كابل تخطيط القلب",
+   "shortDescFr": "Câble patient de rechange pour électrocardiographe.",
+   "shortDescAr": "كابل احتياطي لجهاز تخطيط القلب.",
+   "descriptionFr": "Câble patient de rechange pour électrocardiographe, 10 brins.\n\n- Précisez la marque et le modèle de votre ECG lors de la demande",
+   "descriptionAr": "كابل احتياطي لجهاز تخطيط القلب، 10 أسلاك.\n\n- حددوا علامة وطراز جهازكم عند الطلب",
+   "images": [
+    "/catalogue/cable-ecg-patient.webp"
+   ]
+  },
+  {
+   "slug": "electrodes-ecg-a-ventouse",
+   "collection": "diagnostic-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Électrodes ECG à ventouse",
+   "nameAr": "أقطاب تخطيط القلب بالشفط",
+   "shortDescFr": "Électrodes précordiales réutilisables à poire.",
+   "shortDescAr": "أقطاب صدرية قابلة لإعادة الاستعمال بمنفاخ.",
+   "descriptionFr": "Électrodes précordiales à ventouse, réutilisables, pour les ECG au repos.\n\n- Jeu de 6 électrodes",
+   "descriptionAr": "أقطاب صدرية بالشفط، قابلة لإعادة الاستعمال، لتخطيط القلب أثناء الراحة.\n\n- مجموعة من 6 أقطاب",
+   "images": [
+    "/catalogue/electrodes-ecg-a-ventouse.webp"
+   ]
+  },
+  {
+   "slug": "electrodes-ecg-a-pince",
+   "collection": "diagnostic-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Électrodes ECG à pince",
+   "nameAr": "أقطاب تخطيط القلب بالملقط",
+   "shortDescFr": "Électrodes périphériques pour les membres, jeu de 4 couleurs.",
+   "shortDescAr": "أقطاب للأطراف، مجموعة من 4 ألوان.",
+   "descriptionFr": "Électrodes à pince pour les membres, réutilisables.\n\n- Jeu de 4 (rouge, jaune, vert, noir)",
+   "descriptionAr": "أقطاب بالملقط للأطراف، قابلة لإعادة الاستعمال.\n\n- مجموعة من 4 (أحمر، أصفر، أخضر، أسود)",
+   "images": [
+    "/catalogue/electrodes-ecg-a-pince.webp"
+   ]
+  },
+  {
+   "slug": "brassard-pour-tensiometre-electronique",
+   "collection": "appareil-tension",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Brassard pour tensiomètre électronique",
+   "nameAr": "كم لجهاز الضغط الإلكتروني",
+   "shortDescFr": "Brassard de rechange pour tensiomètre automatique au bras.",
+   "shortDescAr": "كم احتياطي لجهاز الضغط الأوتوماتيكي على الذراع.",
+   "descriptionFr": "Brassard de rechange pour tensiomètre électronique au bras.\n\n- Précisez la marque de votre tensiomètre et votre tour de bras lors de la demande",
+   "descriptionAr": "كم احتياطي لجهاز الضغط الإلكتروني على الذراع.\n\n- حددوا علامة جهازكم ومحيط ذراعكم عند الطلب",
+   "images": [
+    "/catalogue/brassard-pour-tensiometre-electronique.webp"
+   ]
+  },
+  {
+   "slug": "poire-complete-pour-tensiometre-manuel",
+   "collection": "appareil-tension",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Poire complète pour tensiomètre manuel",
+   "nameAr": "منفاخ كامل لجهاز الضغط اليدوي",
+   "shortDescFr": "Poire avec valve de rechange pour tensiomètre manuel.",
+   "shortDescAr": "منفاخ مع صمام احتياطي لجهاز الضغط اليدوي.",
+   "descriptionFr": "Poire de gonflage complète, avec valve de décompression, pour tensiomètre manuel.",
+   "descriptionAr": "منفاخ كامل مع صمام التفريغ لجهاز الضغط اليدوي.",
+   "images": [
+    "/catalogue/poire-complete-pour-tensiometre-manuel.webp"
+   ]
+  },
+  {
+   "slug": "stethoscope-double-pavillon",
+   "collection": "stethoscope",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Stéthoscope double pavillon",
+   "nameAr": "سماعة طبية برأسين",
+   "shortDescFr": "Stéthoscope double pavillon coloré, bagues anti-froid.",
+   "shortDescAr": "سماعة برأسين ملونة مع حلقات ضد البرودة.",
+   "descriptionFr": "Stéthoscope pour le diagnostic et la prise de tension au quotidien.\n\n- Double pavillon en zinc chromé ou coloré, bagues anti-froid\n- Membrane acoustique haute résolution\n- Embouts souples vissés",
+   "descriptionAr": "سماعة للتشخيص وقياس الضغط اليومي.\n\n- رأسان من الزنك المكروم أو الملون، حلقات ضد البرودة\n- غشاء صوتي عالي الدقة\n- أطراف أذن لينة",
+   "images": [
+    "/catalogue/stethoscope-double-pavillon.webp"
+   ]
+  },
+  {
+   "slug": "stethoscope-double-pavillon-cardio",
+   "collection": "stethoscope",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Stéthoscope double pavillon Cardio",
+   "nameAr": "سماعة طبية برأسين Cardio",
+   "shortDescFr": "Stéthoscope classique à pavillon en inox.",
+   "shortDescAr": "سماعة كلاسيكية برأس من الفولاذ.",
+   "descriptionFr": "Stéthoscope classique double pavillon.\n\n- Pavillon en acier inoxydable\n- Tubulure en PVC\n- Bonne performance acoustique\n- Livré avec 2 paires d'embouts souples",
+   "descriptionAr": "سماعة كلاسيكية برأسين.\n\n- رأس من الفولاذ المقاوم للصدأ\n- أنبوب من PVC\n- أداء صوتي جيد\n- مع زوجين من أطراف الأذن اللينة",
+   "images": [
+    "/catalogue/stethoscope-double-pavillon-cardio.webp"
+   ]
+  },
+  {
+   "slug": "stethoscope-spengler-magister-adulte",
+   "collection": "stethoscope",
+   "brand": "spengler",
+   "sku": null,
+   "nameFr": "Stéthoscope Spengler Magister adulte",
+   "nameAr": "سماعة Spengler Magister للكبار",
+   "shortDescFr": "Double pavillon inox et membrane multifréquence.",
+   "shortDescAr": "رأسان من الفولاذ وغشاء متعدد الترددات.",
+   "descriptionFr": "Stéthoscope polyvalent pour l'auscultation.\n\n- Double pavillon adulte en acier inoxydable\n- Membrane multifréquence\n- Lyre orientée avec ressort intégré\n- Embouts souples vissés",
+   "descriptionAr": "سماعة متعددة الاستعمالات للفحص.\n\n- رأسان للكبار من الفولاذ المقاوم للصدأ\n- غشاء متعدد الترددات\n- قوس موجه بنابض مدمج\n- أطراف أذن لينة",
+   "images": [
+    "/catalogue/stethoscope-spengler-magister-adulte.webp"
+   ]
+  },
+  {
+   "slug": "stethoscope-de-pinard-en-aluminium",
+   "collection": "stethoscope",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Stéthoscope de Pinard en aluminium",
+   "nameAr": "سماعة Pinard من الألومنيوم",
+   "shortDescFr": "Stéthoscope obstétrical pour écouter le cœur du bébé.",
+   "shortDescAr": "سماعة توليدية للاستماع إلى قلب الجنين.",
+   "descriptionFr": "Stéthoscope de Pinard pour l'auscultation du cœur fœtal.\n\n- Pavillon en aluminium",
+   "descriptionAr": "سماعة Pinard للاستماع إلى قلب الجنين.\n\n- من الألومنيوم",
+   "images": [
+    "/catalogue/stethoscope-de-pinard-en-aluminium.webp"
+   ]
+  },
+  {
+   "slug": "stethoscope-simple-pavillon",
+   "collection": "stethoscope",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Stéthoscope simple pavillon",
+   "nameAr": "سماعة طبية برأس واحد",
+   "shortDescFr": "Stéthoscope léger pour la prise de tension.",
+   "shortDescAr": "سماعة خفيفة لقياس الضغط.",
+   "descriptionFr": "Stéthoscope simple pavillon pour la prise de tension au quotidien.\n\n- Récepteur en zinc chromé ou coloré\n- Membrane acoustique haute résolution\n- Embouts souples vissés",
+   "descriptionAr": "سماعة برأس واحد لقياس الضغط اليومي.\n\n- رأس من الزنك المكروم أو الملون\n- غشاء صوتي عالي الدقة\n- أطراف أذن لينة",
+   "images": [
+    "/catalogue/stethoscope-simple-pavillon.webp",
+    "/catalogue/stethoscope-simple-pavillon-2.webp",
+    "/catalogue/stethoscope-simple-pavillon-3.webp"
+   ]
+  },
+  {
+   "slug": "balles-de-reeducation",
+   "collection": "kinesitherapie",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Balles de rééducation",
+   "nameAr": "كرات إعادة التأهيل",
+   "shortDescFr": "Balles souples pour renforcer la main et les doigts.",
+   "shortDescAr": "كرات لينة لتقوية اليد والأصابع.",
+   "descriptionFr": "Balles de rééducation de différentes résistances (code couleur) pour la main, les doigts et le poignet.",
+   "descriptionAr": "كرات إعادة تأهيل بمقاومات مختلفة (حسب اللون) لليد والأصابع والمعصم.",
+   "images": [
+    "/catalogue/balles-de-reeducation.webp"
+   ]
+  },
+  {
+   "slug": "barres-paralleles-de-reeducation",
+   "collection": "kinesitherapie",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Barres parallèles de rééducation",
+   "nameAr": "قضبان متوازية لإعادة التأهيل",
+   "shortDescFr": "Barres parallèles pour réapprendre à marcher.",
+   "shortDescAr": "قضبان متوازية لإعادة تعلم المشي.",
+   "descriptionFr": "Barres parallèles réglables pour la rééducation à la marche en cabinet de kinésithérapie ou en centre.",
+   "descriptionAr": "قضبان متوازية قابلة للتعديل لإعادة التأهيل على المشي في عيادات الترويض والمراكز.",
+   "images": [
+    "/catalogue/barres-paralleles-de-reeducation.webp"
+   ]
+  },
+  {
+   "slug": "table-de-massage-pliante-en-aluminium",
+   "collection": "kinesitherapie",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Table de massage pliante en aluminium",
+   "nameAr": "طاولة تدليك قابلة للطي من الألومنيوم",
+   "shortDescFr": "Table portable réglable de 59 à 83 cm, avec sac.",
+   "shortDescAr": "طاولة محمولة قابلة للتعديل من 59 إلى 83 سم، مع حقيبة.",
+   "descriptionFr": "Table de massage pliante et portable.\n\n- Châssis et pieds en aluminium\n- Revêtement skaï noir de 4 cm\n- Hauteur réglable de 59 à 83 cm\n- Têtière avec ouverture faciale\n- Livrée avec sac de transport",
+   "descriptionAr": "طاولة تدليك قابلة للطي ومحمولة.\n\n- هيكل وأرجل من الألومنيوم\n- غطاء جلد صناعي أسود 4 سم\n- ارتفاع قابل للتعديل من 59 إلى 83 سم\n- رأسية بفتحة للوجه\n- مع حقيبة نقل",
+   "images": [
+    "/catalogue/table-de-massage-pliante-en-aluminium.webp"
+   ]
+  },
+  {
+   "slug": "table-de-massage-fixe",
+   "collection": "kinesitherapie",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Table de massage fixe",
+   "nameAr": "طاولة تدليك ثابتة",
+   "shortDescFr": "Table stable et compacte, charge 200 kg.",
+   "shortDescAr": "طاولة ثابتة وصغيرة، حمولة 200 كغ.",
+   "descriptionFr": "Table de massage fixe, stable et compacte, pour un usage intensif.\n\n- Structure époxy blanche, pieds démontables\n- Revêtement vinyle noir de 5 cm\n- Ouverture faciale\n- Charge : 200 kg\n- Garantie 2 ans sur la structure",
+   "descriptionAr": "طاولة تدليك ثابتة ومستقرة، للاستعمال المكثف.\n\n- هيكل إيبوكسي أبيض وأرجل قابلة للفك\n- غطاء فينيل أسود 5 سم\n- فتحة للوجه\n- الحمولة: 200 كغ\n- ضمان سنتين على الهيكل",
+   "images": [
+    "/catalogue/table-de-massage-fixe.webp"
+   ]
+  },
+  {
+   "slug": "chariot-a-pansements-inox-2-plateaux",
+   "collection": "mobilier-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Chariot à pansements inox 2 plateaux",
+   "nameAr": "عربة الضمادات من الفولاذ بصينيتين",
+   "shortDescFr": "Chariot de soins avec tiroir, cuvette et poubelle.",
+   "shortDescAr": "عربة علاج مع درج وحوض وسلة مهملات.",
+   "descriptionFr": "Chariot à pansements entièrement en inox.\n\n- 2 plateaux à bords relevés\n- 1 tiroir, 1 poubelle, 1 cuvette sur support pivotant\n- Roulettes avec pare-chocs\n- Dimensions : 71 x 42 x 86 cm",
+   "descriptionAr": "عربة ضمادات من الفولاذ بالكامل.\n\n- صينيتان بحواف مرتفعة\n- درج وسلة مهملات وحوض على حامل دوار\n- عجلات بواقيات\n- المقاسات: 71 × 42 × 86 سم",
+   "images": [
+    "/catalogue/chariot-a-pansements-inox-2-plateaux.webp"
+   ]
+  },
+  {
+   "slug": "gueridon-epoxy-2-plateaux",
+   "collection": "mobilier-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Guéridon époxy 2 plateaux",
+   "nameAr": "طاولة متنقلة بصينيتين مطلية",
+   "shortDescFr": "Guéridon sur roulettes, 64 x 44 cm.",
+   "shortDescAr": "طاولة على عجلات، 64 × 44 سم.",
+   "descriptionFr": "Guéridon médical en tube époxy beige.\n\n- 2 plateaux à rebords\n- 4 roues dont 2 à frein\n- Dimensions : 64 x 44 cm, hauteur 80 cm",
+   "descriptionAr": "طاولة طبية من أنابيب مطلية بالإيبوكسي.\n\n- صينيتان بحواف\n- 4 عجلات منها اثنتان بفرامل\n- المقاسات: 64 × 44 سم، الارتفاع 80 سم",
+   "images": [
+    "/catalogue/gueridon-epoxy-2-plateaux.webp"
+   ]
+  },
+  {
+   "slug": "gueridon-inox-2-plateaux",
+   "collection": "mobilier-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Guéridon inox 2 plateaux",
+   "nameAr": "طاولة متنقلة من الفولاذ بصينيتين",
+   "shortDescFr": "Guéridon démontable en inox avec poignées.",
+   "shortDescAr": "طاولة من الفولاذ قابلة للفك بمقابض.",
+   "descriptionFr": "Guéridon médical démontable en tube inox.\n\n- 2 plateaux inox à rebords\n- 2 poignées de guidage\n- 4 roues dont 2 à frein\n- Dimensions : 60 x 42 cm",
+   "descriptionAr": "طاولة طبية قابلة للفك من أنابيب الفولاذ.\n\n- صينيتان من الفولاذ بحواف\n- مقبضان للتوجيه\n- 4 عجلات منها اثنتان بفرامل\n- المقاسات: 60 × 42 سم",
+   "images": [
+    "/catalogue/gueridon-inox-2-plateaux.webp"
+   ]
+  },
+  {
+   "slug": "gueridon-inox-3-plateaux-avec-tiroir",
+   "collection": "mobilier-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Guéridon inox 3 plateaux avec tiroir",
+   "nameAr": "طاولة متنقلة من الفولاذ بثلاث صواني ودرج",
+   "shortDescFr": "Guéridon inox à 3 plateaux, tiroir et poignées.",
+   "shortDescAr": "طاولة من الفولاذ بثلاث صواني ودرج ومقابض.",
+   "descriptionFr": "Guéridon médical en tube inox.\n\n- 3 plateaux inox à rebords et 1 tiroir\n- 2 poignées de guidage\n- 4 roues dont 2 à frein\n- Dimensions : 54 x 42 cm, hauteur 90 cm",
+   "descriptionAr": "طاولة طبية من أنابيب الفولاذ.\n\n- 3 صواني بحواف ودرج\n- مقبضان للتوجيه\n- 4 عجلات منها اثنتان بفرامل\n- المقاسات: 54 × 42 سم، الارتفاع 90 سم",
+   "images": [
+    "/catalogue/gueridon-inox-3-plateaux-avec-tiroir.webp"
+   ]
+  },
+  {
+   "slug": "table-a-manger-de-lit-en-bois",
+   "collection": "mobilier-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Table à manger de lit en bois",
+   "nameAr": "طاولة أكل للسرير من الخشب",
+   "shortDescFr": "Table de lit réglable en hauteur, piètement en H.",
+   "shortDescAr": "طاولة سرير قابلة لتعديل الارتفاع، قاعدة على شكل H.",
+   "descriptionFr": "Table à manger pour lit médicalisé, plateau en bois.\n\n- Hauteur réglable\n- Piètement acier en H\n- Roulettes de 45 mm avec frein",
+   "descriptionAr": "طاولة أكل للسرير الطبي بسطح من الخشب.\n\n- ارتفاع قابل للتعديل\n- قاعدة فولاذية على شكل H\n- عجلات 45 ملم بفرامل",
+   "images": [
+    "/catalogue/table-a-manger-de-lit-en-bois.webp"
+   ]
+  },
+  {
+   "slug": "table-a-manger-de-lit-roulante-abs",
+   "collection": "mobilier-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Table à manger de lit roulante ABS",
+   "nameAr": "طاولة أكل متنقلة للسرير من ABS",
+   "shortDescFr": "Plateau ABS réglable par vérin à gaz.",
+   "shortDescAr": "سطح ABS قابل للتعديل بالغاز.",
+   "descriptionFr": "Table à manger roulante pour lit médicalisé.\n\n- Plateau en ABS de 90 x 45 cm\n- Hauteur réglable de 77 à 105 cm par vérin à gaz\n- Support époxy sur 4 roulettes dont 2 à frein",
+   "descriptionAr": "طاولة أكل متنقلة للسرير الطبي.\n\n- سطح من ABS بمقاس 90 × 45 سم\n- ارتفاع قابل للتعديل من 77 إلى 105 سم بالغاز\n- قاعدة مطلية على 4 عجلات منها اثنتان بفرامل",
+   "images": [
+    "/catalogue/table-a-manger-de-lit-roulante-abs.webp"
+   ]
+  },
+  {
+   "slug": "support-mural-porte-moniteur",
+   "collection": "monitoring-diagnostic",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Support mural porte-moniteur",
+   "nameAr": "حامل حائطي لجهاز المراقبة",
+   "shortDescFr": "Support en aluminium à fixer au mur.",
+   "shortDescAr": "حامل من الألومنيوم يُثبت على الحائط.",
+   "descriptionFr": "Support mural en aluminium pour moniteur de surveillance.",
+   "descriptionAr": "حامل حائطي من الألومنيوم لجهاز المراقبة.",
+   "images": [
+    "/catalogue/support-mural-porte-moniteur.webp"
+   ]
+  },
+  {
+   "slug": "pied-porte-moniteur-sur-roulettes-avec-panier",
+   "collection": "monitoring-diagnostic",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Pied porte-moniteur sur roulettes avec panier",
+   "nameAr": "حامل جهاز المراقبة على عجلات مع سلة",
+   "shortDescFr": "Pied inox réglable de 1,30 à 2,20 m, avec panier.",
+   "shortDescAr": "حامل من الفولاذ قابل للتعديل من 1.30 إلى 2.20 م مع سلة.",
+   "descriptionFr": "Support de moniteur sur roulettes.\n\n- Tige inox réglable de 1,30 à 2,20 m\n- Piètement chromé 5 branches sur roulettes\n- Avec panier",
+   "descriptionAr": "حامل جهاز مراقبة على عجلات.\n\n- قضيب من الفولاذ قابل للتعديل من 1.30 إلى 2.20 م\n- قاعدة مكرومة بخمسة أرجل على عجلات\n- مع سلة",
+   "images": [
+    "/catalogue/pied-porte-moniteur-sur-roulettes-avec-panier.webp"
+   ]
+  },
+  {
+   "slug": "roue-arriere-pour-fauteuil-fs110a",
+   "collection": "aide-a-la-marche",
+   "brand": null,
+   "sku": "ROU-110A",
+   "nameFr": "Roue arrière pour fauteuil FS110A",
+   "nameAr": "عجلة خلفية للكرسي FS110A",
+   "shortDescFr": "Roue de rechange en caoutchouc.",
+   "shortDescAr": "عجلة احتياطية من المطاط.",
+   "descriptionFr": "Roue arrière en caoutchouc de rechange pour le fauteuil FS110A.\n\n- Référence : ROU-110A",
+   "descriptionAr": "عجلة خلفية احتياطية من المطاط للكرسي FS110A.\n\n- المرجع: ROU-110A",
+   "images": [
+    "/catalogue/roue-arriere-pour-fauteuil-fs110a.webp"
+   ]
+  },
+  {
+   "slug": "sabot-autoclavable-wock-clog",
+   "collection": "sabot-medical",
+   "brand": null,
+   "sku": null,
+   "nameFr": "Sabot autoclavable Wock Clog",
+   "nameAr": "حذاء طبي قابل للتعقيم Wock Clog",
+   "shortDescFr": "Sabot professionnel confortable, lavable et autoclavable.",
+   "shortDescAr": "حذاء مهني مريح، قابل للغسل والتعقيم.",
+   "descriptionFr": "Les sabots Wock Clog allient confort et hygiène pour les professionnels de santé.\n\n- Lavables et autoclavables\n- Semelle antidérapante\n- Design et coloris modernes\n- Pointures et coloris : contactez-nous",
+   "descriptionAr": "تجمع أحذية Wock Clog بين الراحة والنظافة لمهنيي الصحة.\n\n- قابلة للغسل والتعقيم\n- نعل مانع للانزلاق\n- تصميم وألوان عصرية\n- المقاسات والألوان: اتصلوا بنا",
+   "images": [
+    "/catalogue/sabot-autoclavable-wock-clog.webp",
+    "/catalogue/sabot-autoclavable-wock-clog-2.webp",
+    "/catalogue/sabot-autoclavable-wock-clog-3.webp",
+    "/catalogue/sabot-autoclavable-wock-clog-4.webp"
+   ]
+  }
+ ],
+ "links": [
+  {
+   "slug": "lit-medical-electrique-3-fonctions",
+   "collection": "lits-hospitaliers"
+  },
+  {
+   "slug": "lit-medical-electrique-5-fonctions",
+   "collection": "lits-hospitaliers"
+  },
+  {
+   "slug": "lit-de-reanimation-electrique-5-fonctions",
+   "collection": "lits-hospitaliers"
+  },
+  {
+   "slug": "lit-medical-mecanique-2-manivelles",
+   "collection": "lits-hospitaliers"
+  },
+  {
+   "slug": "lit-medical-mecanique-3-manivelles",
+   "collection": "lits-hospitaliers"
+  },
+  {
+   "slug": "echographe-mobile-avec-chariot",
+   "collection": "monitoring-diagnostic"
+  },
+  {
+   "slug": "balance-electronique-a-toise-ultrasonique",
+   "collection": "mobilier-medical"
+  }
+ ]
+}
