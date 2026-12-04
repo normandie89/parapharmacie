@@ -96,7 +96,7 @@ export default async function HomePage() {
       <section className="cinema-hero single-hero" aria-label={site.name}>
         <div className="hero-film">
           {site.heroVideo ? (
-            <video className="hero-media" autoPlay muted loop playsInline poster={site.heroImage ?? undefined}>
+            <video className="hero-media" autoPlay muted playsInline poster={site.heroImage ?? undefined}>
               <source src={site.heroVideo} type="video/mp4" />
             </video>
           ) : site.heroImage ? (
