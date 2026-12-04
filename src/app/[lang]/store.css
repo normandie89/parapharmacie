@@ -89,6 +89,23 @@
 .hero-slide-copy { position: relative; padding-block: 120px 56px; max-width: 760px; }
 .hero-slide-copy h1 { font-size: clamp(44px, 8vw, 104px); line-height: .95; font-weight: 800; }
 .hero-intro { margin-top: 22px; font-size: clamp(16px, 1.6vw, 20px); max-width: 560px; color: rgba(255,255,255,.82); }
+/* Home banner without video: three products on a light arch, moved by the scroll (see hero-products.tsx) */
+.with-visual .hero-slide-copy { max-width: 600px; }
+.with-visual .hero-slide-copy h1 { font-size: clamp(44px, 7vw, 92px); }
+.hero-visual { --p: 0; position: absolute; inset-inline-end: clamp(0px, 2vw, 24px); bottom: 48px; width: min(44%, 520px); aspect-ratio: 1 / 1.08; pointer-events: none; }
+.hero-arch { position: absolute; inset: 6% 8% 0; border-radius: 999px 999px 36px 36px; background: linear-gradient(180deg, #f6f4ef 0%, #e2f3ef 100%); box-shadow: 0 40px 80px -30px rgba(0,0,0,.55); translate: 0 calc(var(--p) * 30px); }
+.hp { position: absolute; height: auto; filter: drop-shadow(0 22px 24px rgba(9,30,41,.28)); will-change: translate, rotate; animation: hero-pop .9s cubic-bezier(.2,.7,.2,1) both; }
+.hp-steth { width: 76%; inset-inline-start: 6%; top: 22%; translate: 0 calc(var(--p) * -50px); rotate: calc(var(--p) * -6deg); animation-delay: .15s; }
+.hp-thermo { height: 60%; width: auto; inset-inline-end: 14%; top: 10%; translate: 0 calc(var(--p) * -130px); rotate: calc(-10deg + var(--p) * 12deg); animation-delay: .3s; }
+.hp-tension { width: 36%; inset-inline-start: 12%; bottom: 5%; translate: 0 calc(var(--p) * -90px); rotate: calc(var(--p) * 8deg); animation-delay: .45s; }
+@keyframes hero-pop { from { opacity: 0; scale: .9; } to { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .hp { animation: none; } }
+@media (max-width: 899px) {
+  .with-visual .hero-film { align-items: stretch; }
+  .with-visual .hero-film > .wrap { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  .with-visual .hero-slide-copy { padding-top: 8px; }
+  .hero-visual { position: relative; inset: auto; width: min(78%, 340px); margin: 36px auto 18px; }
+}
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-top: 32px; }
 .hero-advice-link { font-weight: 600; border-bottom: 1px solid rgba(255,255,255,.5); padding-bottom: 2px; }
 

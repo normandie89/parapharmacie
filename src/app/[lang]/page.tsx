@@ -11,6 +11,7 @@ import { homeContent } from "@/content/home";
 import { ProductRail } from "@/components/store/product-card";
 import { ContactForm } from "@/components/store/contact-form";
 import { Inline } from "@/components/store/rich-text";
+import { HeroProducts } from "@/components/store/hero-products";
 
 // Home page — same structure as the reference design:
 // hero + brand band · showcase · selection rail · editorial · collection rails ·
@@ -69,6 +70,8 @@ export default async function HomePage() {
     getBrands(),
     getBlockProducts("collection", c.atelier.collection, 10),
   ]);
+  // Without a hero video or photo, the banner shows the three product photos
+  const showProducts = !site.heroVideo && !site.heroImage;
   const showcase = featured.filter((p) => p.image).slice(0, 3);
   const band = brands.length > 0 ? brands : c.brandsFallback.map((name) => ({ id: name, slug: "", name, logo: null as string | null }));
   const brandHref = (b: { slug: string; name: string }) =>
@@ -92,7 +95,7 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero + brand band */}
-      <section className="cinema-hero single-hero" aria-label={site.name}>
+      <section className={`cinema-hero single-hero${showProducts ? " with-visual" : ""}`} aria-label={site.name}>
         <div className="hero-film">
           {site.heroVideo ? (
             <video className="hero-media" autoPlay muted loop playsInline poster={site.heroImage ?? undefined}>
@@ -114,6 +117,7 @@ export default async function HomePage() {
                 <Link className="hero-advice-link" href={href(locale, "/contact")}>{c.hero.advice} <span>↗</span></Link>
               </div>
             </div>
+            {showProducts && <HeroProducts labels={c.hero.visualLabels} />}
           </div>
         </div>
         <section className="brand-section hero-brands" aria-label={t.nav.brands}>

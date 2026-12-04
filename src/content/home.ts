@@ -9,7 +9,7 @@ type Rail = { collection: string; title: [string, string]; text: string; link: L
 
 export type HomeContent = {
   meta: { title: string; description: string };
-  hero: { title: [string, string]; intro: string; cta: string; advice: string };
+  hero: { title: [string, string]; intro: string; cta: string; advice: string; visualLabels: [string, string, string] };
   showcase: { title: [string, string]; cta: string };
   selection: { title: [string, string]; text: string; link: Link; note: string; all: string };
   editorial: { title: [string, string]; cta: string };
@@ -42,6 +42,7 @@ const fr: HomeContent = {
       "Matériel médical, orthopédie et confort au quotidien : tensiomètres, stéthoscopes, fauteuils roulants, matelas anti-escarres, ceintures lombaires et sabots médicaux, livrés partout au Maroc.",
     cta: "Découvrir la boutique",
     advice: "Demander conseil",
+    visualLabels: ["Tensiomètre manuel Spengler", "Thermomètre sans contact Spengler", "Stéthoscope"],
   },
   showcase: { title: ["Votre santé.", "Dans le détail."], cta: "Découvrir Pharmacie Para" },
   selection: {
@@ -130,6 +131,7 @@ const ar: HomeContent = {
       "معدات طبية، تقويم العظام وراحة يومية: أجهزة قياس الضغط، السماعات الطبية، الكراسي المتحركة، المراتب المضادة لقرح الفراش، أحزمة الظهر والأحذية الطبية، مع التوصيل إلى جميع أنحاء المغرب.",
     cta: "اكتشف المتجر",
     advice: "اطلب نصيحة",
+    visualLabels: ["جهاز ضغط يدوي Spengler", "ميزان حرارة دون لمس Spengler", "سماعة طبية"],
   },
   showcase: { title: ["صحتك.", "بكل تفاصيلها."], cta: "اكتشف Pharmacie Para" },
   selection: {
