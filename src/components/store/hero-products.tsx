@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Three products on a light arch (home banner, used while there is no hero video or photo).
+ * Three products on a light arch (home page, "Votre santé. Dans le détail.").
  * Scrolling moves each piece at its own speed, in both directions (simple parallax).
  * Images: public/assets/hero/*.webp
  */
@@ -15,8 +15,10 @@ export function HeroProducts({ labels }: { labels: [string, string, string] }) {
     let frame = 0;
     const update = () => {
       frame = 0;
-      const h = el.parentElement?.offsetHeight || window.innerHeight;
-      const p = Math.min(1, Math.max(0, window.scrollY / h));
+      // -1 when the picture enters at the bottom of the screen, 0 in the middle, 1 when it leaves at the top
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const p = Math.min(1, Math.max(-1, ((vh - r.top) / (vh + r.height)) * 2 - 1));
       el.style.setProperty("--p", p.toFixed(3));
     };
     const onScroll = () => {

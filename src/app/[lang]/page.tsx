@@ -70,9 +70,6 @@ export default async function HomePage() {
     getBrands(),
     getBlockProducts("collection", c.atelier.collection, 10),
   ]);
-  // Without a hero video or photo, the banner shows the three product photos
-  const showProducts = !site.heroVideo && !site.heroImage;
-  const showcase = featured.filter((p) => p.image).slice(0, 3);
   const band = brands.length > 0 ? brands : c.brandsFallback.map((name) => ({ id: name, slug: "", name, logo: null as string | null }));
   const brandHref = (b: { slug: string; name: string }) =>
     b.slug ? `${href(locale, "/catalogue")}?brand=${b.slug}` : `${href(locale, "/catalogue")}?q=${encodeURIComponent(b.name)}`;
@@ -95,7 +92,7 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero + brand band */}
-      <section className={`cinema-hero single-hero${showProducts ? " with-visual" : ""}`} aria-label={site.name}>
+      <section className="cinema-hero single-hero" aria-label={site.name}>
         <div className="hero-film">
           {site.heroVideo ? (
             <video className="hero-media" autoPlay muted loop playsInline poster={site.heroImage ?? undefined}>
@@ -117,7 +114,6 @@ export default async function HomePage() {
                 <Link className="hero-advice-link" href={href(locale, "/contact")}>{c.hero.advice} <span>↗</span></Link>
               </div>
             </div>
-            {showProducts && <HeroProducts labels={c.hero.visualLabels} />}
           </div>
         </div>
         <section className="brand-section hero-brands" aria-label={t.nav.brands}>
@@ -145,28 +141,19 @@ export default async function HomePage() {
         </section>
       </section>
 
-      {/* Showcase */}
-      {showcase.length > 0 && (
-        <section className="section wrap">
-          <div className="showcase-stage">
-            <div className="showcase-copy">
-              <h2>
-                <span>{c.showcase.title[0]}</span>
-                <span>{c.showcase.title[1]}</span>
-              </h2>
-              <Link className="button primary" href={href(locale, "/catalogue")}>{c.showcase.cta} <span>↗</span></Link>
-            </div>
-            <div className="hero-products">
-              {showcase.map((p) => (
-                <Link key={p.id} href={href(locale, `/${p.slug}`)} className="hero-product-item">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.image!} alt={localized(p, "name", locale)} />
-                </Link>
-              ))}
-            </div>
+      {/* Showcase: three products on an arch, moving with the scroll */}
+      <section className="section wrap">
+        <div className="showcase-stage">
+          <div className="showcase-copy">
+            <h2>
+              <span>{c.showcase.title[0]}</span>
+              <span>{c.showcase.title[1]}</span>
+            </h2>
+            <Link className="button primary" href={href(locale, "/catalogue")}>{c.showcase.cta} <span>↗</span></Link>
           </div>
-        </section>
-      )}
+          <HeroProducts labels={c.hero.visualLabels} />
+        </div>
+      </section>
 
       {/* Selection */}
       <section className="collection section wrap">
