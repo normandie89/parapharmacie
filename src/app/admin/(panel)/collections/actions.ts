@@ -9,6 +9,7 @@ import { imageFromForm, UploadError } from "@/lib/storage";
 import { checkRootSlug } from "@/lib/slugs";
 import { recordSlugChange } from "@/lib/redirects";
 import { isCollectionIcon } from "@/lib/collection-icons";
+import { isEspace, type EspaceKey } from "@/lib/espaces";
 import { slugify } from "@/lib/utils";
 import { TAGS } from "@/lib/cache-tags";
 import type { ActionState } from "@/components/admin/action-form";
@@ -50,6 +51,7 @@ export async function saveCollection(_prev: ActionState, fd: FormData): Promise<
     sortOrder: int(fd, "sortOrder"),
     active: bool(fd, "active"),
     showOnHome: bool(fd, "showOnHome"),
+    espace: isEspace(str(fd, "espace")) ? (str(fd, "espace") as EspaceKey) : "PATIENT",
     metaTitle: optStr(fd, "metaTitle"),
     metaDescription: optStr(fd, "metaDescription"),
   };

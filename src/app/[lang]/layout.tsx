@@ -53,6 +53,7 @@ export default async function StoreLayout({ children }: LayoutProps<"/[lang]">) 
       name: localized(c, "name", locale),
       description: localized(c, "description", locale)?.split("\n")[0] ?? null,
       icon: c.icon,
+      espace: c.espace,
       children: allCollections.filter((s) => s.parentId === c.id).map((s) => ({ slug: s.slug, name: localized(s, "name", locale) })),
     }));
 

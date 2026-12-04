@@ -19,6 +19,8 @@ const ar: Dictionary = {
     language: "Français",
     allProducts: "كل المنتجات",
     collections: "مجموعاتنا",
+    all: "الكل",
+    espaceSoon: "قريباً. اتصلوا بنا لأي طلب.",
     skip: "الانتقال إلى المحتوى",
   },
   home: {

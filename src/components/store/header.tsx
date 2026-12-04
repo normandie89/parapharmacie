@@ -6,14 +6,16 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/fr";
 import { href } from "@/lib/routes";
 import { site } from "@/config/site";
-import { CartLink, LanguageSwitch, MenuCloser } from "./header-client";
-import { CollectionIcon } from "@/components/collection-icon";
+import { CartLink, EspaceTabs, LanguageSwitch, MenuCloser } from "./header-client";
+import { CollectionIcon, EspaceIcon } from "@/components/collection-icon";
+import { ESPACES, ESPACE_INFO, espaceName, type EspaceKey } from "@/lib/espaces";
 
 export type MenuCollection = {
   slug: string;
   name: string;
   description: string | null;
   icon: string | null;
+  espace: EspaceKey;
   children: { slug: string; name: string }[];
 };
 
@@ -58,26 +60,43 @@ export function Header({ locale, t, menu = [] }: { locale: Locale; t: Dictionary
                         <Link href={catalogue} className="button primary">{t.nav.allProducts} <span>↗</span></Link>
                         <Link href={href(locale, "/marques")} className="text-link">{t.nav.brands} ↗</Link>
                       </div>
-                      <ul className="mega-grid">
-                        {menu.map((c) => (
-                          <li key={c.slug}>
-                            <Link href={href(locale, `/${c.slug}`)} className="mega-item">
-                              <span className="mega-icon"><CollectionIcon name={c.icon} /></span>
-                              <span>
-                                <strong>{c.name}</strong>
-                                {c.description && <small>{c.description}</small>}
-                              </span>
-                            </Link>
-                            {c.children.length > 0 && (
-                              <div className="mega-children">
-                                {c.children.map((s) => (
-                                  <Link key={s.slug} href={href(locale, `/${s.slug}`)}>{s.name}</Link>
-                                ))}
-                              </div>
-                            )}
-                          </li>
-                        ))}
-                      </ul>
+                      <EspaceTabs
+                        items={ESPACES.map((e) => {
+                          const list = menu.filter((c) => c.espace === e);
+                          return {
+                            key: e,
+                            icon: <EspaceIcon espace={e} size={24} />,
+                            label: espaceName(e, locale),
+                            short: locale === "ar" ? ESPACE_INFO[e].shortAr : ESPACE_INFO[e].shortFr,
+                            count: list.length,
+                            panel:
+                              list.length === 0 ? (
+                                <p className="espace-empty">{t.nav.espaceSoon}</p>
+                              ) : (
+                                <ul className="mega-grid">
+                                  {list.map((c) => (
+                                    <li key={c.slug}>
+                                      <Link href={href(locale, `/${c.slug}`)} className="mega-item">
+                                        <span className="mega-icon"><CollectionIcon name={c.icon} /></span>
+                                        <span>
+                                          <strong>{c.name}</strong>
+                                          {c.description && <small>{c.description}</small>}
+                                        </span>
+                                      </Link>
+                                      {c.children.length > 0 && (
+                                        <div className="mega-children">
+                                          {c.children.map((s) => (
+                                            <Link key={s.slug} href={href(locale, `/${s.slug}`)}>{s.name}</Link>
+                                          ))}
+                                        </div>
+                                      )}
+                                    </li>
+                                  ))}
+                                </ul>
+                              ),
+                          };
+                        })}
+                      />
                     </div>
                   </div>
                 </div>
@@ -106,12 +125,21 @@ export function Header({ locale, t, menu = [] }: { locale: Locale; t: Dictionary
                       <summary>{n.label}</summary>
                       <div>
                         <Link href={catalogue} className="mobile-cat all">{t.nav.allProducts} ↗</Link>
-                        {menu.map((c) => (
-                          <Link key={c.slug} href={href(locale, `/${c.slug}`)} className="mobile-cat">
-                            <span className="mega-icon"><CollectionIcon name={c.icon} size={20} /></span>
-                            {c.name}
-                          </Link>
-                        ))}
+                        {ESPACES.map((e) => {
+                          const list = menu.filter((c) => c.espace === e);
+                          if (list.length === 0) return null;
+                          return (
+                            <div key={e} className="mobile-espace">
+                              <p className="mobile-espace-title"><EspaceIcon espace={e} size={18} /> {espaceName(e, locale)}</p>
+                              {list.map((c) => (
+                                <Link key={c.slug} href={href(locale, `/${c.slug}`)} className="mobile-cat">
+                                  <span className="mega-icon"><CollectionIcon name={c.icon} size={20} /></span>
+                                  {c.name}
+                                </Link>
+                              ))}
+                            </div>
+                          );
+                        })}
                       </div>
                     </details>
                   ) : (

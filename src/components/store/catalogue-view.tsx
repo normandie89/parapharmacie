@@ -6,7 +6,8 @@ import { getBrands, getCollections, searchProducts, type ProductFilters, type So
 import { href } from "@/lib/routes";
 import { cn, localized } from "@/lib/utils";
 import { ProductGrid } from "./product-card";
-import { CollectionIcon } from "@/components/collection-icon";
+import { CollectionIcon, EspaceIcon } from "@/components/collection-icon";
+import { ESPACES, espaceName } from "@/lib/espaces";
 
 const SORTS: SortOption[] = ["featured", "newest", "price-asc", "price-desc", "name"];
 
@@ -69,15 +70,31 @@ export async function CatalogueView({
 
       {roots.length > 0 && (
         <nav className="collection-nav" aria-label={t.nav.collections}>
-          <Link href={href(locale, "/catalogue")} className={cn("collection-pill", !effective.collection && "selected")} aria-current={!effective.collection ? "page" : undefined} aria-label={t.nav.allProducts} data-tip={t.nav.allProducts}>
-            <CollectionIcon name="cross" size={22} />
-          </Link>
-          {roots.map((c) => {
-            const active = effective.collection === c.slug || collections.some((s) => s.parentId === c.id && s.slug === effective.collection);
-            return (
-              <Link key={c.id} href={href(locale, `/${c.slug}`)} className={cn("collection-pill", active && "selected")} aria-current={active ? "page" : undefined} aria-label={localized(c, "name", locale)} data-tip={localized(c, "name", locale)}>
-                <CollectionIcon name={c.icon} size={22} />
+          <div className="collection-espace">
+            <span className="collection-espace-label">{t.nav.all}</span>
+            <div className="collection-espace-icons">
+              <Link href={href(locale, "/catalogue")} className={cn("collection-pill", !effective.collection && "selected")} aria-current={!effective.collection ? "page" : undefined} aria-label={t.nav.allProducts} data-tip={t.nav.allProducts}>
+                <CollectionIcon name="cross" size={22} />
               </Link>
+            </div>
+          </div>
+          {ESPACES.map((e) => {
+            const list = roots.filter((c) => c.espace === e);
+            if (list.length === 0) return null;
+            return (
+              <div key={e} className="collection-espace" role="group" aria-label={espaceName(e, locale)}>
+                <span className="collection-espace-label"><EspaceIcon espace={e} size={16} /> {espaceName(e, locale)}</span>
+                <div className="collection-espace-icons">
+                  {list.map((c) => {
+                    const active = effective.collection === c.slug || collections.some((s) => s.parentId === c.id && s.slug === effective.collection);
+                    return (
+                      <Link key={c.id} href={href(locale, `/${c.slug}`)} className={cn("collection-pill", active && "selected")} aria-current={active ? "page" : undefined} aria-label={localized(c, "name", locale)} data-tip={localized(c, "name", locale)}>
+                        <CollectionIcon name={c.icon} size={22} />
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
             );
           })}
         </nav>

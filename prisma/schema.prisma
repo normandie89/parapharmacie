@@ -59,6 +59,7 @@ model Collection {
   contentFr       String? // long text at the bottom of the collection page
   contentAr       String?
   icon            String? // icon shown in the menu, see src/lib/collection-icons.ts
+  espace          Espace       @default(PATIENT) // menu group: Espace patient / médecin / clinique (URLs unchanged)
   image           String?
   sortOrder       Int          @default(0)
   active          Boolean      @default(true)
@@ -71,6 +72,13 @@ model Collection {
   products        Product[]
   createdAt       DateTime     @default(now())
   updatedAt       DateTime     @updatedAt
+}
+
+/// Menu groups of the catalogue. Only the listing changes, never the URLs.
+enum Espace {
+  PATIENT
+  MEDECIN
+  CLINIQUE
 }
 
 enum ProductStatus {

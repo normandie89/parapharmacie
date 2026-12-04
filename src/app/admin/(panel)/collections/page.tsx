@@ -1,3 +1,4 @@
+import { ESPACE_INFO } from "@/lib/espaces";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/auth";
@@ -45,6 +46,7 @@ export default async function CollectionsPage() {
               <Td>
                 <div className="flex flex-wrap gap-1">
                   {c.active ? <Badge tone="green">Visible</Badge> : <Badge>Masquée</Badge>}
+                  {!c.parentId && <Badge tone="outline">{ESPACE_INFO[c.espace].fr}</Badge>}
                   {c.showOnHome && <Badge tone="blue">Accueil</Badge>}
                 </div>
               </Td>

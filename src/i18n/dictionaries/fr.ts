@@ -19,6 +19,8 @@ const fr = {
     skip: "Aller au contenu",
     allProducts: "Tout le catalogue",
     collections: "Nos collections",
+    all: "Tout",
+    espaceSoon: "Bientôt disponible. Contactez-nous pour toute demande.",
   },
   home: {
     heroTitle: ["Votre peau.", "Notre expertise."],

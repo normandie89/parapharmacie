@@ -2,6 +2,7 @@ import type { Collection } from "@prisma/client";
 import { ActionForm, SubmitButton } from "@/components/admin/action-form";
 import { COLLECTION_ICONS } from "@/lib/collection-icons";
 import { CollectionIcon } from "@/components/collection-icon";
+import { ESPACES, ESPACE_INFO } from "@/lib/espaces";
 import { BilingualField, Checkbox, Field, FormSection, ImageField, SelectField, TextArea, TextField } from "@/components/admin/fields";
 import { saveCollection } from "./actions";
 
@@ -89,6 +90,13 @@ export function CollectionForm({
             <SubmitButton className="btn-primary w-full">{collection ? "Enregistrer" : "Créer la collection"}</SubmitButton>
           </FormSection>
           <FormSection title="Organisation">
+            <SelectField
+              label="Espace"
+              name="espace"
+              defaultValue={collection?.espace ?? "PATIENT"}
+              options={ESPACES.map((e) => ({ value: e, label: ESPACE_INFO[e].fr }))}
+              hint="Groupe du menu « Produits » (espace patient, médecin ou clinique). L'adresse de la collection ne change pas."
+            />
             <SelectField
               label="Collection parente"
               name="parentId"

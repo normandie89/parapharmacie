@@ -109,3 +109,43 @@ export function MenuCloser() {
   }, [pathname]);
   return null;
 }
+
+/** Espace tabs in the catalogue mega menu: hover, focus or click a tab to show its collections. */
+export function EspaceTabs({
+  items,
+}: {
+  items: { key: string; icon: React.ReactNode; label: string; short: string; count: number; panel: React.ReactNode }[];
+}) {
+  const [active, setActive] = useState(items[0]?.key);
+  return (
+    <div className="espace-tabs">
+      <div className="espace-tablist" role="tablist" aria-orientation="vertical">
+        {items.map((it) => (
+          <button
+            key={it.key}
+            type="button"
+            role="tab"
+            id={`espace-tab-${it.key}`}
+            aria-selected={active === it.key}
+            aria-controls={`espace-panel-${it.key}`}
+            className="espace-tab"
+            onMouseEnter={() => setActive(it.key)}
+            onFocus={() => setActive(it.key)}
+            onClick={() => setActive(it.key)}
+          >
+            <span className="espace-icon">{it.icon}</span>
+            <span>
+              <strong>{it.label}</strong>
+              <small>{it.short}</small>
+            </span>
+          </button>
+        ))}
+      </div>
+      {items.map((it) => (
+        <div key={it.key} id={`espace-panel-${it.key}`} role="tabpanel" aria-labelledby={`espace-tab-${it.key}`} hidden={active !== it.key} className="espace-panel">
+          {it.panel}
+        </div>
+      ))}
+    </div>
+  );
+}
