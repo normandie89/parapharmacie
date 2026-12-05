@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && sh scripts/migrate.sh && next build",
+    "build": "prisma generate && sh scripts/migrate.sh && next build --webpack",
     "vercel-build": "sh scripts/vercel-build.sh",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
@@ -27,7 +27,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
+    "@tailwindcss/postcss": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
