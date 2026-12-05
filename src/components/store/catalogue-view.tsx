@@ -20,7 +20,7 @@ export function parseFilters(sp: Record<string, string | string[] | undefined>):
     collection: str(sp.collection),
     brand: str(sp.brand),
     sort: sort && SORTS.includes(sort) ? sort : undefined,
-    page: Math.max(1, Number(sp.page) || 1),
+    page: Math.min(500, Math.max(1, Math.floor(Number(sp.page)) || 1)),
   };
 }
 

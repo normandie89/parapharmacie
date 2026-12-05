@@ -1,4 +1,5 @@
 import Link from "next/link";
+import bcrypt from "bcryptjs";
 import type { Metadata } from "next";
 import { can, requireAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -18,6 +19,10 @@ function startOf(unit: "day" | "month") {
 export default async function DashboardPage({ searchParams }: PageProps<"/admin">) {
   const user = await requireAdmin();
   const { forbidden } = await searchParams;
+  // Default or trivial password still in use: warn until it is changed
+  const account = await db.adminUser.findUnique({ where: { id: user.id }, select: { passwordHash: true } });
+  const weakPassword =
+    !!account && (await Promise.all(["admin", user.email].map((p) => bcrypt.compare(p, account.passwordHash)))).some(Boolean);
   const showOrders = can(user.role, "orders");
   const showCatalog = can(user.role, "catalog");
 
@@ -48,6 +53,23 @@ export default async function DashboardPage({ searchParams }: PageProps<"/admin"
   return (
     <>
       <PageHeader title={`Bonjour ${user.name}`} description="Voici ce qui se passe sur votre boutique." />
+
+      {weakPassword && (
+        <div className="mb-6 rounded-lg border-2 border-black bg-white px-4 py-3 text-sm">
+          <strong>Mot de passe non sécurisé.</strong> Ce compte utilise un mot de passe trop simple.{" "}
+          {can(user.role, "users") ? (
+            <>
+              Changez-le maintenant dans{" "}
+              <Link className="underline" href={`/admin/users/${user.id}`}>
+                Utilisateurs
+              </Link>{" "}
+              (10 caractères minimum).
+            </>
+          ) : (
+            "Demandez à un super administrateur de le changer."
+          )}
+        </div>
+      )}
 
       {forbidden && (
         <div className="mb-6 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">

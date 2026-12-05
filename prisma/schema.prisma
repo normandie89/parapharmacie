@@ -25,6 +25,8 @@ model AdminUser {
   passwordHash String
   role         AdminRole @default(EDITOR)
   active       Boolean   @default(true)
+  /// Increased on logout and password change: older login cookies stop working
+  sessionVersion Int     @default(0)
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
 
@@ -298,4 +300,11 @@ model Page {
   metaDescription String?
   createdAt       DateTime   @default(now())
   updatedAt       DateTime   @updatedAt
+}
+
+/// Counters for login attempts, orders and messages (abuse protection)
+model RateLimit {
+  key     String   @id
+  count   Int      @default(0)
+  resetAt DateTime
 }

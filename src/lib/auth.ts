@@ -6,8 +6,8 @@ import type { AdminRole } from "@prisma/client";
 import { db } from "./db";
 import { SESSION_COOKIE, SESSION_MAX_AGE, signSession, verifySession } from "./session";
 
-export async function createSession(userId: string) {
-  const token = await signSession({ userId });
+export async function createSession(userId: string, version: number) {
+  const token = await signSession({ userId, v: version });
   (await cookies()).set(SESSION_COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -17,8 +17,14 @@ export async function createSession(userId: string) {
   });
 }
 
+/** Logs out: removes the cookie and cancels every copy of it (other devices included). */
 export async function deleteSession() {
-  (await cookies()).delete(SESSION_COOKIE);
+  const jar = await cookies();
+  const session = await verifySession(jar.get(SESSION_COOKIE)?.value);
+  if (session) {
+    await db.adminUser.updateMany({ where: { id: session.userId }, data: { sessionVersion: { increment: 1 } } });
+  }
+  jar.delete(SESSION_COOKIE);
 }
 
 /** Current admin user, or null. Cached for the duration of one request. */
@@ -27,9 +33,11 @@ export const getCurrentAdmin = cache(async () => {
   if (!session) return null;
   const user = await db.adminUser.findUnique({
     where: { id: session.userId },
-    select: { id: true, name: true, email: true, role: true, active: true },
+    select: { id: true, name: true, email: true, role: true, active: true, sessionVersion: true },
   });
-  return user?.active ? user : null;
+  if (!user?.active || user.sessionVersion !== session.v) return null;
+  const { sessionVersion: _v, ...admin } = user;
+  return admin;
 });
 
 export type CurrentAdmin = NonNullable<Awaited<ReturnType<typeof getCurrentAdmin>>>;
@@ -61,3 +69,6 @@ export async function requireAdmin(section: Section = "dashboard"): Promise<Curr
   if (!can(user.role, section)) redirect("/admin?forbidden=1");
   return user;
 }
+
+/** Minimum length for admin passwords */
+export const MIN_PASSWORD = 10;

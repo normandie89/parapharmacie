@@ -241,7 +241,7 @@ async function ProductPage({ slug, locale, t }: { slug: string; locale: Locale; 
           ) : (
             <>
               <BuyLine
-                item={{ productId: p.id, slug: p.slug, nameFr: p.nameFr, nameAr: p.nameAr, price, image: p.image, maxQuantity: p.stock }}
+                item={{ productId: p.id, slug: p.slug, nameFr: p.nameFr, nameAr: p.nameAr, price, image: p.image, maxQuantity: Math.min(p.stock, 10) }}
                 labels={{ add: t.product.addToCart, outOfStock: t.product.outOfStock, quantity: t.product.quantity }}
               />
               <p className="muted mt-4">{t.product.codNote}</p>

@@ -151,6 +151,8 @@ const fr = {
     generic: "Une erreur est survenue, veuillez réessayer.",
     cartEmpty: "Votre panier est vide.",
     unavailable: "Certains produits ne sont plus disponibles en quantité suffisante. Vérifiez votre panier.",
+    cartLimit: "Commande limitée à 10 unités par produit et 30 au total. Pour une commande plus importante, appelez-nous.",
+    tooMany: "Trop de demandes envoyées. Réessayez dans une heure ou appelez-nous.",
   },
   footer: {
     shop: "La boutique",

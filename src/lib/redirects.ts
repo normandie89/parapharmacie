@@ -54,6 +54,16 @@ async function load(): Promise<Rules> {
   return rules;
 }
 
+/** Targets typed as "/path" must stay on this site; full "https://..." targets are allowed as typed. */
+function sameSite(to: string) {
+  if (/^https?:\/\//i.test(to)) return true;
+  try {
+    return new URL(to, "https://site.invalid").origin === "https://site.invalid";
+  } catch {
+    return false;
+  }
+}
+
 export async function findRedirect(pathname: string): Promise<Target | null> {
   try {
     const { map, wildcards } = await load();
@@ -62,8 +72,14 @@ export async function findRedirect(pathname: string): Promise<Target | null> {
     let hit = map.get(path) ?? null;
     if (!hit) {
       const w = wildcards.find((r) => path.startsWith(r.prefix) && path.length > r.prefix.length);
-      if (w) hit = { id: w.id, permanent: w.permanent, to: w.to.replace("*", path.slice(w.prefix.length)) };
+      if (w) {
+        // The captured part only ever becomes a path on this site: backslashes, control characters
+        // and leading slashes are removed (browsers read "/\evil.com" as another website)
+        const rest = path.slice(w.prefix.length).replace(/[\\\u0000-\u001f\u007f]/g, "").replace(/^\/+/, "");
+        hit = { id: w.id, permanent: w.permanent, to: w.to.replace("*", rest) };
+      }
     }
+    if (hit && !sameSite(hit.to)) return null;
     if (hit) {
       // Count the hit without slowing the visitor down
       prisma.redirect

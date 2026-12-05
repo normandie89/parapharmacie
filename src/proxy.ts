@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { SESSION_COOKIE } from "@/lib/session";
+import { SESSION_COOKIE, verifySession } from "@/lib/session";
 import { findRedirect } from "@/lib/redirects";
 
 /**
@@ -8,8 +8,22 @@ import { findRedirect } from "@/lib/redirects";
  *   x.com/ar/...   -> Arabic
  *   x.com/fr/...   -> redirected to x.com/... (one URL per page, better for SEO)
  */
+// Public forms (order, contact, login) are small: only signed-in admins may send big
+// submissions (image uploads, up to 25 MB in next.config.ts)
+const PUBLIC_MAX_BODY = 64 * 1024;
+
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (
+    request.method !== "GET" &&
+    request.method !== "HEAD" &&
+    !(pathname.startsWith("/admin") && (await verifySession(request.cookies.get(SESSION_COOKIE)?.value)))
+  ) {
+    const length = Number(request.headers.get("content-length") ?? NaN);
+    if (!Number.isFinite(length)) return new NextResponse("Length Required", { status: 411 });
+    if (length > PUBLIC_MAX_BODY) return new NextResponse("Payload Too Large", { status: 413 });
+  }
 
   // Redirections managed in the admin panel (Paramètres → Redirections)
   if (!pathname.startsWith("/admin")) {

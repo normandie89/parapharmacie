@@ -55,7 +55,7 @@ export function ProductCard({ product, locale, t }: { product: ProductCardData; 
               nameAr: product.nameAr,
               price,
               image: product.image,
-              maxQuantity: product.stock,
+              maxQuantity: Math.min(product.stock, 10), // 10 per product per order (checked again on the server)
             }}
           />
         </div>

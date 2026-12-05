@@ -8,6 +8,7 @@ import { isLocale, type Locale } from "@/i18n/config";
 import fr from "@/i18n/dictionaries/fr";
 import ar from "@/i18n/dictionaries/ar";
 import { normalizeMoroccanPhone, toNumber } from "@/lib/utils";
+import { clientIp, hit, keyOf } from "@/lib/rate-limit";
 
 export type StoreFormState =
   | { ok: true; orderNumber?: number }
@@ -26,10 +27,27 @@ function isBot(fd: FormData) {
   return String(fd.get("website") ?? "") !== "";
 }
 
+// Limits per order (bigger orders: by phone)
+const MAX_LINES = 20;
+const MAX_QTY_PER_LINE = 10;
+const MAX_UNITS = 30;
+
 const cartSchema = z
-  .array(z.object({ productId: z.string().min(1).max(50), quantity: z.number().int().min(1).max(50) }))
+  .array(z.object({ productId: z.string().min(1).max(50), quantity: z.number().int().min(1).max(MAX_QTY_PER_LINE) }))
   .min(1)
-  .max(50);
+  .max(MAX_LINES)
+  .refine((lines) => lines.reduce((n, l) => n + l.quantity, 0) <= MAX_UNITS)
+  .refine((lines) => new Set(lines.map((l) => l.productId)).size === lines.length);
+
+const HOUR = 60 * 60;
+/** Too many orders or messages from the same visitor or phone number */
+async function overLimit(kind: "order" | "contact", phone: string) {
+  const [perIp, perPhone] = await Promise.all([
+    hit(keyOf(kind, "ip", await clientIp()), HOUR),
+    hit(keyOf(kind, "phone", phone), HOUR),
+  ]);
+  return kind === "order" ? perIp > 5 || perPhone > 3 : perIp > 5 || perPhone > 5;
+}
 
 // ─────────────── Place an order (cash on delivery) ───────────────
 
@@ -49,10 +67,16 @@ export async function placeOrder(_prev: StoreFormState, fd: FormData): Promise<S
 
   let cart: z.infer<typeof cartSchema>;
   try {
-    cart = cartSchema.parse(JSON.parse(String(fd.get("cart") ?? "[]")));
+    const raw = String(fd.get("cart") ?? "[]");
+    const data: unknown = raw.length > 10_000 ? null : JSON.parse(raw);
+    if (!Array.isArray(data) || data.length === 0) return { ok: false, error: t.errors.cartEmpty };
+    const parsed = cartSchema.safeParse(data);
+    if (!parsed.success) return { ok: false, error: t.errors.cartLimit };
+    cart = parsed.data;
   } catch {
     return { ok: false, error: t.errors.cartEmpty };
   }
+  if (await overLimit("order", phone!)) return { ok: false, error: t.errors.tooMany };
 
   // Prices and stock always come from the database, never from the browser
   const products = await db.product.findMany({
@@ -131,6 +155,7 @@ export async function submitContact(_prev: StoreFormState, fd: FormData): Promis
   if (!phone) fieldErrors.phone = t.errors.phone;
   if (!message) fieldErrors.message = t.errors.required;
   if (Object.keys(fieldErrors).length) return { ok: false, error: t.errors.generic, fieldErrors };
+  if (await overLimit("contact", phone!)) return { ok: false, error: t.errors.tooMany };
 
   await db.formSubmission.create({ data: { type, name, phone: phone!, email, message } });
   return { ok: true };

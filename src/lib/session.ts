@@ -6,7 +6,7 @@ import { findDatabaseUrl } from "./database-url.mjs";
 export const SESSION_COOKIE = "admin_session";
 export const SESSION_MAX_AGE = 60 * 60 * 24 * 7; // 7 days
 
-export type SessionPayload = { userId: string };
+export type SessionPayload = { userId: string; v: number };
 
 let cachedKey: Uint8Array | null = null;
 
@@ -21,6 +21,9 @@ function key() {
   if (secret && secret.length >= 32) {
     cachedKey = new TextEncoder().encode(secret);
   } else {
+    if (process.env.NODE_ENV === "production") {
+      console.warn("[security] AUTH_SECRET is missing or shorter than 32 characters: set it in the hosting settings.");
+    }
     const dbUrl = process.env.DATABASE_URL || findDatabaseUrl(process.env)?.value;
     if (!dbUrl) throw new Error("Set AUTH_SECRET (32+ characters) or a database URL");
     cachedKey = new Uint8Array(createHash("sha256").update(`admin-session:${dbUrl}`).digest());
@@ -40,7 +43,7 @@ export async function verifySession(token: string | undefined): Promise<SessionP
   if (!token) return null;
   try {
     const { payload } = await jwtVerify(token, key(), { algorithms: ["HS256"] });
-    return typeof payload.userId === "string" ? { userId: payload.userId } : null;
+    return typeof payload.userId === "string" && typeof payload.v === "number" ? { userId: payload.userId, v: payload.v } : null;
   } catch {
     return null;
   }

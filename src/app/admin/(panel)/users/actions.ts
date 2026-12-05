@@ -4,7 +4,7 @@ import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 import { AdminRole } from "@prisma/client";
 import { db } from "@/lib/db";
-import { requireAdmin } from "@/lib/auth";
+import { MIN_PASSWORD, requireAdmin } from "@/lib/auth";
 import { bool, isUniqueError, str } from "@/lib/form";
 import type { ActionState } from "@/components/admin/action-form";
 
@@ -19,8 +19,11 @@ export async function saveUser(_prev: ActionState, fd: FormData): Promise<Action
 
   if (!name || !email) return { error: "Nom et identifiant obligatoires." };
   if (!Object.values(AdminRole).includes(role)) return { error: "Rôle invalide." };
-  if (!id && password.length < 5) return { error: "Le mot de passe doit contenir au moins 5 caractères." };
-  if (id && password && password.length < 5) return { error: "Le mot de passe doit contenir au moins 5 caractères." };
+  const tooShort = `Le mot de passe doit contenir au moins ${MIN_PASSWORD} caractères.`;
+  if (!id && password.length < MIN_PASSWORD) return { error: tooShort };
+  if (id && password && password.length < MIN_PASSWORD) return { error: tooShort };
+  if (password.length > 200) return { error: "Mot de passe trop long (200 caractères maximum)." };
+  if (password && password.toLowerCase() === email) return { error: "Le mot de passe ne doit pas être l'identifiant." };
   if (id === me.id && (role !== "SUPER_ADMIN" || !active)) {
     return { error: "Vous ne pouvez pas retirer vos propres droits de super admin." };
   }
@@ -30,15 +33,18 @@ export async function saveUser(_prev: ActionState, fd: FormData): Promise<Action
     email,
     role,
     active,
-    ...(password ? { passwordHash: await bcrypt.hash(password, 10) } : {}),
+    // A new password also logs this user out everywhere
+    ...(password ? { passwordHash: await bcrypt.hash(password, 12), sessionVersion: { increment: 1 } } : {}),
   };
   try {
     if (id) await db.adminUser.update({ where: { id }, data });
-    else await db.adminUser.create({ data: { ...data, passwordHash: data.passwordHash! } });
+    else await db.adminUser.create({ data: { name, email, role, active, passwordHash: data.passwordHash! } });
   } catch (e) {
     if (isUniqueError(e)) return { error: "Cet e-mail est déjà utilisé." };
     throw e;
   }
+  // Changing my own password logs me out too: sign in again with the new one
+  if (id === me.id && password) redirect("/admin/login");
   redirect("/admin/users");
 }
 

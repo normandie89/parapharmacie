@@ -17,8 +17,8 @@ export function UserForm({ user }: { user?: Pick<AdminUser, "id" | "name" | "ema
           type="password"
           autoComplete="new-password"
           required={!user}
-          minLength={5}
-          hint={user ? "Laisser vide pour ne pas le changer." : "5 caractères minimum."}
+          minLength={10}
+          hint={user ? "Laisser vide pour ne pas le changer." : "10 caractères minimum."}
         />
         <SelectField
           label="Rôle"

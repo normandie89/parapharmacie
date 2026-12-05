@@ -1,9 +1,11 @@
 // Diagnostic page: /api/health
-// Shows whether the site reaches its database and which settings exist. Never shows secret values.
+// Visitors only see whether the site works. Signed-in admins see which settings exist and the
+// database details (never secret values).
 import { prisma } from "@/lib/db-core";
 import { findDatabaseUrl } from "@/lib/database-url.mjs";
 
 import { connection } from "next/server";
+import { getCurrentAdmin } from "@/lib/auth";
 
 const hide = (text: string) =>
   text
@@ -12,6 +14,16 @@ const hide = (text: string) =>
 
 export async function GET() {
   await connection(); // always run at request time
+  const admin = await getCurrentAdmin().catch(() => null);
+  if (!admin) {
+    let ok = true;
+    try {
+      await prisma.$queryRaw`SELECT 1`;
+    } catch {
+      ok = false;
+    }
+    return Response.json({ ok }, { status: ok ? 200 : 503, headers: { "cache-control": "no-store" } });
+  }
   const dbUrl = process.env.DATABASE_URL || findDatabaseUrl(process.env)?.value || "";
   const report: Record<string, unknown> = {
     time: new Date().toISOString(),
