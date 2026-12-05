@@ -24,6 +24,6 @@ retry() {
     n=$((n + 1))
   done
 }
-retry npx prisma migrate deploy
+sh scripts/migrate.sh
 retry npx prisma db seed
 npx next build
