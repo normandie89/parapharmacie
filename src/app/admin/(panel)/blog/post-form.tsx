@@ -1,8 +1,11 @@
 import type { BlogCategory, BlogPost } from "@prisma/client";
 import { ActionForm, SubmitButton } from "@/components/admin/action-form";
 import { BilingualField, Field, FormSection, ImageField, RichTextField, SelectField, TextArea, TextField } from "@/components/admin/fields";
+import { BlockEditor } from "@/components/admin/block-editor";
+import { db } from "@/lib/db";
 import { POST_STATUS, options } from "@/lib/labels";
-
+import { ARTICLE_BLOCKS, parseBlocks } from "@/lib/page-blocks";
+import { uploadPageImage } from "../pages/actions";
 import { savePost } from "./actions";
 
 const FORMAT_HINT = "Sélectionnez du texte puis utilisez les boutons pour le mettre en forme (titre, gras, liste, lien).";
@@ -11,7 +14,7 @@ function toDateInput(d: Date | null | undefined) {
   return d ? new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16) : "";
 }
 
-export function PostForm({
+export async function PostForm({
   post,
   categories,
   products,
@@ -21,6 +24,7 @@ export function PostForm({
   products: { id: string; nameFr: string }[];
 }) {
   const linked = post?.products.map((p) => p.id) ?? [];
+  const collections = await db.collection.findMany({ orderBy: { nameFr: "asc" }, select: { slug: true, nameFr: true } });
   return (
     <ActionForm action={savePost}>
       {post && <input type="hidden" name="id" value={post.id} />}
@@ -32,6 +36,15 @@ export function PostForm({
             <RichTextField label="Contenu (FR)" name="contentFr" rows={14} defaultValue={post?.contentFr} hint={FORMAT_HINT} />
             <RichTextField label="Contenu (AR)" name="contentAr" rows={14} dir="rtl" defaultValue={post?.contentAr} hint={FORMAT_HINT} />
           </FormSection>
+          <BlockEditor
+            initial={parseBlocks(post?.blocks)}
+            collections={collections}
+            upload={uploadPageImage}
+            types={ARTICLE_BLOCKS}
+            heading="Éléments à ajouter dans l'article"
+            intro="Ils s'affichent sous le texte principal, dans l'ordre de la liste : appel à l'action, FAQ, tableau, bloc HTML, image… Ajoutez un bloc « Texte » entre deux éléments pour continuer l'article."
+            empty="Aucun élément pour l'instant. L'article affiche seulement le texte principal."
+          />
           <FormSection title="SEO">
             <TextField label="Slug (URL)" name="slug" defaultValue={post?.slug} hint="Généré automatiquement à partir du titre si vide." />
             <TextField label="Titre SEO" name="metaTitle" defaultValue={post?.metaTitle ?? ""} maxLength={70} />

@@ -110,17 +110,42 @@ export function htmlToText(root: HTMLElement) {
 export function RichTextEditor({
   name,
   defaultValue = "",
+  value: outside,
+  onChange,
   dir,
   rows = 10,
 }: {
-  name: string;
+  /** Name of the hidden form field (forms); leave empty when using value + onChange */
+  name?: string;
   defaultValue?: string | null;
+  /** Controlled use (block editor): the text, and the function called when it changes */
+  value?: string;
+  onChange?: (text: string) => void;
   dir?: "rtl" | "ltr";
   rows?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [value, setValue] = useState(defaultValue ?? "");
+  const [value, setValue] = useState(outside ?? defaultValue ?? "");
   const [source, setSource] = useState(false); // "Texte brut" mode
+  const emitted = useRef(value); // last text sent to the parent
+
+  // Every change goes to the parent in the same event, so both stay in step while typing
+  const update = (text: string) => {
+    setValue(text);
+    if (onChange && text !== emitted.current) {
+      emitted.current = text;
+      onChange(text);
+    }
+  };
+
+  // The parent replaced the text itself (e.g. items reordered): show the new one
+  useEffect(() => {
+    if (outside === undefined || outside === emitted.current) return;
+    emitted.current = outside;
+    setValue(outside);
+    if (!source && ref.current) ref.current.innerHTML = textToHtml(outside);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [outside]);
   const [active, setActive] = useState({ bold: false, block: "" });
 
   // Fill the editor once, and again when coming back from "Texte brut"
@@ -144,7 +169,7 @@ export function RichTextEditor({
   }, []);
 
   const sync = () => {
-    if (ref.current) setValue(htmlToText(ref.current));
+    if (ref.current) update(htmlToText(ref.current));
   };
   const run = (command: string, arg?: string) => {
     ref.current?.focus();
@@ -171,7 +196,7 @@ export function RichTextEditor({
 
   return (
     <div className="overflow-hidden rounded-lg border border-neutral-300 bg-white focus-within:border-black">
-      <input type="hidden" name={name} value={value} />
+      {name && <input type="hidden" name={name} value={value} />}
       <div className="flex flex-wrap items-center gap-1 border-b border-neutral-200 bg-neutral-50 px-2 py-1.5">
         {!source &&
           buttons.map((b) => (
@@ -205,7 +230,7 @@ export function RichTextEditor({
           rows={rows}
           dir={dir}
           value={value}
-          onChange={(e) => setValue(e.target.value)}
+          onChange={(e) => update(e.target.value)}
         />
       ) : (
         <div

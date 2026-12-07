@@ -395,6 +395,45 @@ a.tile:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgba(9
 .faq-answer { margin-top: 12px; max-width: 760px; }
 .product-faq h1 { font-size: clamp(30px, 4vw, 50px); font-weight: 800; margin: 10px 0 26px; }
 
+/* Tables (table block) */
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); }
+.content-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.content-table th, .content-table td { padding: 12px 16px; text-align: start; vertical-align: top; border-bottom: 1px solid var(--line); }
+.content-table th { background: var(--ink); color: #fff; font-weight: 700; white-space: nowrap; }
+.content-table tbody tr:nth-child(even) { background: var(--paper); }
+.content-table tbody tr:last-child td { border-bottom: 0; }
+.content-table td { color: var(--ink-soft); }
+.content-table a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.table-note { margin-top: 10px; font-size: 13px; color: var(--ink-soft); }
+
+/* Free HTML (HTML block): readable defaults for common tags */
+.html-block { color: var(--ink-soft); line-height: 1.7; overflow-wrap: anywhere; }
+.html-block > * + * { margin-top: 1em; }
+.html-block h1, .html-block h2, .html-block h3, .html-block h4 { color: var(--ink); font-weight: 800; line-height: 1.15; }
+.html-block h1, .html-block h2 { font-size: clamp(24px, 3vw, 34px); }
+.html-block h3 { font-size: 21px; }
+.html-block ul { list-style: disc; padding-inline-start: 1.5em; }
+.html-block ol { list-style: decimal; padding-inline-start: 1.5em; }
+.html-block a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.html-block strong, .html-block b { color: var(--ink); }
+.html-block img, .html-block video { max-width: 100%; height: auto; border-radius: var(--radius-sm); }
+.html-block iframe { width: 100%; max-width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: var(--radius-sm); }
+.html-block blockquote { border-inline-start: 3px solid var(--accent); padding-inline-start: 16px; color: var(--ink); }
+.html-block table { width: 100%; border-collapse: collapse; }
+.html-block th, .html-block td { border: 1px solid var(--line); padding: 8px 12px; text-align: start; }
+.html-block hr { border: 0; border-top: 1px solid var(--line); }
+
+/* Blocks inside a blog article */
+.article-blocks { margin-top: 8px; }
+.article-block { padding-block: 22px; }
+.article-block.block-text { max-width: none; }
+.article .article-block h2, .article .article-block .block-heading { font-size: clamp(24px, 3vw, 34px); line-height: 1.1; font-weight: 800; margin-bottom: 18px; }
+.article .article-block.product-faq h2 { margin: 0 0 18px; }
+.article-block .rich-text { font-size: 18px; }
+.article .article-block.split { gap: 24px; }
+.article .article-block .tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.article .cta-band h2 { font-size: clamp(22px, 2.8vw, 32px); margin: 0; }
+
 /* Atelier block (home): story card + compact product rail */
 .atelier-layout { display: grid; gap: 18px; }
 .format-story { position: relative; min-height: 420px; border-radius: var(--radius); overflow: hidden; background: var(--ink); color: #fff; display: flex; align-items: flex-end; }

@@ -11,7 +11,8 @@ const csp = [
   "media-src 'self' https:",
   "font-src 'self' data:",
   "connect-src 'self'",
-  "frame-src 'none'",
+  // Videos and maps embedded in an "HTML" block (same list as EMBED_HOSTS in src/lib/sanitize.ts)
+  "frame-src https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.google.com https://maps.google.com",
   "frame-ancestors 'none'",
   "object-src 'none'",
   "base-uri 'self'",

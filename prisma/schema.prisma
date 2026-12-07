@@ -160,6 +160,7 @@ model BlogPost {
   excerptAr       String?
   contentFr       String
   contentAr       String
+  blocks          Json          @default("[]") // extra blocks shown after the text (CTA, FAQ, table, HTML…)
   coverImage      String?
   status          PostStatus    @default(DRAFT)
   publishedAt     DateTime?

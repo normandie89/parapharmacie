@@ -3,6 +3,8 @@
 import { useRef, useState, type ReactNode } from "react";
 import {
   BLOCK_LABELS,
+  TABLE_MAX_COLS,
+  TABLE_MAX_ROWS,
   emptyBlock,
   emptyCard,
   emptyFaq,
@@ -10,8 +12,11 @@ import {
   type BlockType,
   type CardItem,
   type FaqItem,
+  type TableBlock,
 } from "@/lib/page-blocks";
+import { previewHtml } from "@/app/admin/(panel)/pages/html-preview";
 import { Icon } from "./icons";
+import { RichTextEditor } from "./rich-text-editor";
 
 type Upload = (fd: FormData) => Promise<{ url?: string; error?: string }>;
 type Keyed = { key: number; block: Block };
@@ -20,15 +25,24 @@ type Patch = (changes: Partial<Block>) => void;
 let nextKey = 1;
 const keyed = (block: Block): Keyed => ({ key: nextKey++, block });
 
-/** Visual editor for the blocks of a page. The result is posted as JSON in the "blocks" field. */
+/** Visual editor for the blocks of a page or article. The result is posted as JSON in the "blocks" field. */
 export function BlockEditor({
   initial,
   collections,
   upload,
+  types = Object.keys(BLOCK_LABELS) as BlockType[],
+  heading = "Contenu de la page",
+  intro = "Empilez des blocs, réorganisez-les avec les flèches. Les textes se mettent en forme avec les boutons (titre, gras, liste, lien).",
+  empty = "La page est vide. Ajoutez un premier bloc ci-dessous.",
 }: {
   initial: Block[];
   collections: { slug: string; nameFr: string }[];
   upload: Upload;
+  /** Block types that can be added (default: all) */
+  types?: BlockType[];
+  heading?: string;
+  intro?: string;
+  empty?: string;
 }) {
   const [items, setItems] = useState<Keyed[]>(() => initial.map(keyed));
   const [open, setOpen] = useState<number | null>(null);
@@ -52,11 +66,8 @@ export function BlockEditor({
   return (
     <section className="card p-5">
       <input type="hidden" name="blocks" value={JSON.stringify(items.map((i) => i.block))} />
-      <h2 className="text-base font-semibold">Contenu de la page</h2>
-      <p className="mt-0.5 text-sm text-neutral-500">
-        Empilez des blocs, réorganisez-les avec les flèches. Dans les textes : une ligne vide = nouveau paragraphe,
-        « ## » = sous-titre, « - » = liste, [texte](/adresse) = lien, **texte** = gras.
-      </p>
+      <h2 className="text-base font-semibold">{heading}</h2>
+      <p className="mt-0.5 text-sm text-neutral-500">{intro}</p>
 
       <ol className="mt-4 space-y-3">
         {items.map((it, i) => {
@@ -98,14 +109,14 @@ export function BlockEditor({
       </ol>
       {items.length === 0 && (
         <p className="mt-4 rounded-lg border border-dashed border-neutral-300 px-4 py-8 text-center text-sm text-neutral-500">
-          La page est vide. Ajoutez un premier bloc ci-dessous.
+          {empty}
         </p>
       )}
 
       <div className="mt-5">
         <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-neutral-500">Ajouter un bloc</p>
         <div className="grid gap-2 sm:grid-cols-3">
-          {(Object.keys(BLOCK_LABELS) as BlockType[]).map((type) => (
+          {types.map((type) => (
             <button
               key={type}
               type="button"
@@ -174,6 +185,7 @@ function Bi<T extends Record<string, unknown>>({
   patch,
   area,
   rows,
+  rich,
 }: {
   label: string;
   field: string;
@@ -181,9 +193,24 @@ function Bi<T extends Record<string, unknown>>({
   patch: (c: Record<string, string>) => void;
   area?: boolean;
   rows?: number;
+  /** Text with formatting buttons (title, bold, list, link); French above Arabic */
+  rich?: boolean;
 }) {
   const fr = String(value[`${field}Fr`] ?? "");
   const ar = String(value[`${field}Ar`] ?? "");
+  if (rich)
+    return (
+      <div className="space-y-3">
+        <div>
+          <Label>{label} (FR)</Label>
+          <RichTextEditor value={fr} rows={rows} onChange={(v) => patch({ [`${field}Fr`]: v })} />
+        </div>
+        <div>
+          <Label>{label} (AR)</Label>
+          <RichTextEditor value={ar} rows={rows} dir="rtl" onChange={(v) => patch({ [`${field}Ar`]: v })} />
+        </div>
+      </div>
+    );
   const C = area ? Area : Input;
   return (
     <div className="grid gap-3 md:grid-cols-2">
@@ -289,7 +316,7 @@ function BlockFields({
       return (
         <>
           <Bi label="Titre" field="title" value={block} patch={p} />
-          <Bi label="Texte" field="body" value={block} patch={p} area rows={10} />
+          <Bi label="Texte" field="body" value={block} patch={p} rich rows={8} />
         </>
       );
     case "image":
@@ -306,7 +333,7 @@ function BlockFields({
           <ImageInput value={block.image} onChange={(image) => p({ image })} upload={upload} />
           <Toggle label="Image à droite" checked={block.imageRight} onChange={(imageRight) => p({ imageRight })} />
           <Bi label="Titre" field="title" value={block} patch={p} />
-          <Bi label="Texte" field="body" value={block} patch={p} area rows={8} />
+          <Bi label="Texte" field="body" value={block} patch={p} rich rows={6} />
           <Bi label="Texte du bouton" field="cta" value={block} patch={p} />
           <LinkInput value={block.ctaHref} onChange={(ctaHref) => p({ ctaHref })} />
         </>
@@ -383,7 +410,7 @@ function BlockFields({
             render={(item, set) => (
               <>
                 <Bi label="Question" field="q" value={item} patch={set} />
-                <Bi label="Réponse" field="a" value={item} patch={set} area rows={3} />
+                <Bi label="Réponse" field="a" value={item} patch={set} rich rows={3} />
               </>
             )}
           />
@@ -405,7 +432,209 @@ function BlockFields({
           <Bi label="Texte" field="text" value={block} patch={p} area rows={3} />
         </>
       );
+    case "table":
+      return (
+        <>
+          <Bi label="Titre" field="title" value={block} patch={p} />
+          <TableEditor block={block} patch={p} />
+          <Bi label="Note sous le tableau" field="note" value={block} patch={p} />
+        </>
+      );
+    case "html":
+      return <HtmlEditor block={block} patch={p} />;
   }
+}
+
+// ─────────── Table ───────────
+
+/** Spreadsheet-like grid. French and Arabic share the same rows and columns. */
+function TableEditor({ block, patch }: { block: TableBlock; patch: (c: Record<string, unknown>) => void }) {
+  const [lang, setLang] = useState<"Fr" | "Ar">("Fr");
+  const fr = block.rowsFr;
+  const cols = Math.max(1, ...fr.map((r) => r.length));
+  // Arabic grid always has the French size (missing cells = empty)
+  const ar = fr.map((r, i) => Array.from({ length: cols }, (_, j) => block.rowsAr[i]?.[j] ?? ""));
+  const frFull = fr.map((r) => Array.from({ length: cols }, (_, j) => r[j] ?? ""));
+  const grid = lang === "Fr" ? frFull : ar;
+
+  const save = (nextFr: string[][], nextAr: string[][]) => patch({ rowsFr: nextFr, rowsAr: nextAr });
+  const setCell = (i: number, j: number, v: string) => {
+    const edit = (g: string[][]) => g.map((r, x) => (x === i ? r.map((c, y) => (y === j ? v : c)) : r));
+    if (lang === "Fr") save(edit(frFull), ar);
+    else save(frFull, edit(ar));
+  };
+  const addRow = (at: number) => {
+    const ins = (g: string[][]) => [...g.slice(0, at), Array(cols).fill(""), ...g.slice(at)];
+    save(ins(frFull), ins(ar));
+  };
+  const removeRow = (i: number) => save(frFull.filter((_, x) => x !== i), ar.filter((_, x) => x !== i));
+  const moveRow = (i: number, dir: -1 | 1) => {
+    const to = i + dir;
+    if (to < 0 || to >= frFull.length) return;
+    const swap = (g: string[][]) => {
+      const c = [...g];
+      [c[i], c[to]] = [c[to], c[i]];
+      return c;
+    };
+    save(swap(frFull), swap(ar));
+  };
+  const addCol = () => save(frFull.map((r) => [...r, ""]), ar.map((r) => [...r, ""]));
+  const removeCol = (j: number) => save(frFull.map((r) => r.filter((_, y) => y !== j)), ar.map((r) => r.filter((_, y) => y !== j)));
+
+  return (
+    <div>
+      <div className="mb-2 flex flex-wrap items-center gap-3">
+        <Label>Tableau</Label>
+        <div className="flex overflow-hidden rounded-md border border-neutral-300 text-xs font-medium" role="tablist">
+          {(["Fr", "Ar"] as const).map((l) => (
+            <button
+              key={l}
+              type="button"
+              role="tab"
+              aria-selected={lang === l}
+              onClick={() => setLang(l)}
+              className={lang === l ? "bg-black px-3 py-1 text-white" : "bg-white px-3 py-1"}
+            >
+              {l === "Fr" ? "Français" : "Arabe"}
+            </button>
+          ))}
+        </div>
+        <Toggle label="Première ligne = titres des colonnes" checked={block.header} onChange={(header) => patch({ header })} />
+      </div>
+      {lang === "Ar" && <p className="mb-2 text-xs text-neutral-500">Une case arabe laissée vide affiche le texte français (pratique pour les chiffres).</p>}
+      <div className="overflow-x-auto rounded-lg border border-neutral-300">
+        <table className="w-full border-collapse text-sm" dir={lang === "Ar" ? "rtl" : undefined}>
+          <thead>
+            <tr className="bg-neutral-50">
+              {Array.from({ length: cols }, (_, j) => (
+                <th key={j} className="border-b border-neutral-300 px-1 py-1 text-xs font-normal text-neutral-500">
+                  <span className="inline-flex items-center gap-1">
+                    Col. {j + 1}
+                    {cols > 1 && (
+                      <button type="button" title="Supprimer la colonne" aria-label={`Supprimer la colonne ${j + 1}`} onClick={() => removeCol(j)} className="rounded px-1 hover:bg-neutral-200">
+                        ×
+                      </button>
+                    )}
+                  </span>
+                </th>
+              ))}
+              <th className="w-28 border-b border-neutral-300" />
+            </tr>
+          </thead>
+          <tbody>
+            {grid.map((row, i) => (
+              <tr key={i} className={block.header && i === 0 ? "bg-neutral-100" : undefined}>
+                {row.map((c, j) => (
+                  <td key={j} className="border-b border-e border-neutral-200 p-0">
+                    <input
+                      className={`w-full min-w-28 bg-transparent px-2 py-1.5 outline-none focus:bg-yellow-50 ${block.header && i === 0 ? "font-semibold" : ""}`}
+                      value={c}
+                      dir={lang === "Ar" ? "rtl" : undefined}
+                      placeholder={lang === "Ar" ? frFull[i][j] : ""}
+                      aria-label={`Ligne ${i + 1}, colonne ${j + 1}`}
+                      onChange={(e) => setCell(i, j, e.target.value)}
+                    />
+                  </td>
+                ))}
+                <td className="border-b border-neutral-200 px-1">
+                  <div className="flex justify-end gap-0.5">
+                    <MiniButton label="Monter la ligne" onClick={() => moveRow(i, -1)} disabled={i === 0}>↑</MiniButton>
+                    <MiniButton label="Descendre la ligne" onClick={() => moveRow(i, 1)} disabled={i === grid.length - 1}>↓</MiniButton>
+                    <MiniButton label="Insérer une ligne dessous" onClick={() => addRow(i + 1)} disabled={grid.length >= TABLE_MAX_ROWS}>+</MiniButton>
+                    <MiniButton label="Supprimer la ligne" onClick={() => removeRow(i)} disabled={grid.length <= 1}>×</MiniButton>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="mt-2 flex flex-wrap gap-2">
+        <button type="button" className="btn-secondary px-3 py-1.5 text-xs" disabled={grid.length >= TABLE_MAX_ROWS} onClick={() => addRow(grid.length)}>
+          <Icon name="plus" className="size-3.5" /> Ajouter une ligne
+        </button>
+        <button type="button" className="btn-secondary px-3 py-1.5 text-xs" disabled={cols >= TABLE_MAX_COLS} onClick={addCol}>
+          <Icon name="plus" className="size-3.5" /> Ajouter une colonne
+        </button>
+      </div>
+      <p className="mt-2 text-xs text-neutral-500">Dans une case : **texte** = gras, [texte](/adresse) = lien.</p>
+    </div>
+  );
+}
+
+function MiniButton({ label, onClick, disabled, children }: { label: string; onClick: () => void; disabled?: boolean; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      title={label}
+      aria-label={label}
+      disabled={disabled}
+      onClick={onClick}
+      className="flex size-6 items-center justify-center rounded border border-neutral-300 text-xs hover:border-black disabled:opacity-30"
+    >
+      {children}
+    </button>
+  );
+}
+
+// ─────────── HTML ───────────
+
+function HtmlEditor({ block, patch }: { block: Extract<Block, { type: "html" }>; patch: (c: Record<string, unknown>) => void }) {
+  const [preview, setPreview] = useState<{ lang: "Fr" | "Ar"; html: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const show = async (lang: "Fr" | "Ar") => {
+    setBusy(true);
+    try {
+      setPreview({ lang, html: await previewHtml(lang === "Fr" ? block.htmlFr : block.htmlAr || block.htmlFr) });
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <>
+      <p className="text-sm text-neutral-500">
+        Collez ou écrivez du code HTML. Pour la sécurité du site, les scripts et les formulaires sont retirés ; les vidéos
+        YouTube / Vimeo et les cartes Google Maps (balise iframe) sont acceptées. Arabe vide = le code français est utilisé.
+      </p>
+      {(["Fr", "Ar"] as const).map((l) => (
+        <label key={l} className="block">
+          <Label>Code HTML ({l === "Fr" ? "FR" : "AR"})</Label>
+          <textarea
+            className="input font-mono text-xs"
+            rows={10}
+            spellCheck={false}
+            dir="ltr"
+            value={l === "Fr" ? block.htmlFr : block.htmlAr}
+            onChange={(e) => patch({ [`html${l}`]: e.target.value })}
+            placeholder={'<div class="encadre">\n  <p>Votre texte…</p>\n</div>'}
+          />
+        </label>
+      ))}
+      <div className="flex flex-wrap gap-2">
+        <button type="button" className="btn-secondary px-3 py-1.5 text-xs" disabled={busy} onClick={() => show("Fr")}>
+          Aperçu (FR)
+        </button>
+        <button type="button" className="btn-secondary px-3 py-1.5 text-xs" disabled={busy} onClick={() => show("Ar")}>
+          Aperçu (AR)
+        </button>
+        {preview && (
+          <button type="button" className="text-xs underline" onClick={() => setPreview(null)}>
+            Fermer l&apos;aperçu
+          </button>
+        )}
+      </div>
+      {preview && (
+        <div className="rounded-lg border border-dashed border-neutral-400 p-4">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-neutral-500">Aperçu ({preview.lang === "Fr" ? "FR" : "AR"}), tel qu&apos;affiché sur le site</p>
+          {preview.html.trim() ? (
+            <div className="html-block" dir={preview.lang === "Ar" ? "rtl" : undefined} dangerouslySetInnerHTML={{ __html: preview.html }} />
+          ) : (
+            <p className="text-sm text-neutral-500">Rien à afficher.</p>
+          )}
+        </div>
+      )}
+    </>
+  );
 }
 
 function ItemsEditor<T extends Record<string, unknown>>({

@@ -2,6 +2,9 @@
 // A page is an ordered list of these blocks, stored as JSON in Page.blocks.
 import { z } from "zod";
 
+export const TABLE_MAX_ROWS = 60;
+export const TABLE_MAX_COLS = 8;
+
 const s = z.string().max(20_000).catch("");
 const img = z.string().max(500).catch("");
 
@@ -37,14 +40,26 @@ const ctaBlock = z.object({
   labelFr: s, labelAr: s, href: s,
 });
 const contactBlock = z.object({ type: z.literal("contact"), titleFr: s, titleAr: s, textFr: s, textAr: s });
+// Raw HTML, cleaned on display (see lib/sanitize.ts): no scripts, only YouTube / Vimeo / Google Maps frames
+const htmlBlock = z.object({ type: z.literal("html"), htmlFr: z.string().max(100_000).catch(""), htmlAr: z.string().max(100_000).catch("") });
+const cell = z.string().max(2_000).catch("");
+const rows = z.array(z.array(cell).max(TABLE_MAX_COLS)).max(TABLE_MAX_ROWS).catch([]);
+const tableBlock = z.object({
+  type: z.literal("table"),
+  titleFr: s, titleAr: s,
+  header: z.boolean().catch(true), // first row = column titles
+  rowsFr: rows, rowsAr: rows, // same size; an empty Arabic cell shows the French one
+  noteFr: s, noteAr: s,
+});
 
 export const blockSchema = z.discriminatedUnion("type", [
-  heroBlock, textBlock, imageBlock, imageTextBlock, cardsBlock, productsBlock, faqBlock, ctaBlock, contactBlock,
+  heroBlock, textBlock, imageBlock, imageTextBlock, cardsBlock, productsBlock, faqBlock, ctaBlock, contactBlock, htmlBlock, tableBlock,
 ]);
 export type Block = z.infer<typeof blockSchema>;
 export type BlockType = Block["type"];
 export type CardItem = z.infer<typeof cardItem>;
 export type FaqItem = z.infer<typeof faqItem>;
+export type TableBlock = z.infer<typeof tableBlock>;
 
 /** Parses stored JSON, silently dropping blocks that are invalid. */
 export function parseBlocks(value: unknown): Block[] {
@@ -65,7 +80,12 @@ export const BLOCK_LABELS: Record<BlockType, { label: string; help: string }> = 
   faq: { label: "FAQ", help: "Questions / réponses dépliables." },
   cta: { label: "Appel à l'action", help: "Bandeau avec un titre et un bouton." },
   contact: { label: "Formulaire de contact", help: "Le formulaire de contact du site." },
+  table: { label: "Tableau", help: "Lignes et colonnes, ex. comparatif ou tailles." },
+  html: { label: "Bloc HTML", help: "Code HTML libre (vidéo YouTube, encadré…)." },
 };
+
+/** Blocks available inside a blog article (shown after the main text). */
+export const ARTICLE_BLOCKS: BlockType[] = ["text", "cta", "faq", "table", "html", "image", "imageText", "products", "cards"];
 
 export function emptyBlock(type: BlockType): Block {
   const t = { titleFr: "", titleAr: "" };
@@ -79,6 +99,11 @@ export function emptyBlock(type: BlockType): Block {
     case "faq": return { type, ...t, items: [emptyFaq()] };
     case "cta": return { type, ...t, textFr: "", textAr: "", labelFr: "", labelAr: "", href: "" };
     case "contact": return { type, ...t, textFr: "", textAr: "" };
+    case "html": return { type, htmlFr: "", htmlAr: "" };
+    case "table": {
+      const grid = () => [["", "", ""], ["", "", ""], ["", "", ""]];
+      return { type, ...t, header: true, rowsFr: grid(), rowsAr: grid(), noteFr: "", noteAr: "" };
+    }
   }
 }
 export const emptyCard = (): CardItem => ({ image: "", titleFr: "", titleAr: "", textFr: "", textAr: "", href: "" });

@@ -3,6 +3,7 @@ import { can, requireAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { ROLE } from "@/lib/labels";
 import { logout } from "@/app/admin/login/actions";
+import { LogoMark } from "@/components/store/logo-mark";
 import { SidebarNav, type NavGroup } from "./sidebar-nav";
 
 export async function Sidebar() {
@@ -65,8 +66,11 @@ export async function Sidebar() {
   return (
     <div className="flex h-full flex-col">
       <Link href="/admin" className="mb-6 flex items-center gap-2 px-3">
-        <span className="flex size-8 items-center justify-center rounded-lg bg-black font-bold text-white">+</span>
-        <span className="font-semibold text-slate-900">Back-office</span>
+        <LogoMark className="size-9 shrink-0" />
+        <span className="leading-tight">
+          <span className="block text-sm font-extrabold tracking-wide text-slate-900">PARA</span>
+          <span className="block text-xs text-slate-500">Back-office</span>
+        </span>
       </Link>
       <div className="flex-1 overflow-y-auto">
         <SidebarNav groups={groups} />

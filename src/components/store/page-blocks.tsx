@@ -4,9 +4,23 @@ import { pick, type Block } from "@/lib/page-blocks";
 import { getBlockProducts } from "@/lib/store";
 import { ProductRail } from "./product-card";
 import { ContactForm } from "./contact-form";
-import { RichText, SmartLink } from "./rich-text";
+import { cleanHtml } from "@/lib/sanitize";
+import { Inline, RichText, SmartLink } from "./rich-text";
 
-type Ctx = { locale: Locale; t: Dictionary };
+/** article = the block sits inside a blog article (narrow column, no page margins) */
+type Ctx = { locale: Locale; t: Dictionary; article?: boolean };
+
+/** Renders the extra blocks of a blog article, after its main text. */
+export function ArticleBlocks({ blocks, locale, t }: Omit<Ctx, "article"> & { blocks: Block[] }) {
+  if (blocks.length === 0) return null;
+  return (
+    <div className="article-blocks">
+      {blocks.map((b, i) => (
+        <BlockView key={i} block={b} locale={locale} t={t} first={false} article />
+      ))}
+    </div>
+  );
+}
 
 /** Renders the blocks of a page created with the page builder. */
 export function PageBlocks({ blocks, locale, t, title }: Ctx & { blocks: Block[]; title: string }) {
@@ -40,9 +54,11 @@ function Img({ src, alt = "" }: { src: string; alt?: string }) {
   return <img src={src} alt={alt} loading="lazy" />;
 }
 
-async function BlockView({ block: b, locale, t, first }: Ctx & { block: Block; first: boolean }) {
+async function BlockView({ block: b, locale, t, first, article }: Ctx & { block: Block; first: boolean }) {
   const L = (field: string) => pick(b as Record<string, unknown>, field, locale);
   const H = first ? "h1" : "h2";
+  // In an article the column already has its margins
+  const box = (page: string) => (article ? `article-block ${page.replace(/\bwrap\b ?/, "")}` : page);
   switch (b.type) {
     case "hero":
       return (
@@ -58,21 +74,21 @@ async function BlockView({ block: b, locale, t, first }: Ctx & { block: Block; f
       );
     case "text":
       return (
-        <section className="wrap block-text">
+        <section className={box("wrap block-text")}>
           {L("title") && <H>{L("title")}</H>}
           <RichText text={L("body")} locale={locale} />
         </section>
       );
     case "image":
       return b.image ? (
-        <figure className={b.wide ? "block-image wide" : "block-image wrap"}>
+        <figure className={article ? "article-block block-image" : b.wide ? "block-image wide" : "block-image wrap"}>
           <Img src={b.image} alt={L("caption")} />
-          {L("caption") && <figcaption className="media-caption wrap">{L("caption")}</figcaption>}
+          {L("caption") && <figcaption className={article ? "media-caption" : "media-caption wrap"}>{L("caption")}</figcaption>}
         </figure>
       ) : null;
     case "imageText":
       return (
-        <section className={`wrap split${b.imageRight ? " reverse" : ""}`}>
+        <section className={box(`wrap split${b.imageRight ? " reverse" : ""}`)}>
           <div className="split-media">{b.image ? <Img src={b.image} alt={L("title")} /> : <div className="editorial-placeholder" />}</div>
           <div className="split-copy">
             {L("title") && <H>{L("title")}</H>}
@@ -83,7 +99,7 @@ async function BlockView({ block: b, locale, t, first }: Ctx & { block: Block; f
       );
     case "cards":
       return (
-        <section className="wrap block-section">
+        <section className={box("wrap block-section")}>
           {L("title") && <H className="block-heading">{L("title")}</H>}
           <div className="tile-grid">
             {b.items.map((item, i) => {
@@ -108,7 +124,7 @@ async function BlockView({ block: b, locale, t, first }: Ctx & { block: Block; f
       const products = await getBlockProducts(b.source, value, b.limit);
       if (products.length === 0) return null;
       return (
-        <section className="wrap block-section">
+        <section className={box("wrap block-section")}>
           {L("title") && <H className="block-heading">{L("title")}</H>}
           <ProductRail products={products} locale={locale} t={t} />
         </section>
@@ -116,7 +132,7 @@ async function BlockView({ block: b, locale, t, first }: Ctx & { block: Block; f
     }
     case "faq":
       return (
-        <section className="wrap product-faq block-section">
+        <section className={box("wrap product-faq block-section")}>
           {L("title") && <H>{L("title")}</H>}
           <div className="product-faq-list">
             {b.items.map((f, i) => (
@@ -130,7 +146,7 @@ async function BlockView({ block: b, locale, t, first }: Ctx & { block: Block; f
       );
     case "cta":
       return (
-        <section className="wrap block-section">
+        <section className={box("wrap block-section")}>
           <div className="cta-band">
             <div>
               {L("title") && <H>{L("title")}</H>}
@@ -140,6 +156,37 @@ async function BlockView({ block: b, locale, t, first }: Ctx & { block: Block; f
           </div>
         </section>
       );
+    case "html": {
+      const html = cleanHtml(L("html"));
+      return html.trim() ? <div className={box("wrap block-section html-block")} dangerouslySetInnerHTML={{ __html: html }} /> : null;
+    }
+    case "table": {
+      const ar = locale === "ar";
+      const rows = b.rowsFr.map((r, i) => r.map((c, j) => (ar && b.rowsAr[i]?.[j]?.trim()) || c));
+      if (!rows.some((r) => r.some((c) => c.trim()))) return null;
+      const head = b.header ? rows[0] : null;
+      const body = b.header ? rows.slice(1) : rows;
+      return (
+        <section className={box("wrap block-section")}>
+          {L("title") && <H className="block-heading">{L("title")}</H>}
+          <div className="table-scroll">
+            <table className="content-table">
+              {head && (
+                <thead>
+                  <tr>{head.map((c, j) => <th key={j} scope="col"><Inline text={c} locale={locale} /></th>)}</tr>
+                </thead>
+              )}
+              <tbody>
+                {body.map((r, i) => (
+                  <tr key={i}>{r.map((c, j) => <td key={j}><Inline text={c} locale={locale} /></td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {L("note") && <p className="table-note">{L("note")}</p>}
+        </section>
+      );
+    }
     case "contact":
       return (
         <section className="advice-studio section">

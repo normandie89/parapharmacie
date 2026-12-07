@@ -11,6 +11,7 @@ import { imageFromForm, UploadError } from "@/lib/storage";
 import { slugify } from "@/lib/utils";
 import { TAGS } from "@/lib/cache-tags";
 import type { ActionState } from "@/components/admin/action-form";
+import { ARTICLE_BLOCKS, blockSchema } from "@/lib/page-blocks";
 
 export async function savePost(_prev: ActionState, fd: FormData): Promise<ActionState> {
   const admin = await requireAdmin("blog");
@@ -21,6 +22,16 @@ export async function savePost(_prev: ActionState, fd: FormData): Promise<Action
   const contentAr = str(fd, "contentAr");
   if (!titleFr || !titleAr) return { error: "Le titre (FR et AR) est obligatoire." };
   if (!contentFr || !contentAr) return { error: "Le contenu (FR et AR) est obligatoire." };
+
+  let rawBlocks: unknown;
+  try {
+    rawBlocks = JSON.parse(str(fd, "blocks") || "[]");
+  } catch {
+    return { error: "Éléments de l'article illisibles, rechargez la page." };
+  }
+  const parsedBlocks = blockSchema.array().max(100).safeParse(rawBlocks);
+  if (!parsedBlocks.success) return { error: "Un élément de l'article est invalide." };
+  const blocks = parsedBlocks.data.filter((b) => ARTICLE_BLOCKS.includes(b.type));
 
   const status = str(fd, "status") as PostStatus;
   if (!Object.values(PostStatus).includes(status)) return { error: "Statut invalide." };
@@ -51,6 +62,7 @@ export async function savePost(_prev: ActionState, fd: FormData): Promise<Action
     excerptAr: optStr(fd, "excerptAr"),
     contentFr,
     contentAr,
+    blocks,
     coverImage,
     status,
     publishedAt,

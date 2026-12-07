@@ -8,6 +8,8 @@ import { href } from "@/lib/routes";
 import { formatDate, localized } from "@/lib/utils";
 import { RichText } from "@/components/store/rich-text";
 import { ProductRail } from "@/components/store/product-card";
+import { ArticleBlocks } from "@/components/store/page-blocks";
+import { parseBlocks } from "@/lib/page-blocks";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug]">): Promise<Metadata> {
   const { slug } = await params;
@@ -48,6 +50,7 @@ async function Post({ params }: Pick<PageProps<"/[lang]/blog/[slug]">, "params">
           <img src={post.coverImage} alt="" className="cover" />
         )}
         <RichText text={localized(post, "content", locale)} locale={locale} className="mt-10 text-lg" />
+        <ArticleBlocks blocks={parseBlocks(post.blocks)} locale={locale} t={t} />
       </article>
       {post.products.length > 0 && (
         <section className="section wrap">
