@@ -5,11 +5,13 @@ import { href } from "@/lib/routes";
 
 /**
  * Renders plain text typed in the admin panel:
- *   "## Title"        -> heading
+ *   "## Title" / "### Title" / "#### Title" -> h2 / h3 / h4
  *   "- item"          -> bullet list
+ *   "1. item"         -> numbered list
+ *   "> text"          -> quote
  *   blank line        -> new paragraph
  *   [text](/address)  -> link (site address, https://, mailto: or tel:)
- *   **text**          -> bold
+ *   **text** / *text* -> bold / italic
  * No HTML is interpreted, so content can never inject scripts.
  */
 export function RichText({ text, className, locale = "fr" }: { text: string; className?: string; locale?: Locale }) {
@@ -27,11 +29,28 @@ export function RichText({ text, className, locale = "fr" }: { text: string; cla
           ))}
         </ul>,
       );
-    } else if (/^#{2,3}\s+/.test(lines[0])) {
+    } else if (lines.every((l) => /^\s*\d+[.)]\s+/.test(l))) {
       out.push(
-        <h2 key={`${i}h`} className="pt-2 text-xl font-semibold">
-          {md(lines[0].replace(/^#{2,3}\s+/, ""))}
-        </h2>,
+        <ol key={i} className="list-decimal space-y-1 ps-6">
+          {lines.map((l, j) => (
+            <li key={j}>{md(l.replace(/^\s*\d+[.)]\s+/, ""))}</li>
+          ))}
+        </ol>,
+      );
+    } else if (lines.every((l) => /^\s*>/.test(l))) {
+      out.push(
+        <blockquote key={i} className="whitespace-pre-line">
+          {md(lines.map((l) => l.replace(/^\s*>\s?/, "")).join("\n"))}
+        </blockquote>,
+      );
+    } else if (/^#{2,4}\s+/.test(lines[0])) {
+      const level = Math.min(4, lines[0].match(/^#+/)![0].length);
+      const H = `h${level}` as "h2" | "h3" | "h4";
+      const size = level === 2 ? "pt-2 text-xl font-semibold" : level === 3 ? "pt-1 text-lg font-semibold" : "text-base font-semibold";
+      out.push(
+        <H key={`${i}h`} className={size}>
+          {md(lines[0].replace(/^#{2,4}\s+/, ""))}
+        </H>,
       );
       if (lines.length > 1) out.push(<p key={`${i}p`} className="whitespace-pre-line">{md(lines.slice(1).join("\n"))}</p>);
     } else {
@@ -64,7 +83,7 @@ export function SmartLink({ url, locale, className, children }: { url: string; l
 
 export function Inline({ text, locale = "fr" }: { text: string; locale?: Locale }) {
   const parts: ReactNode[] = [];
-  const re = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g;
+  const re = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|\*([^*\s](?:[^*]*[^*\s])?)\*/g;
   let last = 0;
   let m: RegExpExecArray | null;
   while ((m = re.exec(text))) {
@@ -75,8 +94,10 @@ export function Inline({ text, locale = "fr" }: { text: string; locale?: Locale 
           {m[1]}
         </SmartLink>,
       );
-    } else {
+    } else if (m[3]) {
       parts.push(<strong key={m.index}>{m[3]}</strong>);
+    } else {
+      parts.push(<em key={m.index}>{m[4]}</em>);
     }
     last = m.index + m[0].length;
   }

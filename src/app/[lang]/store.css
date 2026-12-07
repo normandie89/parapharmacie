@@ -334,6 +334,9 @@ a.demo-bar:hover span { opacity: 1; text-decoration: underline; }
 .post-card h3 { font-size: 20px; font-weight: 700; line-height: 1.25; }
 .article h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.02; font-weight: 800; }
 .article .cover { border-radius: var(--radius); width: 100%; margin-top: 30px; }
+.article .rich-text h2 { font-size: clamp(26px, 3vw, 36px); line-height: 1.12; font-weight: 800; padding-top: 18px; }
+.article .rich-text h3 { font-size: clamp(21px, 2.3vw, 26px); line-height: 1.2; font-weight: 750; padding-top: 10px; }
+.article .rich-text h4 { font-size: 19px; font-weight: 700; padding-top: 4px; }
 
 /* Footer */
 .footer-v5 { background: var(--ink); color: rgba(255,255,255,.78); margin-top: 0; }
@@ -366,7 +369,8 @@ a.demo-bar:hover span { opacity: 1; text-decoration: underline; }
 .block-text { max-width: 860px; padding-block: clamp(32px, 5vw, 64px); }
 .block-text h1, .block-text h2, .split-copy h1, .split-copy h2 { font-size: clamp(28px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; margin-bottom: 20px; }
 .rich-text { color: var(--ink-soft); }
-.rich-text h2 { color: var(--ink); }
+.rich-text h2, .rich-text h3, .rich-text h4 { color: var(--ink); }
+.rich-text blockquote { border-inline-start: 3px solid var(--accent); padding: 4px 0; padding-inline-start: 16px; color: var(--ink); font-style: italic; }
 .rich-text a { color: var(--ink); }
 .block-section { padding-block: clamp(32px, 5vw, 64px); }
 .block-heading { font-size: clamp(28px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; margin-bottom: 24px; }

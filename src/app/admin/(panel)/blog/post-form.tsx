@@ -8,7 +8,7 @@ import { ARTICLE_BLOCKS, parseBlocks } from "@/lib/page-blocks";
 import { uploadPageImage } from "../pages/actions";
 import { savePost } from "./actions";
 
-const FORMAT_HINT = "Sélectionnez du texte puis utilisez les boutons pour le mettre en forme (titre, gras, liste, lien).";
+const FORMAT_HINT = "Placez le curseur sur une ligne puis choisissez H2, H3 ou H4 pour en faire un titre. Sélectionnez du texte pour le mettre en gras, en italique ou en lien.";
 
 function toDateInput(d: Date | null | undefined) {
   return d ? new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16) : "";
