@@ -2,6 +2,7 @@
 
 import { revalidatePath, updateTag } from "next/cache";
 import { db } from "@/lib/db";
+import { audit } from "@/lib/audit";
 import { requireAdmin } from "@/lib/auth";
 import { SETTING_KEYS } from "@/lib/seo";
 import { TAGS } from "@/lib/cache-tags";
@@ -15,7 +16,7 @@ async function setSetting(key: string, value: string | null) {
 const raw = (fd: FormData, key: string) => String(fd.get(key) ?? "").replace(/\r\n/g, "\n");
 
 export async function saveRobots(_prev: ActionState, fd: FormData): Promise<ActionState> {
-  await requireAdmin("seo");
+  const admin = await requireAdmin("seo");
   if (fd.get("reset") === "1") {
     await setSetting(SETTING_KEYS.robots, null);
   } else {
@@ -25,11 +26,12 @@ export async function saveRobots(_prev: ActionState, fd: FormData): Promise<Acti
   }
   updateTag(TAGS.settings);
   revalidatePath("/admin/seo");
+  await audit(admin, fd.get("reset") === "1" ? "robots.txt réinitialisé" : "robots.txt modifié", "/admin/seo");
   return { success: fd.get("reset") === "1" ? "robots.txt réinitialisé." : "robots.txt enregistré." };
 }
 
 export async function saveSitemap(_prev: ActionState, fd: FormData): Promise<ActionState> {
-  await requireAdmin("seo");
+  const admin = await requireAdmin("seo");
   const mode = fd.get("mode") === "custom" ? "custom" : "auto";
   const custom = raw(fd, "custom").trim();
   const extra = raw(fd, "extra");
@@ -48,5 +50,6 @@ export async function saveSitemap(_prev: ActionState, fd: FormData): Promise<Act
   await setSetting(SETTING_KEYS.sitemapExtra, extra.trim() || null);
   updateTag(TAGS.settings);
   revalidatePath("/admin/seo");
+  await audit(admin, "Sitemap modifié", "/admin/seo");
   return { success: "Sitemap enregistré." };
 }

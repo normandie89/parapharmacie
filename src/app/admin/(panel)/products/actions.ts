@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { updateTag } from "next/cache";
 import { ProductStatus } from "@prisma/client";
 import { db } from "@/lib/db";
+import { audit } from "@/lib/audit";
 import { requireAdmin } from "@/lib/auth";
 import { bool, int, isUniqueError, optStr, price, str } from "@/lib/form";
 import { hasFile, saveImage, UploadError } from "@/lib/storage";
@@ -14,7 +15,7 @@ import { TAGS } from "@/lib/cache-tags";
 import type { ActionState } from "@/components/admin/action-form";
 
 export async function saveProduct(_prev: ActionState, fd: FormData): Promise<ActionState> {
-  await requireAdmin("catalog");
+  const admin = await requireAdmin("catalog");
   const id = str(fd, "id") || null;
 
   const nameFr = str(fd, "nameFr");
@@ -117,12 +118,14 @@ export async function saveProduct(_prev: ActionState, fd: FormData): Promise<Act
   await recordSlugChange(oldSlug, slug);
   updateTag(TAGS.products);
   updateTag(TAGS.collections);
+  await audit(admin, `Produit ${id ? "modifié" : "créé"} : ${nameFr}`, `/admin/products/${productId}`);
   redirect(`/admin/products/${productId}?saved=1`);
 }
 
 export async function deleteProduct(fd: FormData) {
-  await requireAdmin("catalog");
+  const admin = await requireAdmin("catalog");
   const id = str(fd, "id");
+  const name = (await db.product.findUnique({ where: { id }, select: { nameFr: true } }))?.nameFr ?? id;
   const used = await db.orderItem.count({ where: { productId: id } });
   if (used > 0) {
     // Keep order history intact: archive instead of deleting
@@ -131,5 +134,6 @@ export async function deleteProduct(fd: FormData) {
     await db.product.delete({ where: { id } });
   }
   updateTag(TAGS.products);
+  await audit(admin, used > 0 ? `Produit archivé (déjà commandé) : ${name}` : `Produit supprimé : ${name}`);
   redirect("/admin/products");
 }

@@ -8,7 +8,7 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { getCollections, getFooterPages } from "@/lib/store";
 import { siteUrl } from "@/lib/seo";
 import { localized } from "@/lib/utils";
-import { site } from "@/config/site";
+import { getSiteSettings } from "@/lib/site-settings";
 import { CartProvider } from "@/components/store/cart";
 import { Footer, Header } from "@/components/store/header";
 import { Reveal } from "@/components/store/reveal";
@@ -42,6 +42,7 @@ export default async function StoreLayout({ children }: LayoutProps<"/[lang]">) 
   const t = getDictionary(locale);
   const footerPages = (await getFooterPages()).map((p) => ({ slug: p.slug, name: localized(p, "title", locale) }));
   const allCollections = await getCollections();
+  const site = await getSiteSettings();
   const collections = allCollections
     .filter((c) => !c.parentId)
     .map((c) => ({ slug: c.slug, name: localized(c, "name", locale) }));
@@ -63,7 +64,7 @@ export default async function StoreLayout({ children }: LayoutProps<"/[lang]">) 
         <CartProvider>
           <Header locale={locale} t={t} menu={menu} />
           <main id="main" className="flex-1">{children}</main>
-          <Footer locale={locale} t={t} collections={collections} pages={footerPages} />
+          <Footer locale={locale} t={t} collections={collections} pages={footerPages} shop={site} />
           <Suspense fallback={null}>
             <Reveal />
           </Suspense>

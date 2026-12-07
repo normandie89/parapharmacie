@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { SubmissionStatus } from "@prisma/client";
 import { db } from "@/lib/db";
+import { audit } from "@/lib/audit";
 import { requireAdmin } from "@/lib/auth";
 import { optStr, str } from "@/lib/form";
 import type { ActionState } from "@/components/admin/action-form";
@@ -19,7 +20,8 @@ export async function updateSubmission(_prev: ActionState, fd: FormData): Promis
 }
 
 export async function deleteSubmission(fd: FormData) {
-  await requireAdmin("submissions");
-  await db.formSubmission.delete({ where: { id: str(fd, "id") } });
+  const admin = await requireAdmin("submissions");
+  const m = await db.formSubmission.delete({ where: { id: str(fd, "id") } });
+  await audit(admin, `Message supprimé : ${m.name} (${m.phone})`);
   redirect("/admin/submissions");
 }

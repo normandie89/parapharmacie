@@ -23,6 +23,7 @@ export async function Sidebar() {
       items: [
         { href: "/admin/orders", label: "Commandes", icon: "orders", badge: newOrders },
         { href: "/admin/submissions", label: "Formulaires", icon: "inbox", badge: newSubmissions },
+        { href: "/admin/orders/blocked", label: "Numéros bloqués", icon: "block" },
       ],
     });
   if (can(role, "catalog"))
@@ -49,6 +50,10 @@ export async function Sidebar() {
     settings.push({ href: "/admin/seo", label: "SEO (sitemap & robots)", icon: "seo" });
   }
   if (can(role, "users")) settings.push({ href: "/admin/users", label: "Utilisateurs", icon: "users" });
+  if (can(role, "settings")) {
+    settings.push({ href: "/admin/settings", label: "Paramètres", icon: "settings" });
+    settings.push({ href: "/admin/activity", label: "Journal d'activité", icon: "history" });
+  }
   if (settings.length) groups.push({ title: "Paramètres", items: settings });
 
   return (

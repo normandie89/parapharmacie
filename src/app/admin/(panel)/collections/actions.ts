@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { updateTag } from "next/cache";
 import { db } from "@/lib/db";
+import { audit } from "@/lib/audit";
 import { requireAdmin } from "@/lib/auth";
 import { bool, int, isUniqueError, optStr, str } from "@/lib/form";
 import { imageFromForm, UploadError } from "@/lib/storage";
@@ -15,7 +16,7 @@ import { TAGS } from "@/lib/cache-tags";
 import type { ActionState } from "@/components/admin/action-form";
 
 export async function saveCollection(_prev: ActionState, fd: FormData): Promise<ActionState> {
-  await requireAdmin("catalog");
+  const admin = await requireAdmin("catalog");
   const id = str(fd, "id") || null;
   const nameFr = str(fd, "nameFr");
   const nameAr = str(fd, "nameAr");
@@ -71,12 +72,14 @@ export async function saveCollection(_prev: ActionState, fd: FormData): Promise<
   await recordSlugChange(current?.slug, slug);
   updateTag(TAGS.collections);
   updateTag(TAGS.products);
+  await audit(admin, `Collection ${id ? "modifiée" : "créée"} : ${nameFr}`, `/admin/collections/${collectionId}`);
   redirect(`/admin/collections/${collectionId}?saved=1`);
 }
 
 export async function deleteCollection(fd: FormData) {
-  await requireAdmin("catalog");
-  await db.collection.delete({ where: { id: str(fd, "id") } });
+  const admin = await requireAdmin("catalog");
+  const c = await db.collection.delete({ where: { id: str(fd, "id") } });
+  await audit(admin, `Collection supprimée : ${c.nameFr}`);
   updateTag(TAGS.collections);
   updateTag(TAGS.products);
   redirect("/admin/collections");

@@ -10,8 +10,14 @@ export type NavGroup = { title?: string; items: NavItem[] };
 
 export function SidebarNav({ groups }: { groups: NavGroup[] }) {
   const pathname = usePathname();
-  const isActive = (href: string) =>
+  const matches = (href: string) =>
     href === "/admin" ? pathname === "/admin" : pathname === href || pathname.startsWith(href + "/");
+  // Only the most specific link is active (/admin/orders/blocked is not also "Commandes")
+  const best = groups
+    .flatMap((g) => g.items.map((i) => i.href))
+    .filter(matches)
+    .sort((a, b) => b.length - a.length)[0];
+  const isActive = (href: string) => href === best;
 
   return (
     <nav className="space-y-5">

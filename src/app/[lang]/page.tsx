@@ -7,6 +7,7 @@ import { getBlockProducts, getBrands, getFeaturedProducts } from "@/lib/store";
 import { href } from "@/lib/routes";
 import { localized } from "@/lib/utils";
 import { site } from "@/config/site";
+import { getSiteSettings } from "@/lib/site-settings";
 import { homeContent } from "@/content/home";
 import { ProductRail } from "@/components/store/product-card";
 import { ContactForm } from "@/components/store/contact-form";
@@ -66,17 +67,18 @@ async function CollectionRail({
 export default async function HomePage() {
   const { locale, t } = await getI18n();
   const c = homeContent[locale];
-  const [featured, brands, atelierProducts] = await Promise.all([
+  const [featured, brands, atelierProducts, shop] = await Promise.all([
     getFeaturedProducts(10),
     getBrands(),
     getBlockProducts("collection", c.atelier.collection, 10),
+    getSiteSettings(),
   ]);
   const band = brands.length > 0 ? brands : c.brandsFallback.map((name) => ({ id: name, slug: "", name, logo: null as string | null }));
   const brandHref = (b: { slug: string; name: string }) =>
     b.slug ? `${href(locale, "/catalogue")}?brand=${b.slug}` : `${href(locale, "/catalogue")}?q=${encodeURIComponent(b.name)}`;
 
   const fill = (text: string) =>
-    text.replace("{phone}", `[${site.phone}](https://wa.me/${site.whatsapp})`).replace("{email}", `[${site.email}](mailto:${site.email})`);
+    text.replace("{phone}", `[${shop.phone}](https://wa.me/${shop.whatsapp})`).replace("{email}", `[${shop.email}](mailto:${shop.email})`);
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -85,7 +87,7 @@ export default async function HomePage() {
       name: f.q,
       acceptedAnswer: {
         "@type": "Answer",
-        text: f.a.replace("{phone}", site.phone).replace("{email}", site.email).replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"),
+        text: f.a.replace("{phone}", shop.phone).replace("{email}", shop.email).replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"),
       },
     })),
   };

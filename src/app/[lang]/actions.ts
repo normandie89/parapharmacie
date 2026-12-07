@@ -1,6 +1,7 @@
 "use server";
 
 import { updateTag } from "next/cache";
+import { after } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { TAGS } from "@/lib/cache-tags";
@@ -9,6 +10,7 @@ import fr from "@/i18n/dictionaries/fr";
 import ar from "@/i18n/dictionaries/ar";
 import { normalizeMoroccanPhone, toNumber } from "@/lib/utils";
 import { clientIp, hit, keyOf } from "@/lib/rate-limit";
+import { notifyNewOrder, notifyNewSubmission } from "@/lib/notify";
 
 export type StoreFormState =
   | { ok: true; orderNumber?: number }
@@ -77,6 +79,8 @@ export async function placeOrder(_prev: StoreFormState, fd: FormData): Promise<S
     return { ok: false, error: t.errors.cartEmpty };
   }
   if (await overLimit("order", phone!)) return { ok: false, error: t.errors.tooMany };
+  // Numbers blocked by the team after fake or refused orders
+  if (await db.blockedPhone.findUnique({ where: { phone: phone! } })) return { ok: false, error: t.errors.blocked };
 
   // Prices and stock always come from the database, never from the browser
   const products = await db.product.findMany({
@@ -124,6 +128,7 @@ export async function placeOrder(_prev: StoreFormState, fd: FormData): Promise<S
       });
     });
     updateTag(TAGS.products);
+    after(() => notifyNewOrder(order.id).catch((e) => console.error("Order alert failed:", e)));
     return { ok: true, orderNumber: order.number };
   } catch (e) {
     if (e instanceof Error && e.message === "OUT_OF_STOCK") {
@@ -157,6 +162,7 @@ export async function submitContact(_prev: StoreFormState, fd: FormData): Promis
   if (Object.keys(fieldErrors).length) return { ok: false, error: t.errors.generic, fieldErrors };
   if (await overLimit("contact", phone!)) return { ok: false, error: t.errors.tooMany };
 
-  await db.formSubmission.create({ data: { type, name, phone: phone!, email, message } });
+  const sub = await db.formSubmission.create({ data: { type, name, phone: phone!, email, message } });
+  after(() => notifyNewSubmission(sub.id).catch((e) => console.error("Message alert failed:", e)));
   return { ok: true };
 }

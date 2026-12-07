@@ -196,7 +196,10 @@ model Order {
   locale       String               @default("fr")
   status       OrderStatus          @default(NEW)
   subtotal     Decimal              @db.Decimal(10, 2)
-  total        Decimal              @db.Decimal(10, 2)
+  shippingFee  Decimal              @default(0) @db.Decimal(10, 2) // set by the team after the phone call
+  total        Decimal              @db.Decimal(10, 2) // subtotal + shippingFee
+  address      String? // delivery address, filled in by the team after the phone call
+  city         String?
   adminNotes   String?
   items        OrderItem[]
   history      OrderStatusHistory[]
@@ -234,6 +237,14 @@ model OrderStatusHistory {
   @@index([orderId])
 }
 
+/// Phone numbers that may not order on the website (fake or refused orders)
+model BlockedPhone {
+  phone     String   @id // normalised, as stored on orders
+  reason    String?
+  createdBy String?
+  createdAt DateTime @default(now())
+}
+
 // ─────────────────────────── Form submissions ───────────────────────────
 
 enum SubmissionType {
@@ -269,6 +280,19 @@ model Setting {
   key       String   @id
   value     String
   updatedAt DateTime @updatedAt
+}
+
+/// What the team did in the back-office (kept for one year)
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  userName  String
+  action    String // e.g. "Commande #12 : statut Confirmée"
+  link      String? // admin page of the item
+  ip        String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
 }
 
 // ─────────────────────────── Redirections (301 / 302) ───────────────────────────

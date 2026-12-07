@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 import { AdminRole } from "@prisma/client";
 import { db } from "@/lib/db";
+import { audit } from "@/lib/audit";
 import { MIN_PASSWORD, requireAdmin } from "@/lib/auth";
 import { bool, isUniqueError, str } from "@/lib/form";
 import type { ActionState } from "@/components/admin/action-form";
@@ -43,6 +44,11 @@ export async function saveUser(_prev: ActionState, fd: FormData): Promise<Action
     if (isUniqueError(e)) return { error: "Cet e-mail est déjà utilisé." };
     throw e;
   }
+  await audit(
+    me,
+    `Utilisateur ${id ? "modifié" : "créé"} : ${name} (${email})${password && id ? ", nouveau mot de passe" : ""}`,
+    "/admin/users",
+  );
   // Changing my own password logs me out too: sign in again with the new one
   if (id === me.id && password) redirect("/admin/login");
   redirect("/admin/users");
@@ -51,6 +57,9 @@ export async function saveUser(_prev: ActionState, fd: FormData): Promise<Action
 export async function deleteUser(fd: FormData) {
   const me = await requireAdmin("users");
   const id = str(fd, "id");
-  if (id !== me.id) await db.adminUser.delete({ where: { id } });
+  if (id !== me.id) {
+    const u = await db.adminUser.delete({ where: { id } });
+    await audit(me, `Utilisateur supprimé : ${u.name} (${u.email})`);
+  }
   redirect("/admin/users");
 }

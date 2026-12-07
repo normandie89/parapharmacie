@@ -9,9 +9,11 @@ import { Badge, PageHeader, Table, Td } from "@/components/admin/ui";
 import { SelectField, TextArea, TextField } from "@/components/admin/fields";
 import { ActionForm, ConfirmButton, SubmitButton } from "@/components/admin/action-form";
 import { PrintButton } from "@/components/admin/print-button";
-import { deleteOrder, updateOrderNotes, updateOrderStatus } from "../actions";
+import { blockPhone, deleteOrder, editOrder, unblockPhone, updateOrderNotes, updateOrderStatus } from "../actions";
 
 export const metadata: Metadata = { title: "Commande" };
+
+const EDITABLE = ["NEW", "CONFIRMED"];
 
 export default async function OrderPage({ params }: PageProps<"/admin/orders/[id]">) {
   const admin = await requireAdmin("orders");
@@ -25,6 +27,25 @@ export default async function OrderPage({ params }: PageProps<"/admin/orders/[id
   });
   if (!order) notFound();
 
+  // Same phone number: earlier orders and blocking (fake / refused orders)
+  const [byStatus, others, blocked, products] = await Promise.all([
+    db.order.groupBy({ by: ["status"], where: { phone: order.phone, id: { not: order.id } }, _count: true }),
+    db.order.findMany({
+      where: { phone: order.phone, id: { not: order.id } },
+      orderBy: { createdAt: "desc" },
+      take: 5,
+      select: { id: true, number: true, status: true, total: true, createdAt: true },
+    }),
+    db.blockedPhone.findUnique({ where: { phone: order.phone } }),
+    EDITABLE.includes(order.status)
+      ? db.product.findMany({ where: { status: { not: "ARCHIVED" } }, orderBy: { nameFr: "asc" }, select: { id: true, nameFr: true, stock: true } })
+      : [],
+  ]);
+  const previous = byStatus.reduce((n, g) => n + g._count, 0);
+  const failed = byStatus.filter((g) => g.status === "CANCELLED" || g.status === "RETURNED").reduce((n, g) => n + g._count, 0);
+  const delivered = byStatus.find((g) => g.status === "DELIVERED")?._count ?? 0;
+  const editable = EDITABLE.includes(order.status);
+
   const st = ORDER_STATUS[order.status];
   const waText = `Bonjour ${order.customerName}, nous vous contactons au sujet de votre commande n°${order.number}.`;
 
@@ -37,6 +58,10 @@ export default async function OrderPage({ params }: PageProps<"/admin/orders/[id
         actions={
           <>
             <Badge tone={st.tone}>{st.label}</Badge>
+            {blocked && <Badge tone="dark">Numéro bloqué</Badge>}
+            <a className="btn-secondary" href={`/admin/print/slips?ids=${order.id}`} target="_blank" rel="noreferrer">
+              <Icon name="print" /> Bordereau
+            </a>
             <PrintButton />
           </>
         }
@@ -54,6 +79,14 @@ export default async function OrderPage({ params }: PageProps<"/admin/orders/[id
               <div>
                 <dt className="text-slate-500">Téléphone</dt>
                 <dd className="font-medium">{order.phone}</dd>
+              </div>
+              <div>
+                <dt className="text-slate-500">Ville</dt>
+                <dd className="font-medium">{order.city || "—"}</dd>
+              </div>
+              <div>
+                <dt className="text-slate-500">Adresse de livraison</dt>
+                <dd className="whitespace-pre-line font-medium">{order.address || "À demander au client"}</dd>
               </div>
             </dl>
             {order.message && (
@@ -89,18 +122,112 @@ export default async function OrderPage({ params }: PageProps<"/admin/orders/[id
                   <Td className="font-medium">{formatPrice(item.lineTotal)}</Td>
                 </tr>
               ))}
+              <tr>
+                <Td className="text-slate-500">Sous-total</Td>
+                <Td />
+                <Td />
+                <Td>{formatPrice(order.subtotal)}</Td>
+              </tr>
+              <tr>
+                <Td className="text-slate-500">Livraison</Td>
+                <Td />
+                <Td />
+                <Td>{Number(order.shippingFee) > 0 ? formatPrice(order.shippingFee) : "—"}</Td>
+              </tr>
               <tr className="bg-slate-50">
-                <Td className="font-semibold">Total</Td>
+                <Td className="font-semibold">Total à encaisser</Td>
                 <Td />
                 <Td />
                 <Td className="font-semibold">{formatPrice(order.total)}</Td>
               </tr>
             </Table>
-            <p className="mt-2 text-xs text-slate-500">Frais de livraison à convenir avec le client lors de la confirmation.</p>
+          </section>
+
+          <section className="card p-5 print:hidden">
+            <h2 className="font-semibold">Modifier la commande</h2>
+            <p className="mt-1 text-sm text-slate-500">
+              {editable
+                ? "Après l'appel : adresse, frais de livraison et articles. Le stock est mis à jour automatiquement."
+                : "Les articles ne peuvent plus être modifiés une fois la commande expédiée, annulée ou retournée."}
+            </p>
+            <ActionForm action={editOrder} className="mt-4 space-y-4">
+              <input type="hidden" name="id" value={order.id} />
+              <div className="grid gap-3 sm:grid-cols-2">
+                <TextField label="Ville" name="city" defaultValue={order.city ?? ""} placeholder="ex : Casablanca" />
+                <TextField label="Frais de livraison (DH)" name="shippingFee" inputMode="decimal" defaultValue={Number(order.shippingFee) ? String(order.shippingFee) : ""} placeholder="0" />
+              </div>
+              <TextArea label="Adresse de livraison" name="address" rows={2} defaultValue={order.address ?? ""} />
+              {editable && (
+                <>
+                  <div className="space-y-2">
+                    <p className="text-sm font-medium text-slate-700">Quantités (0 pour retirer l&apos;article)</p>
+                    {order.items.map((item) => (
+                      <label key={item.id} className="flex items-center justify-between gap-3 text-sm">
+                        <span className="min-w-0 truncate">{item.productName}</span>
+                        <input type="number" name={`qty_${item.id}`} min={0} max={99} defaultValue={item.quantity} className="input w-20" />
+                      </label>
+                    ))}
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-[1fr_90px_130px]">
+                    <SelectField
+                      label="Ajouter un produit"
+                      name="addProduct"
+                      placeholder="—"
+                      options={products.map((p) => ({ value: p.id, label: `${p.nameFr} (stock ${p.stock})` }))}
+                    />
+                    <TextField label="Qté" name="addQty" type="number" min={1} max={99} defaultValue="1" />
+                    <TextField label="Prix unitaire" name="addPrice" inputMode="decimal" placeholder="prix du site" />
+                  </div>
+                </>
+              )}
+              <SubmitButton className="btn-primary">Enregistrer les modifications</SubmitButton>
+            </ActionForm>
           </section>
         </div>
 
         <div className="space-y-6 print:hidden">
+          <section className="card p-5">
+            <h2 className="mb-3 font-semibold">Ce numéro</h2>
+            {previous === 0 ? (
+              <p className="text-sm text-slate-500">Première commande avec ce numéro.</p>
+            ) : (
+              <>
+                <p className="text-sm">
+                  {previous} autre(s) commande(s) · {delivered} livrée(s) ·{" "}
+                  <span className={failed ? "font-semibold" : undefined}>{failed} annulée(s) ou retournée(s)</span>
+                </p>
+                <ul className="mt-2 space-y-1 text-sm">
+                  {others.map((o) => (
+                    <li key={o.id} className="flex items-center justify-between gap-2">
+                      <a href={`/admin/orders/${o.id}`} className="hover:underline">#{o.number} · {formatDate(o.createdAt)}</a>
+                      <Badge tone={ORDER_STATUS[o.status].tone}>{ORDER_STATUS[o.status].label}</Badge>
+                    </li>
+                  ))}
+                </ul>
+                <a href={`/admin/orders?q=${encodeURIComponent(order.phone)}`} className="mt-2 inline-block text-sm underline">Toutes ses commandes</a>
+              </>
+            )}
+            <div className="mt-4 border-t pt-4">
+              {blocked ? (
+                <>
+                  <p className="mb-2 text-sm">
+                    Bloqué{blocked.createdBy ? ` par ${blocked.createdBy}` : ""} le {formatDate(blocked.createdAt)}
+                    {blocked.reason ? ` : ${blocked.reason}` : ""}. Ce numéro ne peut plus commander sur le site.
+                  </p>
+                  <ConfirmButton action={unblockPhone} hidden={{ phone: order.phone }} confirm="Débloquer ce numéro ?" className="btn-secondary w-full">
+                    Débloquer le numéro
+                  </ConfirmButton>
+                </>
+              ) : (
+                <ActionForm action={blockPhone} className="space-y-2">
+                  <input type="hidden" name="phone" value={order.phone} />
+                  <TextField label="Bloquer ce numéro (fausse commande, refus…)" name="reason" placeholder="Raison (optionnel)" />
+                  <SubmitButton className="btn-secondary w-full">Bloquer le numéro</SubmitButton>
+                </ActionForm>
+              )}
+            </div>
+          </section>
+
           <section className="card p-5">
             <h2 className="mb-3 font-semibold">Changer le statut</h2>
             <ActionForm action={updateOrderStatus} className="space-y-3">

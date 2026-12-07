@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/fr";
 import { href } from "@/lib/routes";
-import { site } from "@/config/site";
+import type { SiteSettings } from "@/lib/site-settings";
 import { CartLink, EspaceTabs, LanguageSwitch, MenuCloser } from "./header-client";
 import { CollectionIcon, EspaceIcon } from "@/components/collection-icon";
 import { ESPACES, ESPACE_INFO, espaceName, type EspaceKey } from "@/lib/espaces";
@@ -160,7 +160,8 @@ export function Header({ locale, t, menu = [] }: { locale: Locale; t: Dictionary
 }
 
 type FooterLink = { slug: string; name: string };
-export function Footer({ locale, t, collections, pages = [] }: { locale: Locale; t: Dictionary; collections: FooterLink[]; pages?: FooterLink[] }) {
+export function Footer({ locale, t, collections, pages = [], shop: site }: { locale: Locale; t: Dictionary; collections: FooterLink[]; pages?: FooterLink[]; shop: SiteSettings }) {
+  const hours = (locale === "ar" && site.hoursAr) || site.hoursFr;
   return (
     <footer className="footer-v5">
       <div className="wrap">
@@ -188,7 +189,7 @@ export function Footer({ locale, t, collections, pages = [] }: { locale: Locale;
             <h2>{t.footer.question}</h2>
             <a className="footer-contact-phone" href={`tel:${site.phone.replace(/\s/g, "")}`} dir="ltr">{site.phone}</a>
             <a href={`mailto:${site.email}`}>{site.email}</a>
-            {site.hours && <p>{site.hours}</p>}
+            {hours && <p>{hours}</p>}
             <div className="mt-3 flex flex-wrap gap-2">
               <Link className="footer-pill" href={href(locale, "/contact")}>{t.footer.contactUs} <span>↗</span></Link>
               <Link className="footer-pill outline-pill" href={href(locale, "/catalogue")}>{t.footer.explore} <span>↗</span></Link>

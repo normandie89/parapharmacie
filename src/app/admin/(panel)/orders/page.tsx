@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import type { OrderStatus, Prisma } from "@prisma/client";
+import type { OrderStatus } from "@prisma/client";
+import { orderWhere } from "@/lib/order-filters";
 import { requireAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { ORDER_STATUS, options } from "@/lib/labels";
@@ -16,20 +17,12 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.trim() : "";
   const status = typeof sp.status === "string" && sp.status in ORDER_STATUS ? (sp.status as OrderStatus) : undefined;
-  const page = Math.max(1, Number(sp.page) || 1);
+  const page = Math.min(500, Math.max(1, Math.floor(Number(sp.page)) || 1));
+  const from = typeof sp.from === "string" && /^\d{4}-\d{2}-\d{2}$/.test(sp.from) ? sp.from : "";
+  const to = typeof sp.to === "string" && /^\d{4}-\d{2}-\d{2}$/.test(sp.to) ? sp.to : "";
 
-  const where: Prisma.OrderWhereInput = {
-    ...(status ? { status } : {}),
-    ...(q
-      ? {
-          OR: [
-            { customerName: { contains: q, mode: "insensitive" } },
-            { phone: { contains: q.replace(/\s/g, "") } },
-            ...(/^\d+$/.test(q) ? [{ number: Number(q) }] : []),
-          ],
-        }
-      : {}),
-  };
+  const filters = new URLSearchParams({ ...(q && { q }), ...(status && { status }), ...(from && { from }), ...(to && { to }) });
+  const where = orderWhere(filters);
 
   const [orders, total] = await Promise.all([
     db.order.findMany({
@@ -42,17 +35,39 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
     db.order.count({ where }),
   ]);
 
+  // Numbers with cancelled / returned orders, and blocked numbers
+  const phones = [...new Set(orders.map((o) => o.phone))];
+  const [failedByPhone, blocked] = await Promise.all([
+    db.order.groupBy({ by: ["phone"], where: { phone: { in: phones }, status: { in: ["CANCELLED", "RETURNED"] } }, _count: true }),
+    db.blockedPhone.findMany({ where: { phone: { in: phones } }, select: { phone: true } }),
+  ]);
+  const failed = new Map(failedByPhone.map((g) => [g.phone, g._count]));
+  const blockedSet = new Set(blocked.map((b) => b.phone));
+
   const href = (p: number) => {
-    const params = new URLSearchParams({ ...(q && { q }), ...(status && { status }), page: String(p) });
+    const params = new URLSearchParams(filters);
+    params.set("page", String(p));
     return `/admin/orders?${params}`;
   };
 
   return (
     <>
-      <PageHeader title="Commandes" description={`${total} commande(s) — paiement à la livraison`} />
+      <PageHeader
+        title="Commandes"
+        description={`${total} commande(s) — paiement à la livraison`}
+        actions={
+          <>
+            <a className="btn-secondary" href={`/admin/orders/export?${filters}`}>Exporter (Excel)</a>
+            <a className="btn-secondary" href={`/admin/print/slips?${filters}`} target="_blank" rel="noreferrer">Imprimer les bordereaux</a>
+            <Link className="btn-secondary" href="/admin/orders/blocked">Numéros bloqués</Link>
+          </>
+        }
+      />
       <FilterBar>
         <TextField label="Recherche" name="q" defaultValue={q} placeholder="Nom, téléphone, n°…" />
         <SelectField label="Statut" name="status" defaultValue={status ?? ""} placeholder="Tous" options={options(ORDER_STATUS)} />
+        <TextField label="Du" name="from" type="date" defaultValue={from} />
+        <TextField label="Au" name="to" type="date" defaultValue={to} />
       </FilterBar>
 
       {orders.length === 0 ? (
@@ -71,6 +86,13 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
                 <a href={`tel:${o.phone}`} className="hover:underline">
                   {o.phone}
                 </a>
+                {blockedSet.has(o.phone) ? (
+                  <span className="ms-2"><Badge tone="dark">Bloqué</Badge></span>
+                ) : failed.get(o.phone) ? (
+                  <span className="ms-2" title="Commandes annulées ou retournées avec ce numéro">
+                    <Badge tone="outline">{failed.get(o.phone)} refus</Badge>
+                  </span>
+                ) : null}
               </Td>
               <Td>{o._count.items}</Td>
               <Td className="font-medium">{formatPrice(o.total)}</Td>

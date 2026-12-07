@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
+import { audit } from "@/lib/audit";
 import { requireAdmin } from "@/lib/auth";
 import { bool, isUniqueError, optStr, str } from "@/lib/form";
 import { invalidateRedirects, isWildcard, normalizePath } from "@/lib/redirects";
@@ -32,7 +33,7 @@ async function validate(from: string, to: string, ownId: string | null): Promise
 }
 
 export async function saveRedirect(_prev: ActionState, fd: FormData): Promise<ActionState> {
-  await requireAdmin("seo");
+  const admin = await requireAdmin("seo");
   const id = str(fd, "id") || null;
   const fromPath = normalizePath(str(fd, "fromPath"));
   const toPath = cleanTarget(str(fd, "toPath"));
@@ -55,6 +56,7 @@ export async function saveRedirect(_prev: ActionState, fd: FormData): Promise<Ac
     throw e;
   }
   invalidateRedirects();
+  await audit(admin, `Redirection ${id ? "modifiée" : "ajoutée"} : ${fromPath} → ${toPath}`, "/admin/redirects");
   if (id) redirect("/admin/redirects");
   revalidatePath("/admin/redirects");
   return { success: `Redirection ${fromPath} → ${toPath} ajoutée.` };
@@ -62,7 +64,7 @@ export async function saveRedirect(_prev: ActionState, fd: FormData): Promise<Ac
 
 /** Bulk import: one "old,new" pair per line (comma, semicolon or tab) */
 export async function importRedirects(_prev: ActionState, fd: FormData): Promise<ActionState> {
-  await requireAdmin("seo");
+  const admin = await requireAdmin("seo");
   const lines = str(fd, "lines").split("\n").map((l) => l.trim()).filter(Boolean);
   if (lines.length === 0) return { error: "Collez au moins une ligne." };
   if (lines.length > 2000) return { error: "2000 lignes maximum par import." };
@@ -96,13 +98,15 @@ export async function importRedirects(_prev: ActionState, fd: FormData): Promise
   invalidateRedirects();
   revalidatePath("/admin/redirects");
   const summary = `${created} créée(s), ${updated} mise(s) à jour.`;
+  await audit(admin, `Import de redirections : ${summary}`, "/admin/redirects");
   if (errors.length) return { error: `${summary} ${errors.length} ligne(s) ignorée(s) : ${errors.slice(0, 5).join(" · ")}` };
   return { success: summary };
 }
 
 export async function deleteRedirect(fd: FormData) {
-  await requireAdmin("seo");
-  await db.redirect.delete({ where: { id: str(fd, "id") } });
+  const admin = await requireAdmin("seo");
+  const r = await db.redirect.delete({ where: { id: str(fd, "id") } });
+  await audit(admin, `Redirection supprimée : ${r.fromPath}`);
   invalidateRedirects();
   redirect("/admin/redirects");
 }

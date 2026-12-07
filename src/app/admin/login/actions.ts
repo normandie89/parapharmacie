@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { createSession, deleteSession } from "@/lib/auth";
 import { str } from "@/lib/form";
+import { audit } from "@/lib/audit";
 import { clear, clientIp, hit, keyOf, peek } from "@/lib/rate-limit";
 import type { ActionState } from "@/components/admin/action-form";
 
@@ -33,6 +34,7 @@ export async function login(_prev: ActionState, fd: FormData): Promise<ActionSta
   }
   await clear(accountKey);
   await createSession(user.id, user.sessionVersion);
+  await audit(user, "Connexion");
   redirect("/admin");
 }
 

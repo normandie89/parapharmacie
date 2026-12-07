@@ -153,6 +153,7 @@ const fr = {
     unavailable: "Certains produits ne sont plus disponibles en quantité suffisante. Vérifiez votre panier.",
     cartLimit: "Commande limitée à 10 unités par produit et 30 au total. Pour une commande plus importante, appelez-nous.",
     tooMany: "Trop de demandes envoyées. Réessayez dans une heure ou appelez-nous.",
+    blocked: "Nous ne pouvons pas enregistrer cette commande en ligne. Appelez-nous ou écrivez-nous sur WhatsApp pour commander.",
   },
   footer: {
     shop: "La boutique",

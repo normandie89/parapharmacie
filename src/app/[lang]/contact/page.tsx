@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getI18n } from "@/i18n/current";
 import { href } from "@/lib/routes";
-import { site } from "@/config/site";
+import { getSiteSettings } from "@/lib/site-settings";
 import { ContactForm } from "@/components/store/contact-form";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -11,6 +11,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ContactPage() {
   const { locale, t } = await getI18n();
+  const site = await getSiteSettings();
+  const hours = (locale === "ar" && site.hoursAr) || site.hoursFr;
   return (
     <section className="advice-studio section">
       <div className="wrap">
@@ -24,7 +26,7 @@ export default async function ContactPage() {
           <div className="mt-10 grid gap-2 text-white/80">
             <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="text-2xl font-bold text-white" dir="ltr">{site.phone}</a>
             <a href={`mailto:${site.email}`}>{site.email}</a>
-            {site.hours && <p>{site.hours}</p>}
+            {hours && <p>{hours}</p>}
             <p>{site.address}</p>
           </div>
         </div>

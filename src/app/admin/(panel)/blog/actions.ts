@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { updateTag } from "next/cache";
 import { PostStatus } from "@prisma/client";
 import { db } from "@/lib/db";
+import { audit } from "@/lib/audit";
 import { requireAdmin } from "@/lib/auth";
 import { isUniqueError, optStr, str } from "@/lib/form";
 import { imageFromForm, UploadError } from "@/lib/storage";
@@ -74,18 +75,20 @@ export async function savePost(_prev: ActionState, fd: FormData): Promise<Action
     throw e;
   }
   updateTag(TAGS.blog);
+  await audit(admin, `Article ${id ? "modifié" : "créé"} : ${titleFr}`, `/admin/blog/${postId}`);
   redirect(`/admin/blog/${postId}?saved=1`);
 }
 
 export async function deletePost(fd: FormData) {
-  await requireAdmin("blog");
-  await db.blogPost.delete({ where: { id: str(fd, "id") } });
+  const admin = await requireAdmin("blog");
+  const p = await db.blogPost.delete({ where: { id: str(fd, "id") } });
+  await audit(admin, `Article supprimé : ${p.titleFr}`);
   updateTag(TAGS.blog);
   redirect("/admin/blog");
 }
 
 export async function saveBlogCategory(_prev: ActionState, fd: FormData): Promise<ActionState> {
-  await requireAdmin("blog");
+  const admin = await requireAdmin("blog");
   const id = str(fd, "id") || null;
   const nameFr = str(fd, "nameFr");
   const nameAr = str(fd, "nameAr");
@@ -99,12 +102,14 @@ export async function saveBlogCategory(_prev: ActionState, fd: FormData): Promis
     throw e;
   }
   updateTag(TAGS.blog);
+  await audit(admin, `Catégorie blog ${id ? "modifiée" : "créée"} : ${nameFr}`, "/admin/blog-categories");
   redirect("/admin/blog-categories");
 }
 
 export async function deleteBlogCategory(fd: FormData) {
-  await requireAdmin("blog");
-  await db.blogCategory.delete({ where: { id: str(fd, "id") } });
+  const admin = await requireAdmin("blog");
+  const c = await db.blogCategory.delete({ where: { id: str(fd, "id") } });
+  await audit(admin, `Catégorie blog supprimée : ${c.nameFr}`);
   updateTag(TAGS.blog);
   redirect("/admin/blog-categories");
 }

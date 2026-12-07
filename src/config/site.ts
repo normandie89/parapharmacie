@@ -1,5 +1,5 @@
-// Store contact details shown on the website (header bar, footer, contact, WhatsApp button).
-// Edit these values to match your business.
+// Store details. Phone, WhatsApp, email, address, Maps link, ICE and hours are edited in
+// Admin > Paramètres: the values below are only used until they are saved there.
 export const site = {
   name: "Pharmacie Para",
   phone: "+212 669-906231",

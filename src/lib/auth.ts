@@ -51,6 +51,7 @@ export const PERMISSIONS = {
   blog: ["SUPER_ADMIN", "EDITOR"],
   seo: ["SUPER_ADMIN", "EDITOR"],
   users: ["SUPER_ADMIN"],
+  settings: ["SUPER_ADMIN"], // shop details, alerts, backup, activity log
 } as const satisfies Record<string, readonly AdminRole[]>;
 
 export type Section = keyof typeof PERMISSIONS;

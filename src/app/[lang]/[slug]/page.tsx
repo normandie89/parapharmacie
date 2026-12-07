@@ -12,7 +12,7 @@ import { CatalogueView, GridSkeleton, parseFilters } from "@/components/store/ca
 import { ProductRail } from "@/components/store/product-card";
 import { BuyLine, ProductGallery } from "@/components/store/product-detail";
 import { PriceRequest } from "@/components/store/price-request";
-import { site } from "@/config/site";
+import { getSiteSettings } from "@/lib/site-settings";
 import { siteUrl } from "@/lib/seo";
 import { RichText } from "@/components/store/rich-text";
 import { PageBlocks } from "@/components/store/page-blocks";
@@ -147,6 +147,7 @@ async function CollectionPage({
 // ─────────────── Product ───────────────
 
 async function ProductPage({ slug, locale, t }: { slug: string; locale: Locale; t: Dictionary }) {
+  const site = await getSiteSettings();
   const p = await getProduct(slug);
   if (!p) notFound();
   const name = localized(p, "name", locale);
