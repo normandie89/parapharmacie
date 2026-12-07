@@ -160,6 +160,19 @@ async function importCollectionContent() {
   console.log(`Collection texts: ${updated} collections updated`);
 }
 
+// Example FAQ page built with the page builder (Admin > Pages). Created once, only if
+// no page uses the "faq" address; it can then be edited or deleted freely.
+async function createFaqPage() {
+  const flag = "faqPage:v1";
+  if (await prisma.setting.findUnique({ where: { key: flag } })) return;
+  const page = JSON.parse(readFileSync(join(__dirname, "data", "faq-page.json"), "utf8"));
+  if (!(await prisma.page.findUnique({ where: { slug: page.slug } }))) {
+    await prisma.page.create({ data: { ...page, status: "PUBLISHED", showInFooter: true } });
+    console.log("FAQ page created: /faq");
+  }
+  await prisma.setting.create({ data: { key: flag, value: new Date().toISOString() } });
+}
+
 async function main() {
   // Admin account. Without SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD, "admin" / "admin" is created,
   // but only while the site has no admin account at all (it never overwrites an existing one).
@@ -311,6 +324,7 @@ Avant de commander, vérifiez que la taille du brassard correspond à votre tour
   await importSupplierProducts2();
   await partnerBrands();
   await importCollectionContent();
+  await createFaqPage();
 
   // Old WordPress addresses -> new ones (301). "*" keeps the end of the address.
   const redirects = [

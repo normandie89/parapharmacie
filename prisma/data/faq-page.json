@@ -1,0 +1,148 @@
+{
+ "slug": "faq",
+ "titleFr": "Questions fréquentes",
+ "titleAr": "الأسئلة الشائعة",
+ "metaTitle": "FAQ : commande, livraison et paiement à la livraison | Pharmacie Para",
+ "metaDescription": "Comment commander, payer à la livraison, délais de livraison partout au Maroc, retours et conseils : toutes les réponses de Pharmacie Para, parapharmacie en ligne.",
+ "blocks": [
+  {
+   "type": "hero",
+   "titleFr": "Questions fréquentes",
+   "titleAr": "الأسئلة الشائعة",
+   "textFr": "Commande, paiement à la livraison, délais, retours et conseils : les réponses aux questions que l'on nous pose le plus souvent.",
+   "textAr": "الطلب، الدفع عند الاستلام، آجال التوصيل، الإرجاع والنصائح: أجوبة الأسئلة التي تُطرح علينا أكثر.",
+   "image": "",
+   "ctaFr": "Poser une question",
+   "ctaAr": "اطرح سؤالًا",
+   "ctaHref": "/contact"
+  },
+  {
+   "type": "faq",
+   "titleFr": "Commander et payer",
+   "titleAr": "الطلب والدفع",
+   "items": [
+    {
+     "qFr": "Comment passer commande ?",
+     "aFr": "Ajoutez vos produits au panier, puis indiquez simplement votre nom et votre numéro de téléphone. Nous vous appelons pour confirmer la commande, l'adresse de livraison et les frais avant l'envoi.",
+     "qAr": "كيف أطلب؟",
+     "aAr": "أضف المنتجات إلى السلة، ثم أدخل اسمك ورقم هاتفك فقط. نتصل بك لتأكيد الطلب وعنوان التوصيل والمصاريف قبل الإرسال."
+    },
+    {
+     "qFr": "Dois-je créer un compte ?",
+     "aFr": "Non. Aucun compte ni mot de passe n'est nécessaire : votre nom et votre téléphone suffisent.",
+     "qAr": "هل يجب إنشاء حساب؟",
+     "aAr": "لا. لا حاجة إلى حساب أو كلمة مرور: يكفي اسمك ورقم هاتفك."
+    },
+    {
+     "qFr": "Comment se fait le paiement ?",
+     "aFr": "Le paiement se fait **à la livraison**, en espèces, à la réception de votre colis. Vous ne payez rien en ligne.",
+     "qAr": "كيف يتم الدفع؟",
+     "aAr": "يتم الدفع **عند الاستلام** نقدًا عند تسلم الطرد. لا تدفع أي شيء عبر الإنترنت."
+    },
+    {
+     "qFr": "Puis-je commander par téléphone ou WhatsApp ?",
+     "aFr": "Oui. Envoyez-nous le nom du produit ou le lien de sa page sur WhatsApp, ou appelez-nous : nous enregistrons la commande pour vous. Les coordonnées sont sur la page [Contact](/contact).",
+     "qAr": "هل يمكنني الطلب عبر الهاتف أو واتساب؟",
+     "aAr": "نعم. أرسل لنا اسم المنتج أو رابط صفحته عبر واتساب، أو اتصل بنا، وسنسجل الطلب نيابة عنك. معلومات الاتصال في صفحة [اتصل بنا](/contact)."
+    },
+    {
+     "qFr": "Pourquoi certains produits sont-ils « prix sur demande » ?",
+     "aFr": "Il s'agit surtout d'équipements professionnels (cliniques, cabinets) dont le prix dépend de la configuration ou des quantités. Cliquez sur « Demander le prix » sur la fiche produit : nous vous répondons rapidement.",
+     "qAr": "لماذا بعض المنتجات « السعر عند الطلب »؟",
+     "aAr": "هي في الغالب معدات مهنية (مصحات، عيادات) يتوقف سعرها على التجهيز أو الكمية. اضغط على « اطلب السعر » في صفحة المنتج وسنجيبك بسرعة."
+    },
+    {
+     "qFr": "Puis-je modifier ou annuler ma commande ?",
+     "aFr": "Oui, lors de notre appel de confirmation, ou en nous contactant avant l'expédition du colis.",
+     "qAr": "هل يمكنني تعديل أو إلغاء طلبي؟",
+     "aAr": "نعم، أثناء مكالمة التأكيد، أو بالتواصل معنا قبل إرسال الطرد."
+    }
+   ]
+  },
+  {
+   "type": "faq",
+   "titleFr": "Livraison",
+   "titleAr": "التوصيل",
+   "items": [
+    {
+     "qFr": "Livrez-vous partout au Maroc ?",
+     "aFr": "Oui, dans toutes les villes du Maroc : Casablanca, Rabat, Tanger, Fès, Agadir, Marrakech et partout ailleurs. Comptez généralement 2 à 5 jours ouvrés.",
+     "qAr": "هل توصلون إلى جميع أنحاء المغرب؟",
+     "aAr": "نعم، إلى جميع مدن المغرب: الدار البيضاء، الرباط، طنجة، فاس، أكادير، مراكش وغيرها. احتسب عادة من 2 إلى 5 أيام عمل."
+    },
+    {
+     "qFr": "Combien coûte la livraison ?",
+     "aFr": "Les frais dépendent de votre ville et du transporteur. Ils vous sont confirmés par téléphone avant l'expédition, vous connaissez donc le montant total avant de recevoir le colis.",
+     "qAr": "كم تكلفة التوصيل؟",
+     "aAr": "تتوقف المصاريف على مدينتك وعلى الناقل، ونؤكدها لك عبر الهاتف قبل الإرسال، فتعرف المبلغ الإجمالي قبل استلام الطرد."
+    },
+    {
+     "qFr": "Comment suivre ma commande ?",
+     "aFr": "Après l'expédition, le livreur vous appelle avant de passer. Pour toute question, contactez-nous en indiquant votre numéro de commande.",
+     "qAr": "كيف أتابع طلبي؟",
+     "aAr": "بعد الإرسال، يتصل بك عامل التوصيل قبل المرور. لأي سؤال، تواصل معنا مع ذكر رقم طلبك."
+    }
+   ]
+  },
+  {
+   "type": "faq",
+   "titleFr": "Produits et conseils",
+   "titleAr": "المنتجات والنصائح",
+   "items": [
+    {
+     "qFr": "Quelles marques proposez-vous ?",
+     "aFr": "Des marques reconnues du matériel médical comme Beurer, Omron, Spengler, Littmann, KaWe, Contec et Optimium. Retrouvez-les toutes sur la page [Marques](/marques).",
+     "qAr": "ما هي العلامات التي تقترحونها؟",
+     "aAr": "علامات معروفة في المعدات الطبية مثل Beurer وOmron وSpengler وLittmann وKaWe وContec وOptimium. تجدونها كلها في صفحة [العلامات](/marques)."
+    },
+    {
+     "qFr": "Comment choisir la bonne taille ?",
+     "aFr": "Mesurez la zone concernée (tour de taille, de genou, de cheville ou de bras) et comparez avec le guide de la fiche produit. En cas de doute, contactez-nous avant de commander.",
+     "qAr": "كيف أختار المقاس المناسب؟",
+     "aAr": "قِس المنطقة المعنية (محيط الخصر أو الركبة أو الكاحل أو الذراع) وقارنه بدليل المقاسات في صفحة المنتج. وعند الشك، تواصل معنا قبل الطلب."
+    },
+    {
+     "qFr": "Pouvez-vous me conseiller avant l'achat ?",
+     "aFr": "Oui, c'est gratuit. Par téléphone ou WhatsApp, nous vous aidons à choisir le bon appareil selon votre besoin : usage à la maison, cabinet ou clinique.",
+     "qAr": "هل يمكنكم نصحي قبل الشراء؟",
+     "aAr": "نعم، مجانًا. عبر الهاتف أو واتساب نساعدك على اختيار الجهاز المناسب لحاجتك: استعمال منزلي أو عيادة أو مصحة."
+    },
+    {
+     "qFr": "Vendez-vous aux professionnels de santé ?",
+     "aFr": "Oui. Médecins, infirmiers, kinésithérapeutes, étudiants, cabinets, cliniques et hôpitaux commandent chez nous. Pour une commande en quantité ou un équipement complet, demandez un devis.",
+     "qAr": "هل تبيعون لمهنيي الصحة؟",
+     "aAr": "نعم. الأطباء والممرضون والمعالجون الفيزيائيون والطلبة والعيادات والمصحات والمستشفيات يطلبون منا. لطلب كمية كبيرة أو تجهيز كامل، اطلب عرض سعر."
+    }
+   ]
+  },
+  {
+   "type": "faq",
+   "titleFr": "Retours",
+   "titleAr": "الإرجاع",
+   "items": [
+    {
+     "qFr": "Puis-je retourner un produit ?",
+     "aFr": "Oui. Les produits non ouverts et en parfait état peuvent être retournés sous 14 jours. Contactez-nous pour organiser le retour.",
+     "qAr": "هل يمكنني إرجاع منتج؟",
+     "aAr": "نعم. يمكن إرجاع المنتجات غير المفتوحة والسليمة تمامًا خلال 14 يومًا. تواصل معنا لترتيب الإرجاع."
+    },
+    {
+     "qFr": "Mon colis est arrivé endommagé, que faire ?",
+     "aFr": "Vérifiez le colis en présence du livreur. S'il est abîmé, signalez-le-lui et contactez-nous le jour même avec une photo : nous trouvons une solution avec vous.",
+     "qAr": "وصل طردي متضررًا، ماذا أفعل؟",
+     "aAr": "افحص الطرد بحضور عامل التوصيل. إذا كان متضررًا، أخبره بذلك وتواصل معنا في اليوم نفسه مع صورة، وسنجد معك حلًا."
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "titleFr": "Vous n'avez pas trouvé votre réponse ?",
+   "titleAr": "لم تجد جوابك؟",
+   "textFr": "Écrivez-nous ou appelez-nous : nous répondons à toutes vos questions avant et après l'achat.",
+   "textAr": "راسلنا أو اتصل بنا: نجيب عن جميع أسئلتك قبل الشراء وبعده.",
+   "labelFr": "Nous contacter",
+   "labelAr": "اتصل بنا",
+   "href": "/contact"
+  }
+ ]
+}
