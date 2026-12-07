@@ -117,6 +117,11 @@
 .showcase-copy h2 { font-size: clamp(36px, 5.5vw, 72px); line-height: 1; font-weight: 800; }
 .showcase-copy h2 span { display: block; }
 .showcase-copy h2 span + span { color: var(--accent); }
+.showcase-copy .eyebrow { margin-bottom: 16px; }
+.showcase-text { margin-top: 22px; max-width: 520px; color: var(--ink-soft); font-size: 17px; line-height: 1.65; }
+.showcase-points { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; max-width: 520px; }
+.showcase-points li { position: relative; padding-inline-start: 30px; font-weight: 600; }
+.showcase-points li::before { content: ""; position: absolute; inset-inline-start: 0; top: .2em; width: 18px; height: 18px; border-radius: 50%; background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.2l2.6 2.6L13 6.4' fill='none' stroke='%231f9e8c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
 .showcase-copy .button { margin-top: 28px; }
 @media (min-width: 900px) { .showcase-stage { grid-template-columns: 1fr 1.2fr; } }
 

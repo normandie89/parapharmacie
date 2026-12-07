@@ -37,15 +37,15 @@ export function ProductForm({
             <BilingualField
               label="Description"
               name="description"
-              textarea
-              rows={6}
+              rich
+              rows={8}
               defaults={{ fr: product?.descriptionFr, ar: product?.descriptionAr }}
             />
             <BilingualField
               label="Conseils d'utilisation"
               name="howToUse"
-              textarea
-              rows={3}
+              rich
+              rows={4}
               defaults={{ fr: product?.howToUseFr, ar: product?.howToUseAr }}
             />
             <TextArea label="Composition / ingrédients" name="ingredients" rows={3} defaultValue={product?.ingredients ?? ""} />

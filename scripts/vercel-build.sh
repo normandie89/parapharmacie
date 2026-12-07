@@ -13,17 +13,6 @@ if [ -z "$DATABASE_URL" ]; then
 fi
 npx prisma generate
 
-# The database allows few connections for migrations: when another deployment is
-# migrating at the same time ("too many connections"), wait and try again.
-retry() {
-  n=1
-  until "$@"; do
-    if [ $n -ge 5 ]; then echo "ERROR: '$*' failed $n times."; return 1; fi
-    echo "'$*' failed (attempt $n/5), retrying in $((n * 20))s..."
-    sleep $((n * 20))
-    n=$((n + 1))
-  done
-}
+# Migrations + starter data, with retries (the database allows few connections).
 sh scripts/migrate.sh
-retry npx prisma db seed
 npx next build

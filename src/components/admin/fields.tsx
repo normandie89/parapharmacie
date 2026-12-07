@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { RichTextEditor } from "./rich-text-editor";
 
 export function Field({
   label,
@@ -118,12 +119,38 @@ export function ImageField({
 }
 
 /** Two inputs side by side: French + Arabic */
+/** Long text with a formatting toolbar (titles, bold, lists, links) */
+export function RichTextField({
+  label,
+  name,
+  defaultValue,
+  dir,
+  rows,
+  hint,
+  className,
+}: {
+  label: string;
+  name: string;
+  defaultValue?: string | null;
+  dir?: "rtl" | "ltr";
+  rows?: number;
+  hint?: string;
+  className?: string;
+}) {
+  return (
+    <Field label={label} hint={hint} className={className}>
+      <RichTextEditor name={name} defaultValue={defaultValue} dir={dir} rows={rows} />
+    </Field>
+  );
+}
+
 export function BilingualField({
   label,
   name,
   defaults,
   required,
   textarea,
+  rich,
   rows,
   hint,
 }: {
@@ -132,13 +159,20 @@ export function BilingualField({
   defaults?: { fr?: string | null; ar?: string | null };
   required?: boolean;
   textarea?: boolean;
+  /** Formatting toolbar instead of a plain text box */
+  rich?: boolean;
   rows?: number;
   hint?: string;
 }) {
   const common = { required, hint };
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      {textarea ? (
+      {rich ? (
+        <>
+          <RichTextField label={`${label} (FR)`} name={`${name}Fr`} defaultValue={defaults?.fr} rows={rows} hint={hint} />
+          <RichTextField label={`${label} (AR)`} name={`${name}Ar`} defaultValue={defaults?.ar} rows={rows} dir="rtl" hint={hint} />
+        </>
+      ) : textarea ? (
         <>
           <TextArea label={`${label} (FR)`} name={`${name}Fr`} defaultValue={defaults?.fr ?? ""} rows={rows} {...common} />
           <TextArea label={`${label} (AR)`} name={`${name}Ar`} defaultValue={defaults?.ar ?? ""} rows={rows} dir="rtl" {...common} />

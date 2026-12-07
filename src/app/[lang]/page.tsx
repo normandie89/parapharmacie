@@ -146,10 +146,15 @@ export default async function HomePage() {
       <section className="section wrap">
         <div className="showcase-stage">
           <div className="showcase-copy">
+            <p className="eyebrow">{c.showcase.eyebrow}</p>
             <h2>
               <span>{c.showcase.title[0]}</span>
               <span>{c.showcase.title[1]}</span>
             </h2>
+            <p className="showcase-text">{c.showcase.text}</p>
+            <ul className="showcase-points">
+              {c.showcase.points.map((p) => <li key={p}>{p}</li>)}
+            </ul>
             <Link className="button primary" href={href(locale, "/catalogue")}>{c.showcase.cta} <span>↗</span></Link>
           </div>
           <HeroProducts labels={c.hero.visualLabels} />

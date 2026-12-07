@@ -10,7 +10,7 @@ type Rail = { collection: string; title: [string, string]; text: string; link: L
 export type HomeContent = {
   meta: { title: string; description: string };
   hero: { title: [string, string]; intro: string; cta: string; advice: string; visualLabels: [string, string, string] };
-  showcase: { title: [string, string]; cta: string };
+  showcase: { eyebrow: string; title: [string, string]; text: string; points: string[]; cta: string };
   selection: { title: [string, string]; text: string; link: Link; note: string; all: string };
   editorial: { title: [string, string]; cta: string };
   homeCare: Rail;
@@ -44,7 +44,17 @@ const fr: HomeContent = {
     advice: "Demander conseil",
     visualLabels: ["Tensiomètre manuel Spengler", "Thermomètre sans contact Spengler", "Stéthoscope"],
   },
-  showcase: { title: ["Votre santé.", "Dans le détail."], cta: "Découvrir Pharmacie Para" },
+  showcase: {
+    eyebrow: "Parapharmacie en ligne au Maroc",
+    title: ["Votre santé.", "Dans le détail."],
+    text: "Pharmacie Para est votre parapharmacie en ligne au Maroc, basée à Marrakech. Tensiomètres, thermomètres, stéthoscopes, orthopédie et matériel médical : tout pour prendre soin de vous à la maison, équiper un cabinet ou une clinique, avec des marques reconnues à prix compétitifs.",
+    points: [
+      "Conseils avant l'achat, par téléphone ou WhatsApp",
+      "Livraison partout au Maroc, paiement à la livraison",
+      "Pour les particuliers, les médecins et les cliniques",
+    ],
+    cta: "Découvrir Pharmacie Para",
+  },
   selection: {
     title: ["Des marques reconnues.", "Une sélection à explorer."],
     text: "Beurer, Omron, Spengler, Littmann, Kawe, Contec et Optimium : des références choisies pour les particuliers, les professionnels de santé et les établissements de soins.",
@@ -139,7 +149,17 @@ const ar: HomeContent = {
     advice: "اطلب نصيحة",
     visualLabels: ["جهاز ضغط يدوي Spengler", "ميزان حرارة دون لمس Spengler", "سماعة طبية"],
   },
-  showcase: { title: ["صحتك.", "بكل تفاصيلها."], cta: "اكتشف Pharmacie Para" },
+  showcase: {
+    eyebrow: "صيدلية شبه طبية عبر الإنترنت في المغرب",
+    title: ["صحتك.", "بكل تفاصيلها."],
+    text: "Pharmacie Para صيدليتك شبه الطبية عبر الإنترنت في المغرب، مقرها في مراكش. أجهزة قياس الضغط، وموازين الحرارة، والسماعات الطبية، ومعدات تقويم العظام، والمعدات الطبية: كل ما تحتاجه للعناية بصحتك في المنزل أو لتجهيز عيادة أو مصحة، من علامات معروفة وبأسعار تنافسية.",
+    points: [
+      "نصائح قبل الشراء عبر الهاتف أو واتساب",
+      "التوصيل إلى جميع أنحاء المغرب والدفع عند الاستلام",
+      "للأفراد والأطباء والمصحات",
+    ],
+    cta: "اكتشف Pharmacie Para",
+  },
   selection: {
     title: ["علامات معروفة.", "تشكيلة للاكتشاف."],
     text: "Beurer وOmron وSpengler وLittmann وKawe وContec وOptimium: منتجات مختارة للأفراد ولمهنيي الصحة ولمؤسسات العلاج.",

@@ -1,11 +1,11 @@
 import type { BlogCategory, BlogPost } from "@prisma/client";
 import { ActionForm, SubmitButton } from "@/components/admin/action-form";
-import { BilingualField, Field, FormSection, ImageField, SelectField, TextArea, TextField } from "@/components/admin/fields";
+import { BilingualField, Field, FormSection, ImageField, RichTextField, SelectField, TextArea, TextField } from "@/components/admin/fields";
 import { POST_STATUS, options } from "@/lib/labels";
 
 import { savePost } from "./actions";
 
-const FORMAT_HINT = "Mise en forme : « ## » pour un titre, « - » pour une liste, une ligne vide entre les paragraphes.";
+const FORMAT_HINT = "Sélectionnez du texte puis utilisez les boutons pour le mettre en forme (titre, gras, liste, lien).";
 
 function toDateInput(d: Date | null | undefined) {
   return d ? new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16) : "";
@@ -29,8 +29,8 @@ export function PostForm({
           <FormSection title="Contenu">
             <BilingualField label="Titre" name="title" required defaults={{ fr: post?.titleFr, ar: post?.titleAr }} />
             <BilingualField label="Résumé" name="excerpt" textarea rows={2} defaults={{ fr: post?.excerptFr, ar: post?.excerptAr }} />
-            <TextArea label="Contenu (FR)" name="contentFr" rows={14} required defaultValue={post?.contentFr} hint={FORMAT_HINT} />
-            <TextArea label="Contenu (AR)" name="contentAr" rows={14} required dir="rtl" defaultValue={post?.contentAr} hint={FORMAT_HINT} />
+            <RichTextField label="Contenu (FR)" name="contentFr" rows={14} defaultValue={post?.contentFr} hint={FORMAT_HINT} />
+            <RichTextField label="Contenu (AR)" name="contentAr" rows={14} dir="rtl" defaultValue={post?.contentAr} hint={FORMAT_HINT} />
           </FormSection>
           <FormSection title="SEO">
             <TextField label="Slug (URL)" name="slug" defaultValue={post?.slug} hint="Généré automatiquement à partir du titre si vide." />

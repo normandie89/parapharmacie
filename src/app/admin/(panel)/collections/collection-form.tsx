@@ -33,10 +33,10 @@ export function CollectionForm({
             <BilingualField
               label="Texte long"
               name="content"
-              textarea
+              rich
               rows={12}
               defaults={{ fr: collection?.contentFr, ar: collection?.contentAr }}
-              hint="Affiché en bas de la page, après les produits (conseils, guide d'achat, SEO). Ligne vide = nouveau paragraphe, « ## » = sous-titre, « - » = liste, [texte](/adresse) = lien, **texte** = gras."
+              hint="Affiché en bas de la page, après les produits (conseils, guide d'achat, SEO). Sélectionnez du texte puis utilisez les boutons pour le mettre en forme."
             />
             <ImageField label="Image / bannière" name="image" current={collection?.image} />
             <fieldset>

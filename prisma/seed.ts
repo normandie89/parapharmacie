@@ -131,6 +131,35 @@ async function createSupplierProducts(items: SupplierProduct[]) {
   return created;
 }
 
+// Long SEO texts at the bottom of each collection page (prisma/data/collection-content.json).
+// Only fills a text that is empty, a placeholder, or the older starter text: never overwrites
+// what was written in the admin. Runs once (Setting flag).
+async function importCollectionContent() {
+  const flag = "collectionContent:v1";
+  if (await prisma.setting.findUnique({ where: { key: flag } })) return;
+  const data: Record<string, { fr: string; ar: string }> = JSON.parse(
+    readFileSync(join(__dirname, "data", "collection-content.json"), "utf8"),
+  );
+  // The starter text = the new one without its price section
+  const starter = (t: string) => t.replace(/\n\n## (Prix|سعر)[^\n]*\n\n[^\n]*/, "");
+  const replaceable = (cur: string | null, next: string) =>
+    !cur || cur.trim().length < 30 || cur.trim() === starter(next);
+  let updated = 0;
+  for (const [slug, text] of Object.entries(data)) {
+    const c = await prisma.collection.findUnique({ where: { slug }, select: { id: true, contentFr: true, contentAr: true } });
+    if (!c) continue;
+    const patch: { contentFr?: string; contentAr?: string } = {};
+    if (replaceable(c.contentFr, text.fr)) patch.contentFr = text.fr;
+    if (replaceable(c.contentAr, text.ar)) patch.contentAr = text.ar;
+    if (Object.keys(patch).length) {
+      await prisma.collection.update({ where: { id: c.id }, data: patch });
+      updated++;
+    }
+  }
+  await prisma.setting.create({ data: { key: flag, value: new Date().toISOString() } });
+  console.log(`Collection texts: ${updated} collections updated`);
+}
+
 async function main() {
   // Admin account. Without SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD, "admin" / "admin" is created,
   // but only while the site has no admin account at all (it never overwrites an existing one).
@@ -281,6 +310,7 @@ Avant de commander, vérifiez que la taille du brassard correspond à votre tour
   await importSupplierProducts();
   await importSupplierProducts2();
   await partnerBrands();
+  await importCollectionContent();
 
   // Old WordPress addresses -> new ones (301). "*" keeps the end of the address.
   const redirects = [
