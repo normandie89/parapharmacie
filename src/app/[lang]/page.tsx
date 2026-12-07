@@ -8,7 +8,8 @@ import { href } from "@/lib/routes";
 import { localized } from "@/lib/utils";
 import { site } from "@/config/site";
 import { getSiteSettings } from "@/lib/site-settings";
-import { homeContent } from "@/content/home";
+import type { HomeContent } from "@/content/home";
+import { getHomeContent } from "@/lib/home-content";
 import { ProductRail } from "@/components/store/product-card";
 import { ContactForm } from "@/components/store/contact-form";
 import { Inline } from "@/components/store/rich-text";
@@ -21,7 +22,7 @@ import { MoroccoMap } from "@/components/store/morocco-map";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale } = await getI18n();
-  const c = homeContent[locale];
+  const c = await getHomeContent(locale);
   return {
     title: { absolute: c.meta.title },
     description: c.meta.description,
@@ -45,7 +46,7 @@ async function CollectionRail({
   locale,
   t,
 }: {
-  rail: (typeof homeContent)["fr"]["homeCare"];
+  rail: HomeContent["homeCare"];
   locale: Locale;
   t: Dictionary;
 }) {
@@ -66,7 +67,7 @@ async function CollectionRail({
 
 export default async function HomePage() {
   const { locale, t } = await getI18n();
-  const c = homeContent[locale];
+  const c = await getHomeContent(locale);
   const [featured, brands, atelierProducts, shop] = await Promise.all([
     getFeaturedProducts(10),
     getBrands(),

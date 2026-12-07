@@ -9,6 +9,7 @@ import { getCollections, getFooterPages } from "@/lib/store";
 import { siteUrl } from "@/lib/seo";
 import { localized } from "@/lib/utils";
 import { getSiteSettings } from "@/lib/site-settings";
+import { getAnnouncement } from "@/lib/home-content";
 import { CartProvider } from "@/components/store/cart";
 import { Footer, Header } from "@/components/store/header";
 import { Reveal } from "@/components/store/reveal";
@@ -43,6 +44,7 @@ export default async function StoreLayout({ children }: LayoutProps<"/[lang]">) 
   const footerPages = (await getFooterPages()).map((p) => ({ slug: p.slug, name: localized(p, "title", locale) }));
   const allCollections = await getCollections();
   const site = await getSiteSettings();
+  const bar = await getAnnouncement(locale);
   const collections = allCollections
     .filter((c) => !c.parentId)
     .map((c) => ({ slug: c.slug, name: localized(c, "name", locale) }));
@@ -62,7 +64,7 @@ export default async function StoreLayout({ children }: LayoutProps<"/[lang]">) 
     <html lang={locale} dir={dir(locale)} className={`store ${latin.variable} ${arabic.variable}`}>
       <body className="store flex min-h-screen flex-col">
         <CartProvider>
-          <Header locale={locale} t={t} menu={menu} />
+          <Header locale={locale} t={t} menu={menu} bar={bar} />
           <main id="main" className="flex-1">{children}</main>
           <Footer locale={locale} t={t} collections={collections} pages={footerPages} shop={site} />
           <Suspense fallback={null}>

@@ -44,6 +44,12 @@ export async function Sidebar() {
         { href: "/admin/pages", label: "Pages", icon: "pages" },
       ],
     });
+  if (can(role, "home")) {
+    const content = groups.find((g) => g.title === "Contenu");
+    const item = { href: "/admin/home", label: "Page d'accueil", icon: "home" as const };
+    if (content) content.items.unshift(item);
+    else groups.push({ title: "Contenu", items: [item] });
+  }
   const settings: NavGroup["items"] = [];
   if (can(role, "seo")) {
     settings.push({ href: "/admin/redirects", label: "Redirections 301", icon: "redirects" });

@@ -50,6 +50,7 @@ export const PERMISSIONS = {
   catalog: ["SUPER_ADMIN", "EDITOR"],
   blog: ["SUPER_ADMIN", "EDITOR"],
   seo: ["SUPER_ADMIN", "EDITOR"],
+  home: ["SUPER_ADMIN", "EDITOR"], // home page texts and top bar
   users: ["SUPER_ADMIN"],
   settings: ["SUPER_ADMIN"], // shop details, alerts, backup, activity log
 } as const satisfies Record<string, readonly AdminRole[]>;

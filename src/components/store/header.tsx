@@ -29,17 +29,27 @@ function navItems(locale: Locale, t: Dictionary) {
   ];
 }
 
-export function Header({ locale, t, menu = [] }: { locale: Locale; t: Dictionary; menu?: MenuCollection[] }) {
+export type Announcement = { title: string; text: string; href: string } | null;
+
+export function Header({ locale, t, menu = [], bar }: { locale: Locale; t: Dictionary; menu?: MenuCollection[]; bar: Announcement }) {
   const nav = navItems(locale, t);
   const catalogue = href(locale, "/catalogue");
   const otherLocaleHome = locale === "ar" ? "/" : "/ar";
   return (
     <>
       <a className="skip" href="#main">{t.nav.skip}</a>
-      <div className="demo-bar">
-        <strong>{t.bar.title}</strong>
-        <span>{t.bar.text}</span>
-      </div>
+      {bar &&
+        (bar.href ? (
+          <Link className="demo-bar" href={href(locale, bar.href)}>
+            {bar.title && <strong>{bar.title}</strong>}
+            {bar.text && <span>{bar.text}</span>}
+          </Link>
+        ) : (
+          <div className="demo-bar">
+            {bar.title && <strong>{bar.title}</strong>}
+            {bar.text && <span>{bar.text}</span>}
+          </div>
+        ))}
       <header className="site-header">
         <div className="wrap relative">
           <Link href={href(locale, "/")} className="brand-home" aria-label={t.meta.siteName}>

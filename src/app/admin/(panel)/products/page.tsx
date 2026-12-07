@@ -61,9 +61,14 @@ export default async function ProductsPage({ searchParams }: PageProps<"/admin/p
         title="Produits"
         description={`${total} produit(s)`}
         actions={
-          <Link href="/admin/products/new" className="btn-primary">
-            + Nouveau produit
-          </Link>
+          <>
+            <Link href="/admin/products/bulk" className="btn-secondary">
+              Modification en masse
+            </Link>
+            <Link href="/admin/products/new" className="btn-primary">
+              + Nouveau produit
+            </Link>
+          </>
         }
       />
       <FilterBar>
