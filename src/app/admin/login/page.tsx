@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { ActionForm, SubmitButton } from "@/components/admin/action-form";
 import { TextField } from "@/components/admin/fields";
@@ -24,6 +25,11 @@ export default function LoginPage() {
             Se connecter
           </SubmitButton>
         </ActionForm>
+        <p className="mt-5 text-center text-sm">
+          <Link href="/admin/mot-de-passe" className="text-slate-600 underline underline-offset-2 hover:text-black">
+            Mot de passe oublié ?
+          </Link>
+        </p>
       </div>
     </main>
   );

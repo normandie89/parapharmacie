@@ -47,7 +47,7 @@ export async function proxy(request: NextRequest) {
   // action checks the account again with requireAdmin.
   if (pathname === "/admin" || pathname.startsWith("/admin/")) {
     const signedIn = await verifySession(request.cookies.get(SESSION_COOKIE)?.value);
-    if (signedIn) return NextResponse.next();
+    if (signedIn || pathname === "/admin/mot-de-passe" || pathname.startsWith("/admin/mot-de-passe/")) return NextResponse.next();
     if (pathname === "/admin") {
       const url = request.nextUrl.clone();
       url.pathname = "/admin/login";

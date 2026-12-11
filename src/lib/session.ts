@@ -48,3 +48,33 @@ export async function verifySession(token: string | undefined): Promise<SessionP
     return null;
   }
 }
+
+// ─────────── Password reset links ───────────
+// A signed link valid 30 minutes. It carries a fingerprint of the current password, so it
+// stops working as soon as the password has been changed (each link works only once).
+
+const RESET_MAX_AGE = 30 * 60;
+
+function fingerprint(passwordHash: string) {
+  return createHash("sha256").update(`reset:${passwordHash}`).digest("hex").slice(0, 24);
+}
+
+export async function signResetToken(userId: string, passwordHash: string): Promise<string> {
+  return new SignJWT({ purpose: "reset", uid: userId, fp: fingerprint(passwordHash) })
+    .setProtectedHeader({ alg: "HS256" })
+    .setIssuedAt()
+    .setExpirationTime(`${RESET_MAX_AGE}s`)
+    .sign(key());
+}
+
+/** The user id when the link is valid for this password, otherwise null. */
+export async function verifyResetToken(token: string, lookup: (userId: string) => Promise<string | null>): Promise<string | null> {
+  try {
+    const { payload } = await jwtVerify(token, key(), { algorithms: ["HS256"] });
+    if (payload.purpose !== "reset" || typeof payload.uid !== "string" || typeof payload.fp !== "string") return null;
+    const hash = await lookup(payload.uid);
+    return hash && fingerprint(hash) === payload.fp ? payload.uid : null;
+  } catch {
+    return null;
+  }
+}
