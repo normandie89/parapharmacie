@@ -83,7 +83,7 @@ export async function buildAutoSitemap() {
     <xhtml:link rel="alternate" hreflang="ar-MA" href="${xmlEscape(url(p.path, true))}"/>`;
       return `  <url>
     <loc>${xmlEscape(url(p.path, ar))}</loc>
-${p.lastmod ? `    <lastmod>${p.lastmod.toISOString()}</lastmod>\n` : ""}    <priority>${p.priority}</priority>
+${p.lastmod ? `    <lastmod>${p.lastmod.toISOString().slice(0, 10)}</lastmod>\n` : ""}    <priority>${p.priority}</priority>
 ${alt}
   </url>`;
     }),
@@ -95,13 +95,24 @@ ${alt}
     .map((l) => `  <url>\n    <loc>${xmlEscape(l)}</loc>\n  </url>`);
 
   return `<?xml version="1.0" encoding="UTF-8"?>
+${SITEMAP_STYLE}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${[...entries, ...extra].join("\n")}
 </urlset>
 `;
 }
 
+/**
+ * Makes browsers show the sitemap as a readable page (app/sitemap.css); search engines ignore it.
+ * CSS rather than XSLT: Chrome no longer runs XSLT, while CSS on XML works in every browser.
+ */
+const SITEMAP_STYLE = '<?xml-stylesheet type="text/css" href="/sitemap.css"?>';
+
 export async function getSitemapXml() {
   const s = await getSettings();
-  return s.sitemapMode === "custom" && s.sitemapCustom.trim() ? s.sitemapCustom : buildAutoSitemap();
+  if (!(s.sitemapMode === "custom" && s.sitemapCustom.trim())) return buildAutoSitemap();
+  // A sitemap pasted in the admin gets the same presentation, unless it brings its own
+  const custom = s.sitemapCustom.trim();
+  if (custom.includes("<?xml-stylesheet")) return custom;
+  return /^<\?xml[^>]*\?>/.test(custom) ? custom.replace(/^(<\?xml[^>]*\?>)/, `$1\n${SITEMAP_STYLE}`) : `${SITEMAP_STYLE}\n${custom}`;
 }
