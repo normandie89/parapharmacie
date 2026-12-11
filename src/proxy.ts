@@ -42,12 +42,21 @@ export async function proxy(request: NextRequest) {
     }
   }
 
-  // Admin: optimistic check only (real check happens in every page/action via requireAdmin)
+  // Admin. The login form is shown at /admin itself (the address stays /admin).
+  // This is only a first check on the session cookie's signature: every admin page and
+  // action checks the account again with requireAdmin.
   if (pathname === "/admin" || pathname.startsWith("/admin/")) {
-    if (!request.cookies.has(SESSION_COOKIE) && !pathname.startsWith("/admin/login")) {
-      return NextResponse.redirect(new URL("/admin/login", request.url));
+    const signedIn = await verifySession(request.cookies.get(SESSION_COOKIE)?.value);
+    if (signedIn) return NextResponse.next();
+    if (pathname === "/admin") {
+      const url = request.nextUrl.clone();
+      url.pathname = "/admin/login";
+      return NextResponse.rewrite(url);
     }
-    return NextResponse.next();
+    // Old /admin/login links and any other admin page: go to /admin to sign in.
+    // (Forms already sent to /admin/login still work.)
+    if (pathname === "/admin/login" && request.method !== "GET" && request.method !== "HEAD") return NextResponse.next();
+    return NextResponse.redirect(new URL("/admin", request.url));
   }
 
   // Files (public/ assets, robots.txt, sitemap.xml, old .html URLs without a redirect)

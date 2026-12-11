@@ -40,5 +40,5 @@ export async function login(_prev: ActionState, fd: FormData): Promise<ActionSta
 
 export async function logout() {
   await deleteSession();
-  redirect("/admin/login");
+  redirect("/admin");
 }
