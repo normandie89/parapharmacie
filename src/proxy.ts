@@ -15,6 +15,13 @@ const PUBLIC_MAX_BODY = 64 * 1024;
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // One address per page: www.site.ma/... -> site.ma/... (301). Only for page views: a form sent
+  // to the www address keeps working instead of losing its content in a redirect.
+  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").split(",")[0].trim().toLowerCase();
+  if (host.startsWith("www.") && (request.method === "GET" || request.method === "HEAD")) {
+    return NextResponse.redirect(`https://${host.slice(4)}${pathname}${request.nextUrl.search}`, 301);
+  }
+
   if (
     request.method !== "GET" &&
     request.method !== "HEAD" &&
