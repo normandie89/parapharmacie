@@ -62,7 +62,22 @@ export default async function StoreLayout({ children }: LayoutProps<"/[lang]">) 
 
   return (
     <html lang={locale} dir={dir(locale)} className={`store ${latin.variable} ${arabic.variable}`}>
+      {site.gtmId && (
+        <head>
+          <script
+            // Google Tag Manager. gtmId only matches GTM-[A-Z0-9], checked in site-settings.ts
+            dangerouslySetInnerHTML={{
+              __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${site.gtmId}');`,
+            }}
+          />
+        </head>
+      )}
       <body className="store flex min-h-screen flex-col">
+        {site.gtmId && (
+          <noscript>
+            <iframe src={`https://www.googletagmanager.com/ns.html?id=${site.gtmId}`} height="0" width="0" style={{ display: "none", visibility: "hidden" }} />
+          </noscript>
+        )}
         <CartProvider>
           <Header locale={locale} t={t} menu={menu} bar={bar} />
           <main id="main" className="flex-1">{children}</main>

@@ -7,6 +7,9 @@ import { site } from "@/config/site";
 // Shop details and alert settings, edited in Admin > Paramètres.
 // Stored as one JSON row in Setting; any missing value falls back to src/config/site.ts.
 
+/** Only this exact shape is accepted, so the ID is safe to put inside a script */
+export const GTM_ID = /^GTM-[A-Z0-9]{4,12}$/;
+
 export const SITE_SETTINGS_KEY = "site_settings";
 
 export type SiteSettings = {
@@ -23,6 +26,8 @@ export type SiteSettings = {
   telegramChatId: string;
   notifyOrders: boolean;
   notifyMessages: boolean;
+  // Tracking
+  gtmId: string; // Google Tag Manager container, e.g. GTM-ABC1234 (empty = off)
 };
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
@@ -38,6 +43,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   telegramChatId: "",
   notifyOrders: true,
   notifyMessages: true,
+  gtmId: "",
 };
 
 export function parseSiteSettings(raw: string | null | undefined): SiteSettings {
@@ -51,6 +57,7 @@ export function parseSiteSettings(raw: string | null | undefined): SiteSettings 
     const v = stored[k];
     if (typeof v === typeof out[k]) (out as Record<string, unknown>)[k] = v;
   }
+  if (!GTM_ID.test(out.gtmId)) out.gtmId = "";
   return out;
 }
 

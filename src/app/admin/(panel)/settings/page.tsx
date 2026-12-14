@@ -5,7 +5,7 @@ import { emailConfigured, telegramConfigured } from "@/lib/notify";
 import { Badge, PageHeader } from "@/components/admin/ui";
 import { Checkbox, FormSection, TextField } from "@/components/admin/fields";
 import { ActionForm, SubmitButton } from "@/components/admin/action-form";
-import { detectTelegramChat, saveAlerts, saveShopDetails, sendTestAlert } from "./actions";
+import { detectTelegramChat, saveAlerts, saveShopDetails, saveTracking, sendTestAlert } from "./actions";
 
 export const metadata: Metadata = { title: "Paramètres" };
 
@@ -39,6 +39,19 @@ export default async function SettingsPage() {
         </ActionForm>
 
         <div className="space-y-6">
+          <FormSection title="Suivi des visites" description="Google Tag Manager se charge sur toutes les pages du site (français et arabe), pas dans l'administration.">
+            <ActionForm action={saveTracking} className="space-y-4">
+              <TextField
+                label="Google Tag Manager : identifiant du conteneur"
+                name="gtmId"
+                defaultValue={s.gtmId}
+                placeholder="GTM-ABC1234"
+                hint="Dans Tag Manager, l'identifiant en haut de l'écran. Collez seulement l'identifiant, pas le code. Vide = désactivé."
+              />
+              <SubmitButton>Enregistrer</SubmitButton>
+            </ActionForm>
+          </FormSection>
+
           <FormSection title="Alertes" description="Recevez chaque nouvelle commande et chaque message du site par email et/ou sur Telegram.">
             <div className="flex flex-wrap gap-2 text-sm">
               <Badge tone={email ? "dark" : "outline"}>Email {email ? "configuré" : "non configuré"}</Badge>

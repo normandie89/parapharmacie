@@ -7,7 +7,7 @@ import { requireAdmin } from "@/lib/auth";
 import { bool, str } from "@/lib/form";
 import { TAGS } from "@/lib/cache-tags";
 import { audit } from "@/lib/audit";
-import { SITE_SETTINGS_KEY, readSiteSettings, type SiteSettings } from "@/lib/site-settings";
+import { GTM_ID, SITE_SETTINGS_KEY, readSiteSettings, type SiteSettings } from "@/lib/site-settings";
 import { emailConfigured, sendEmail, sendTelegram, telegramConfigured, telegramRecentChats } from "@/lib/notify";
 import type { ActionState } from "@/components/admin/action-form";
 
@@ -57,6 +57,16 @@ export async function saveAlerts(_prev: ActionState, fd: FormData): Promise<Acti
   await save({ ...s, notifyEmail: emails.join(", "), telegramChatId, notifyOrders: bool(fd, "notifyOrders"), notifyMessages: bool(fd, "notifyMessages") });
   await audit(admin, "Réglages des alertes modifiés", "/admin/settings");
   return { success: "Réglages des alertes enregistrés." };
+}
+
+export async function saveTracking(_prev: ActionState, fd: FormData): Promise<ActionState> {
+  const admin = await requireAdmin("settings");
+  const s = await readSiteSettings();
+  const gtmId = str(fd, "gtmId").toUpperCase().replace(/\s/g, "");
+  if (gtmId && !GTM_ID.test(gtmId)) return { error: "Identifiant invalide : il commence par GTM- (ex : GTM-ABC1234)." };
+  await save({ ...s, gtmId });
+  await audit(admin, gtmId ? `Google Tag Manager activé (${gtmId})` : "Google Tag Manager désactivé", "/admin/settings");
+  return { success: gtmId ? "Google Tag Manager est actif sur le site." : "Google Tag Manager est désactivé." };
 }
 
 export async function sendTestAlert(_prev: ActionState): Promise<ActionState> {

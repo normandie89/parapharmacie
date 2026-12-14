@@ -4,15 +4,16 @@ import type { NextConfig } from "next";
 const csp = [
   "default-src 'self'",
   // Next.js needs inline scripts (page data); no other website may run scripts here
-  "script-src 'self' 'unsafe-inline'" + (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""),
+  // Google Tag Manager (turned on in Admin > Paramètres) loads its scripts from Google
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com" + (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""),
   "style-src 'self' 'unsafe-inline'",
   // Product images can come from image storage (Vercel Blob) or old addresses typed in the admin
   "img-src 'self' data: blob: https:",
   "media-src 'self' https:",
   "font-src 'self' data:",
-  "connect-src 'self'",
+  "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com",
   // Videos and maps embedded in an "HTML" block (same list as EMBED_HOSTS in src/lib/sanitize.ts)
-  "frame-src https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.google.com https://maps.google.com",
+  "frame-src https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.google.com https://maps.google.com https://www.googletagmanager.com",
   "frame-ancestors 'none'",
   "object-src 'none'",
   "base-uri 'self'",
