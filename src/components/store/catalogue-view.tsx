@@ -8,6 +8,7 @@ import { cn, localized } from "@/lib/utils";
 import { ProductGrid } from "./product-card";
 import { SortSelect } from "./sort-select";
 import { CollectionIcon, EspaceIcon } from "@/components/collection-icon";
+import { CollectionNavScroll } from "./collection-nav-scroll";
 import { ESPACES, espaceName } from "@/lib/espaces";
 
 const SORTS: SortOption[] = ["featured", "newest", "price-asc", "price-desc", "name"];
@@ -109,6 +110,7 @@ export async function CatalogueView({
               </div>
             );
           })}
+          <CollectionNavScroll />
         </nav>
       )}
 
@@ -122,6 +124,17 @@ export async function CatalogueView({
           {filters.brand && <input type="hidden" name="brand" value={filters.brand} />}
           <button type="submit" className="button primary">{t.nav.search}</button>
         </div>
+        {/* Phones and tablets: the filters stay folded behind a button so the products come first.
+            A checkbox without a name does the folding (works without JavaScript, never sent with the form). */}
+        <input type="checkbox" id="filters-switch" className="filters-switch sr-only" />
+        <label htmlFor="filters-switch" className="filters-toggle">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+            <path d="M4 6h16M7 12h10M10 18h4" />
+          </svg>
+          {t.catalogue.filters}
+          {filters.brand && <span className="filters-badge">1</span>}
+          <span className="filters-chevron" aria-hidden />
+        </label>
         <div className="catalogue-layout">
           <aside className="filters" aria-label={t.catalogue.filters}>
             <div className="filter-heading">
