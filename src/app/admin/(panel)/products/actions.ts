@@ -31,7 +31,7 @@ export async function saveProduct(_prev: ActionState, fd: FormData): Promise<Act
   const priceOnRequest = bool(fd, "priceOnRequest");
   const p = price(fd, "price") ?? (priceOnRequest ? 0 : null);
   const sale = price(fd, "salePrice");
-  if (p === null || Number.isNaN(p)) return { error: "Prix invalide (ou cochez « Prix sur demande »)." };
+  if (p === null || Number.isNaN(p)) return { error: "Prix invalide (ou cochez « Prix à confirmer »)." };
   if (Number.isNaN(sale)) return { error: "Prix promo invalide." };
   if (sale !== null && sale >= p) return { error: "Le prix promo doit être inférieur au prix normal." };
 

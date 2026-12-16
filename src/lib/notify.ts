@@ -89,18 +89,19 @@ export async function notifyNewOrder(orderId: string) {
   if (!s.notifyOrders) return;
   const o = await db.order.findUnique({ where: { id: orderId }, include: { items: true } });
   if (!o) return;
-  const lines = o.items.map((i) => `- ${i.productName} x ${i.quantity} : ${formatPrice(i.lineTotal)}`).join("\n");
+  const lines = o.items.map((i) => `- ${i.productName} x ${i.quantity} : ${i.priceToConfirm ? "PRIX À CONFIRMER" : formatPrice(i.lineTotal)}`).join("\n");
+  const toConfirm = o.items.filter((i) => i.priceToConfirm).length;
   const text = [
     `Client : ${o.customerName}`,
     `Téléphone : ${o.phone}`,
     "",
     lines,
     "",
-    `Total : ${formatPrice(o.total)} (hors livraison)`,
+    `Total : ${formatPrice(o.total)} (hors livraison)${toConfirm ? `\n${toConfirm} article(s) en prix à confirmer : donnez le prix au client lors de l'appel.` : ""}`,
     o.message ? `\nMessage du client :\n${o.message}` : "",
     `\n${siteUrl()}/admin/orders/${o.id}`,
   ].join("\n");
-  await broadcast(`Nouvelle commande #${o.number} - ${formatPrice(o.total)}`, text);
+  await broadcast(`Nouvelle commande #${o.number} - ${toConfirm ? "prix à confirmer" : formatPrice(o.total)}`, text);
 }
 
 export async function notifyNewSubmission(id: string) {

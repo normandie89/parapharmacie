@@ -11,12 +11,15 @@ export type CartItem = {
   image: string | null;
   quantity: number;
   maxQuantity: number;
+  onRequest?: boolean; // "prix à confirmer": no price yet, the team gives it on the confirmation call
 };
 
 type CartContextValue = {
   items: CartItem[];
   count: number;
   subtotal: number;
+  /** Units of "prix à confirmer" products (not in the subtotal) */
+  toConfirm: number;
   ready: boolean;
   /** Last product added (used to show the "added to cart" toast) */
   lastAdded: { name: string; at: number } | null;
@@ -90,7 +93,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       ready,
       lastAdded,
       count: items.reduce((n, i) => n + i.quantity, 0),
-      subtotal: items.reduce((n, i) => n + i.price * i.quantity, 0),
+      subtotal: items.reduce((n, i) => n + (i.onRequest ? 0 : i.price * i.quantity), 0),
+      toConfirm: items.reduce((n, i) => n + (i.onRequest ? i.quantity : 0), 0),
       add,
       setQuantity,
       remove,

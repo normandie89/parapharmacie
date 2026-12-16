@@ -45,6 +45,7 @@ export default async function OrderPage({ params }: PageProps<"/admin/orders/[id
   const failed = byStatus.filter((g) => g.status === "CANCELLED" || g.status === "RETURNED").reduce((n, g) => n + g._count, 0);
   const delivered = byStatus.find((g) => g.status === "DELIVERED")?._count ?? 0;
   const editable = EDITABLE.includes(order.status);
+  const toConfirm = order.items.filter((i) => i.priceToConfirm);
 
   const st = ORDER_STATUS[order.status];
   const waText = `Bonjour ${order.customerName}, nous vous contactons au sujet de votre commande n°${order.number}.`;
@@ -58,6 +59,7 @@ export default async function OrderPage({ params }: PageProps<"/admin/orders/[id
         actions={
           <>
             <Badge tone={st.tone}>{st.label}</Badge>
+            {toConfirm.length > 0 && <Badge tone="outline">Prix à confirmer</Badge>}
             {blocked && <Badge tone="dark">Numéro bloqué</Badge>}
             <a className="btn-secondary" href={`/admin/print/slips?ids=${order.id}`} target="_blank" rel="noreferrer">
               <Icon name="print" /> Bordereau
@@ -103,6 +105,16 @@ export default async function OrderPage({ params }: PageProps<"/admin/orders/[id
             </div>
           </section>
 
+          {toConfirm.length > 0 && (
+            <div className="card border-2 border-black p-4 text-sm">
+              <p className="font-semibold">{toConfirm.length} article(s) en prix à confirmer</p>
+              <p className="mt-1 text-slate-600">
+                Le client a commandé sans prix affiché. Donnez-lui le prix au téléphone, puis indiquez-le dans « Modifier la commande »
+                ci-dessous. La commande ne peut pas être confirmée avant.
+              </p>
+            </div>
+          )}
+
           <section>
             <h2 className="mb-3 font-semibold">Articles</h2>
             <Table head={["Produit", "Prix", "Qté", "Total"]}>
@@ -117,9 +129,9 @@ export default async function OrderPage({ params }: PageProps<"/admin/orders/[id
                       <span>{item.productName}</span>
                     </div>
                   </Td>
-                  <Td>{formatPrice(item.unitPrice)}</Td>
+                  <Td>{item.priceToConfirm ? <Badge tone="outline">À confirmer</Badge> : formatPrice(item.unitPrice)}</Td>
                   <Td>{item.quantity}</Td>
-                  <Td className="font-medium">{formatPrice(item.lineTotal)}</Td>
+                  <Td className="font-medium">{item.priceToConfirm ? "—" : formatPrice(item.lineTotal)}</Td>
                 </tr>
               ))}
               <tr>
@@ -138,7 +150,10 @@ export default async function OrderPage({ params }: PageProps<"/admin/orders/[id
                 <Td className="font-semibold">Total à encaisser</Td>
                 <Td />
                 <Td />
-                <Td className="font-semibold">{formatPrice(order.total)}</Td>
+                <Td className="font-semibold">
+                  {formatPrice(order.total)}
+                  {toConfirm.length > 0 && <span className="block text-xs font-normal text-slate-500">+ prix à confirmer</span>}
+                </Td>
               </tr>
             </Table>
           </section>
@@ -160,12 +175,28 @@ export default async function OrderPage({ params }: PageProps<"/admin/orders/[id
               {editable && (
                 <>
                   <div className="space-y-2">
-                    <p className="text-sm font-medium text-slate-700">Quantités (0 pour retirer l&apos;article)</p>
+                    <div className="flex items-center justify-between gap-3 text-xs font-medium text-slate-500">
+                      <span>Article</span>
+                      <span className="flex gap-3"><span className="w-28">Prix unitaire (DH)</span><span className="w-20">Qté (0 = retirer)</span></span>
+                    </div>
                     {order.items.map((item) => (
-                      <label key={item.id} className="flex items-center justify-between gap-3 text-sm">
-                        <span className="min-w-0 truncate">{item.productName}</span>
-                        <input type="number" name={`qty_${item.id}`} min={0} max={99} defaultValue={item.quantity} className="input w-20" />
-                      </label>
+                      <div key={item.id} className="flex items-center justify-between gap-3 text-sm">
+                        <span className="min-w-0 truncate">
+                          {item.productName}
+                          {item.priceToConfirm && <span className="ms-2 text-xs font-semibold">· prix à confirmer</span>}
+                        </span>
+                        <span className="flex shrink-0 gap-3">
+                          <input
+                            name={`price_${item.id}`}
+                            inputMode="decimal"
+                            aria-label={`Prix unitaire de ${item.productName}`}
+                            defaultValue={item.priceToConfirm ? "" : String(item.unitPrice)}
+                            placeholder={item.priceToConfirm ? "à indiquer" : undefined}
+                            className={item.priceToConfirm ? "input w-28 border-2 border-black" : "input w-28"}
+                          />
+                          <input type="number" name={`qty_${item.id}`} min={0} max={99} defaultValue={item.quantity} aria-label={`Quantité de ${item.productName}`} className="input w-20" />
+                        </span>
+                      </div>
                     ))}
                   </div>
                   <div className="grid gap-3 sm:grid-cols-[1fr_90px_130px]">

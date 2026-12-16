@@ -69,7 +69,7 @@ export default async function SlipsPage({ searchParams }: PageProps<"/admin/prin
                 <tr key={i.id} className="border-t border-neutral-200">
                   <td className="py-1.5">{i.productName}</td>
                   <td className="py-1.5 text-center">{i.quantity}</td>
-                  <td className="py-1.5 text-right">{formatPrice(i.lineTotal)}</td>
+                  <td className="py-1.5 text-right">{i.priceToConfirm ? "À confirmer" : formatPrice(i.lineTotal)}</td>
                 </tr>
               ))}
               {Number(o.shippingFee) > 0 && (
@@ -90,6 +90,7 @@ export default async function SlipsPage({ searchParams }: PageProps<"/admin/prin
             <div className="border-2 border-black px-4 py-2 text-right">
               <p className="text-xs uppercase tracking-wide">À encaisser</p>
               <p className="text-2xl font-bold">{formatPrice(o.total)}</p>
+              {o.items.some((i) => i.priceToConfirm) && <p className="text-xs">+ prix à confirmer</p>}
             </div>
           </div>
         </section>

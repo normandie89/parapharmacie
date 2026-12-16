@@ -18,7 +18,7 @@ export async function GET(req: Request) {
   });
   const money = (v: unknown) => (v === null || v === undefined ? "" : toNumber(v as number).toFixed(2).replace(".", ","));
   const csv = toCsv([
-    ["id", "Référence", "Nom", "Marque", "Collections", "Prix", "Prix promo", "Prix sur demande", "Stock", "Statut"],
+    ["id", "Référence", "Nom", "Marque", "Collections", "Prix", "Prix promo", "Prix à confirmer", "Stock", "Statut"],
     ...products.map((p) => [
       p.id,
       p.sku,

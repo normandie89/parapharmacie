@@ -30,7 +30,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
       orderBy: { createdAt: "desc" },
       skip: (page - 1) * PER_PAGE,
       take: PER_PAGE,
-      include: { _count: { select: { items: true } } },
+      include: { _count: { select: { items: true } }, items: { where: { priceToConfirm: true }, select: { id: true }, take: 1 } },
     }),
     db.order.count({ where }),
   ]);
@@ -95,7 +95,10 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
                 ) : null}
               </Td>
               <Td>{o._count.items}</Td>
-              <Td className="font-medium">{formatPrice(o.total)}</Td>
+              <Td className="font-medium">
+                {formatPrice(o.total)}
+                {o.items.length > 0 && <span className="ms-2"><Badge tone="outline">Prix à confirmer</Badge></span>}
+              </Td>
               <Td>
                 <Badge tone={ORDER_STATUS[o.status].tone}>{ORDER_STATUS[o.status].label}</Badge>
               </Td>

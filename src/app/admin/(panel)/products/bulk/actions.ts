@@ -139,7 +139,7 @@ export async function applyToSelection(_prev: ActionState, fd: FormData): Promis
   await audit(admin, `Action groupée (${label}) : ${n} produit(s)`, "/admin/products/bulk");
   revalidatePath("/admin/products/bulk");
   const skipped = op === "pricePct" || op === "promoPct" ? products.length - priced.length : 0;
-  return { success: `${n} produit(s) mis à jour (${label}).${skipped ? ` ${skipped} produit(s) « prix sur demande » ignoré(s).` : ""}` };
+  return { success: `${n} produit(s) mis à jour (${label}).${skipped ? ` ${skipped} produit(s) « prix à confirmer » ignoré(s).` : ""}` };
 }
 
 // ─────────────── Excel import ───────────────
@@ -150,7 +150,7 @@ const COLUMNS: Record<string, keyof Patch | "id" | "sku"> = {
   reference: "sku", sku: "sku", ref: "sku",
   prix: "price", price: "price",
   prixpromo: "salePrice", promo: "salePrice", saleprice: "salePrice",
-  prixsurdemande: "priceOnRequest", surdemande: "priceOnRequest",
+  prixsurdemande: "priceOnRequest", surdemande: "priceOnRequest", prixaconfirmer: "priceOnRequest", aconfirmer: "priceOnRequest",
   stock: "stock", quantite: "stock",
   statut: "status", status: "status",
 };

@@ -97,7 +97,7 @@ model Product {
   sku               String?       @unique
   price             Decimal       @db.Decimal(10, 2) // MAD
   salePrice         Decimal?      @db.Decimal(10, 2) // MAD, optional promo price
-  priceOnRequest    Boolean       @default(false) // no price shown: "Demander le prix" button instead of "Ajouter au panier"
+  priceOnRequest    Boolean       @default(false) // no price shown: "Prix à confirmer", can still be ordered (price given on the confirmation call)
   stock             Int           @default(0)
   lowStockThreshold Int           @default(5)
   volume            String? // e.g. "50 ml", "200 g"
@@ -221,6 +221,8 @@ model OrderItem {
   unitPrice   Decimal  @db.Decimal(10, 2)
   quantity    Int
   lineTotal   Decimal  @db.Decimal(10, 2)
+  priceToConfirm Boolean @default(false) // ordered without a price: the team sets it after the call
+  stockTracked   Boolean @default(true) // false for "prix à confirmer" products: stock was not taken, so never given back
 
   @@index([orderId])
 }

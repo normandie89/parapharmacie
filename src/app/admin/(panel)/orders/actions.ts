@@ -16,6 +16,8 @@ import type { ActionState } from "@/components/admin/action-form";
 const RELEASES_STOCK: OrderStatus[] = ["CANCELLED", "RETURNED"];
 // Articles can be changed until the order is shipped
 const EDITABLE: OrderStatus[] = ["NEW", "CONFIRMED"];
+// An order can only move on once every article has a price
+const NEEDS_PRICES: OrderStatus[] = ["CONFIRMED", "SHIPPED", "DELIVERED"];
 
 const round = (n: number) => Math.round(n * 100) / 100;
 
@@ -28,6 +30,9 @@ export async function updateOrderStatus(_prev: ActionState, fd: FormData): Promi
   const order = await db.order.findUnique({ where: { id }, include: { items: true } });
   if (!order) return { error: "Commande introuvable." };
   if (order.status === status) return { error: "La commande a déjà ce statut." };
+  if (NEEDS_PRICES.includes(status) && order.items.some((i) => i.priceToConfirm)) {
+    return { error: "Indiquez d'abord le prix des articles « prix à confirmer » (Modifier la commande)." };
+  }
 
   const wasReleased = RELEASES_STOCK.includes(order.status);
   const willRelease = RELEASES_STOCK.includes(status);
@@ -40,7 +45,7 @@ export async function updateOrderStatus(_prev: ActionState, fd: FormData): Promi
     }),
     ...(stockDelta
       ? order.items
-          .filter((i) => i.productId)
+          .filter((i) => i.productId && i.stockTracked)
           .map((i) =>
             db.product.update({
               where: { id: i.productId! },
@@ -76,12 +81,19 @@ export async function editOrder(_prev: ActionState, fd: FormData): Promise<Actio
   const city = optStr(fd, "city")?.slice(0, 120) ?? null;
 
   const editable = EDITABLE.includes(order.status);
-  const changes: { itemId: string; productId: string | null; name: string; from: number; to: number }[] = [];
+  const changes: { itemId: string; productId: string | null; tracked: boolean; name: string; from: number; to: number; unit: number; priced: boolean }[] = [];
   if (editable) {
     for (const item of order.items) {
       if (!fd.has(`qty_${item.id}`)) continue;
       const to = Math.min(99, Math.max(0, int(fd, `qty_${item.id}`, item.quantity)));
-      if (to !== item.quantity) changes.push({ itemId: item.id, productId: item.productId, name: item.productName, from: item.quantity, to });
+      // Unit price: empty keeps the current one ("prix à confirmer" stays to confirm)
+      const typed = price(fd, `price_${item.id}`);
+      if (typed !== null && (Number.isNaN(typed) || typed > 1_000_000)) return { error: `Prix invalide pour « ${item.productName} ».` };
+      const unit = typed ?? toNumber(item.unitPrice);
+      const priced = typed !== null && (item.priceToConfirm || typed !== toNumber(item.unitPrice));
+      if (to !== item.quantity || priced) {
+        changes.push({ itemId: item.id, productId: item.productId, tracked: item.stockTracked, name: item.productName, from: item.quantity, to, unit, priced });
+      }
     }
   }
   const addId = editable ? str(fd, "addProduct") : "";
@@ -89,9 +101,10 @@ export async function editOrder(_prev: ActionState, fd: FormData): Promise<Actio
   const addPrice = price(fd, "addPrice");
   if (addPrice !== null && Number.isNaN(addPrice)) return { error: "Prix unitaire invalide." };
   const added = addId
-    ? await db.product.findUnique({ where: { id: addId }, select: { id: true, nameFr: true, price: true, salePrice: true } })
+    ? await db.product.findUnique({ where: { id: addId }, select: { id: true, nameFr: true, price: true, salePrice: true, priceOnRequest: true } })
     : null;
   if (addId && !added) return { error: "Produit introuvable." };
+  if (added?.priceOnRequest && addPrice === null) return { error: `« ${added.nameFr} » est en prix à confirmer : indiquez son prix unitaire.` };
 
   const remaining = order.items.length - changes.filter((c) => c.to === 0).length + (added && !order.items.some((i) => i.productId === added.id) ? 1 : 0);
   if (remaining === 0) return { error: "La commande doit garder au moins un article. Pour l'annuler, changez son statut." };
@@ -110,23 +123,43 @@ export async function editOrder(_prev: ActionState, fd: FormData): Promise<Actio
       };
 
       for (const c of changes) {
-        await take(c.productId, c.to - c.from, c.name);
-        const item = order.items.find((i) => i.id === c.itemId)!;
+        if (c.tracked) await take(c.productId, c.to - c.from, c.name);
         if (c.to === 0) await tx.orderItem.delete({ where: { id: c.itemId } });
-        else await tx.orderItem.update({ where: { id: c.itemId }, data: { quantity: c.to, lineTotal: round(toNumber(item.unitPrice) * c.to) } });
-        log.push(c.to === 0 ? `retrait de ${c.name}` : `${c.name} : ${c.from} → ${c.to}`);
+        else
+          await tx.orderItem.update({
+            where: { id: c.itemId },
+            data: { quantity: c.to, unitPrice: c.unit, lineTotal: round(c.unit * c.to), ...(c.priced ? { priceToConfirm: false } : {}) },
+          });
+        if (c.to === 0) log.push(`retrait de ${c.name}`);
+        else {
+          if (c.to !== c.from) log.push(`${c.name} : ${c.from} → ${c.to}`);
+          if (c.priced) log.push(`prix de ${c.name} : ${c.unit} DH`);
+        }
       }
 
       if (added) {
-        await take(added.id, addQty, added.nameFr);
         const existing = await tx.orderItem.findFirst({ where: { orderId: id, productId: added.id } });
+        // "Prix à confirmer" products never take stock (same as when ordered on the site)
+        if (existing ? existing.stockTracked : !added.priceOnRequest) await take(added.id, addQty, added.nameFr);
         if (existing) {
           const q = existing.quantity + addQty;
-          await tx.orderItem.update({ where: { id: existing.id }, data: { quantity: q, lineTotal: round(toNumber(existing.unitPrice) * q) } });
+          const unit = addPrice ?? toNumber(existing.unitPrice);
+          await tx.orderItem.update({
+            where: { id: existing.id },
+            data: { quantity: q, unitPrice: unit, lineTotal: round(unit * q), ...(addPrice !== null ? { priceToConfirm: false } : {}) },
+          });
         } else {
           const unit = addPrice ?? toNumber(added.salePrice ?? added.price);
           await tx.orderItem.create({
-            data: { orderId: id, productId: added.id, productName: added.nameFr, unitPrice: unit, quantity: addQty, lineTotal: round(unit * addQty) },
+            data: {
+              orderId: id,
+              productId: added.id,
+              productName: added.nameFr,
+              unitPrice: unit,
+              quantity: addQty,
+              lineTotal: round(unit * addQty),
+              stockTracked: !added.priceOnRequest,
+            },
           });
         }
         log.push(`ajout de ${added.nameFr} x ${addQty}`);

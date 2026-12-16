@@ -35,17 +35,15 @@ export function ProductCard({ product, locale, t }: { product: ProductCardData; 
         )}
         <h3><Link href={url}>{name}</Link></h3>
         {product.volume && <p className="product-meta">{product.volume}</p>}
-        {product.priceOnRequest ? (
-          <div className="product-price">
-            <span className="price on-request">{t.product.priceOnRequest}</span>
-            <Link href={`${url}#prix`} className="ask-price">{t.product.askPrice}</Link>
-          </div>
-        ) : (
         <div className="product-price">
-          <span className={product.salePrice ? "price sale" : "price"}>
-            {formatPrice(price, locale)}
-            {product.salePrice && <del>{formatPrice(product.price, locale)}</del>}
-          </span>
+          {product.priceOnRequest ? (
+            <span className="price on-request">{t.product.priceOnRequest}</span>
+          ) : (
+            <span className={product.salePrice ? "price sale" : "price"}>
+              {formatPrice(price, locale)}
+              {product.salePrice && <del>{formatPrice(product.price, locale)}</del>}
+            </span>
+          )}
           <QuickAdd
             label={`${t.product.addToCart} — ${name}`}
             item={{
@@ -53,13 +51,14 @@ export function ProductCard({ product, locale, t }: { product: ProductCardData; 
               slug: product.slug,
               nameFr: product.nameFr,
               nameAr: product.nameAr,
-              price,
+              price: product.priceOnRequest ? 0 : price,
               image: product.image,
-              maxQuantity: Math.min(product.stock, 10), // 10 per product per order (checked again on the server)
+              // 10 per product per order (checked again on the server); "prix à confirmer" has no stock check
+              maxQuantity: product.priceOnRequest ? 10 : Math.min(product.stock, 10),
+              onRequest: product.priceOnRequest || undefined,
             }}
           />
         </div>
-        )}
       </div>
     </article>
   );

@@ -89,7 +89,7 @@ export default async function BulkProductsPage({ searchParams }: PageProps<"/adm
           <h2 className="font-semibold">Via Excel</h2>
           <ol className="mt-1 list-decimal space-y-0.5 ps-5 text-sm text-slate-500">
             <li>Exportez les produits (avec les filtres ci-dessus).</li>
-            <li>Dans Excel, modifiez les colonnes Prix, Prix promo, Prix sur demande, Stock ou Statut. Ne changez pas la colonne « id ».</li>
+            <li>Dans Excel, modifiez les colonnes Prix, Prix promo, Prix à confirmer, Stock ou Statut. Ne changez pas la colonne « id ».</li>
             <li>Enregistrez au format CSV, puis importez le fichier.</li>
           </ol>
           <div className="mt-4 flex flex-wrap items-end gap-3">
@@ -114,7 +114,7 @@ export default async function BulkProductsPage({ searchParams }: PageProps<"/adm
                   <th className="px-3 py-3 font-medium">Produit</th>
                   <th className="px-3 py-3 font-medium">Prix (DH)</th>
                   <th className="px-3 py-3 font-medium">Promo (DH)</th>
-                  <th className="px-3 py-3 font-medium">Sur demande</th>
+                  <th className="px-3 py-3 font-medium">À confirmer</th>
                   <th className="px-3 py-3 font-medium">Stock</th>
                   <th className="px-3 py-3 font-medium">Statut</th>
                 </tr>
@@ -133,7 +133,7 @@ export default async function BulkProductsPage({ searchParams }: PageProps<"/adm
                     </td>
                     <td className="px-3 py-2"><input className="input w-28" name={`p.${p.id}.price`} defaultValue={money(p.price)} inputMode="decimal" aria-label={`Prix de ${p.nameFr}`} /></td>
                     <td className="px-3 py-2"><input className="input w-28" name={`p.${p.id}.salePrice`} defaultValue={money(p.salePrice)} inputMode="decimal" placeholder="—" aria-label={`Prix promo de ${p.nameFr}`} /></td>
-                    <td className="px-3 py-2 text-center"><input type="checkbox" className="size-4 accent-black" name={`p.${p.id}.priceOnRequest`} defaultChecked={p.priceOnRequest} aria-label={`Prix sur demande pour ${p.nameFr}`} /></td>
+                    <td className="px-3 py-2 text-center"><input type="checkbox" className="size-4 accent-black" name={`p.${p.id}.priceOnRequest`} defaultChecked={p.priceOnRequest} aria-label={`Prix à confirmer pour ${p.nameFr}`} /></td>
                     <td className="px-3 py-2"><input className="input w-20" name={`p.${p.id}.stock`} defaultValue={p.stock} inputMode="numeric" aria-label={`Stock de ${p.nameFr}`} /></td>
                     <td className="px-3 py-2">
                       <select className="input w-32" name={`p.${p.id}.status`} defaultValue={p.status} aria-label={`Statut de ${p.nameFr}`}>

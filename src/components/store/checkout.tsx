@@ -11,7 +11,7 @@ import { href } from "@/lib/routes";
 import { formatPrice } from "@/lib/utils";
 
 export function CartAndCheckout({ locale, t }: { locale: Locale; t: Pick<Dictionary, "cart" | "errors" | "product"> }) {
-  const { items, subtotal, ready, setQuantity, remove, clear } = useCart();
+  const { items, subtotal, toConfirm, ready, setQuantity, remove, clear } = useCart();
   const [state, action, pending] = useActionState<StoreFormState, FormData>(placeOrder, undefined);
 
   const success = state?.ok ? state : null;
@@ -59,7 +59,7 @@ export function CartAndCheckout({ locale, t }: { locale: Locale; t: Pick<Diction
               </Link>
               <div className="grid gap-2">
                 <Link href={href(locale, `/${item.slug}`)} className="font-semibold hover:underline">{name}</Link>
-                <span className="muted">{formatPrice(item.price, locale)}</span>
+                {item.onRequest ? <span className="to-confirm">{t.cart.toConfirm}</span> : <span className="muted">{formatPrice(item.price, locale)}</span>}
                 <div className="flex flex-wrap items-center gap-3">
                   <div className="qty-control" aria-label={t.product.quantity}>
                     <button type="button" onClick={() => setQuantity(item.productId, item.quantity - 1)} aria-label="-">−</button>
@@ -71,7 +71,7 @@ export function CartAndCheckout({ locale, t }: { locale: Locale; t: Pick<Diction
                   </button>
                 </div>
               </div>
-              <p className="font-bold">{formatPrice(item.price * item.quantity, locale)}</p>
+              <p className="font-bold">{item.onRequest ? "—" : formatPrice(item.price * item.quantity, locale)}</p>
             </div>
           );
         })}
@@ -80,8 +80,10 @@ export function CartAndCheckout({ locale, t }: { locale: Locale; t: Pick<Diction
       <div className="checkout-box">
         <div className="flex justify-between text-xl font-bold">
           <span>{t.cart.total}</span>
-          <span>{formatPrice(subtotal, locale)}</span>
+          <span>{subtotal > 0 || !toConfirm ? formatPrice(subtotal, locale) : t.cart.toConfirm}</span>
         </div>
+        {toConfirm > 0 && subtotal > 0 && <p className="cart-to-confirm">{t.cart.plusToConfirm.replace("{n}", String(toConfirm))}</p>}
+        {toConfirm > 0 && <p className="muted">{t.cart.toConfirmNote}</p>}
         <p className="muted">{t.cart.deliveryNote}</p>
         <hr className="border-[var(--line)]" />
         <div>
@@ -117,7 +119,7 @@ export function CartAndCheckout({ locale, t }: { locale: Locale; t: Pick<Diction
             <textarea name="message" rows={3} />
           </label>
           <button type="submit" disabled={pending} className="button primary justify-center">
-            {pending ? t.cart.submitting : `${t.cart.submit} — ${formatPrice(subtotal, locale)}`}
+            {pending ? t.cart.submitting : toConfirm ? t.cart.submit : `${t.cart.submit} — ${formatPrice(subtotal, locale)}`}
           </button>
         </form>
       </div>

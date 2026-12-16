@@ -34,7 +34,7 @@ export async function GET(req: Request) {
     o.phone,
     o.city,
     o.address,
-    o.items.map((i) => `${i.productName} x ${i.quantity}`).join(" | "),
+    o.items.map((i) => `${i.productName} x ${i.quantity}${i.priceToConfirm ? " (prix à confirmer)" : ""}`).join(" | "),
     o.items.reduce((n, i) => n + i.quantity, 0),
     num(o.subtotal),
     num(o.shippingFee),

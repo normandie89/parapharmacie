@@ -82,24 +82,28 @@ export async function placeOrder(_prev: StoreFormState, fd: FormData): Promise<S
   // Numbers blocked by the team after fake or refused orders
   if (await db.blockedPhone.findUnique({ where: { phone: phone! } })) return { ok: false, error: t.errors.blocked };
 
-  // Prices and stock always come from the database, never from the browser
+  // Prices and stock always come from the database, never from the browser.
+  // "Prix à confirmer" products have no price and no stock check: the team gives the price on the call.
   const products = await db.product.findMany({
-    where: { id: { in: cart.map((c) => c.productId) }, status: "PUBLISHED", priceOnRequest: false },
-    select: { id: true, nameFr: true, price: true, salePrice: true, stock: true },
+    where: { id: { in: cart.map((c) => c.productId) }, status: "PUBLISHED" },
+    select: { id: true, nameFr: true, price: true, salePrice: true, stock: true, priceOnRequest: true },
   });
   const lines = cart.map((c) => ({ ...c, product: products.find((p) => p.id === c.productId) }));
-  if (lines.some((l) => !l.product || l.product.stock < l.quantity)) {
+  if (lines.some((l) => !l.product || (!l.product.priceOnRequest && l.product.stock < l.quantity))) {
     return { ok: false, error: t.errors.unavailable, refresh: true };
   }
 
   const items = lines.map(({ product, quantity }) => {
-    const unit = toNumber(product!.salePrice ?? product!.price);
+    const toConfirm = product!.priceOnRequest;
+    const unit = toConfirm ? 0 : toNumber(product!.salePrice ?? product!.price);
     return {
       productId: product!.id,
       productName: product!.nameFr,
       unitPrice: unit,
       quantity,
       lineTotal: Math.round(unit * quantity * 100) / 100,
+      priceToConfirm: toConfirm,
+      stockTracked: !toConfirm,
     };
   });
   const subtotal = items.reduce((n, i) => n + i.lineTotal, 0);
@@ -108,6 +112,7 @@ export async function placeOrder(_prev: StoreFormState, fd: FormData): Promise<S
     const order = await db.$transaction(async (tx) => {
       // Decrement stock only if enough is left (protects against two simultaneous orders)
       for (const item of items) {
+        if (!item.stockTracked) continue;
         const res = await tx.product.updateMany({
           where: { id: item.productId, stock: { gte: item.quantity } },
           data: { stock: { decrement: item.quantity } },

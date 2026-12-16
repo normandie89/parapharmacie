@@ -11,7 +11,6 @@ import { formatPrice, localized } from "@/lib/utils";
 import { CatalogueView, GridSkeleton, parseFilters } from "@/components/store/catalogue-view";
 import { ProductRail } from "@/components/store/product-card";
 import { BuyLine, ProductGallery } from "@/components/store/product-detail";
-import { PriceRequest } from "@/components/store/price-request";
 import { getSiteSettings } from "@/lib/site-settings";
 import { siteUrl } from "@/lib/seo";
 import { RichText } from "@/components/store/rich-text";
@@ -223,31 +222,32 @@ async function ProductPage({ slug, locale, t }: { slug: string; locale: Locale; 
             </p>
           )}
           {shortDesc && <p className="detail-short">{shortDesc}</p>}
-          {p.priceOnRequest ? (
-            <PriceRequest
-              locale={locale}
-              product={`${p.nameFr}${p.sku ? ` (réf. ${p.sku})` : ""} — ${siteUrl()}/${p.slug}`}
-              whatsappHref={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`${t.product.askPriceMessage.replace("{name}", name)}\n${siteUrl()}${href(locale, `/${p.slug}`)}`)}`}
-              labels={{
-                askPrice: t.product.askPrice,
-                askPriceText: t.product.askPriceText,
-                askPriceWhatsapp: t.product.askPriceWhatsapp,
-                askPriceNote: t.product.askPriceNote,
-                askPriceSent: t.product.askPriceSent,
-                name: t.contact.name,
-                phone: t.contact.phone,
-                submitting: t.contact.submitting,
-              }}
-            />
-          ) : (
-            <>
-              <BuyLine
-                item={{ productId: p.id, slug: p.slug, nameFr: p.nameFr, nameAr: p.nameAr, price, image: p.image, maxQuantity: Math.min(p.stock, 10) }}
-                labels={{ add: t.product.addToCart, outOfStock: t.product.outOfStock, quantity: t.product.quantity }}
-              />
-              <p className="muted mt-4">{t.product.codNote}</p>
-            </>
-          )}
+          <BuyLine
+            item={{
+              productId: p.id,
+              slug: p.slug,
+              nameFr: p.nameFr,
+              nameAr: p.nameAr,
+              price: p.priceOnRequest ? 0 : price,
+              image: p.image,
+              // "Prix à confirmer": no stock check, the team confirms on the call (10 per order, as for every product)
+              maxQuantity: p.priceOnRequest ? 10 : Math.min(p.stock, 10),
+              onRequest: p.priceOnRequest || undefined,
+            }}
+            labels={{ add: t.product.addToCart, outOfStock: t.product.outOfStock, quantity: t.product.quantity }}
+          />
+          {p.priceOnRequest ? <p className="price-confirm-note">{t.product.priceToConfirmNote}</p> : <p className="muted mt-4">{t.product.codNote}</p>}
+          <a
+            className="button whatsapp-button whatsapp-order"
+            href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`${t.product.whatsappMessage.replace("{name}", name)}\n${siteUrl()}${href(locale, `/${p.slug}`)}`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden>
+              <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z" />
+            </svg>
+            {t.product.whatsappOrder}
+          </a>
           <Link className="detail-advice" href={href(locale, "/contact")}>
             {t.product.advice}
             <span>{t.product.adviceCta}</span>
