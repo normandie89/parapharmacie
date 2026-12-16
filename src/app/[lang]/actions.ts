@@ -11,9 +11,10 @@ import ar from "@/i18n/dictionaries/ar";
 import { normalizeMoroccanPhone, toNumber } from "@/lib/utils";
 import { clientIp, hit, keyOf } from "@/lib/rate-limit";
 import { notifyNewOrder, notifyNewSubmission } from "@/lib/notify";
+import type { AnalyticsItem } from "@/lib/analytics";
 
 export type StoreFormState =
-  | { ok: true; orderNumber?: number }
+  | { ok: true; orderNumber?: number; purchase?: { transaction_id: string; value: number; items: AnalyticsItem[] } }
   | { ok: false; error: string; fieldErrors?: Partial<Record<"name" | "phone" | "message", string>>; refresh?: boolean }
   | undefined;
 
@@ -134,7 +135,13 @@ export async function placeOrder(_prev: StoreFormState, fd: FormData): Promise<S
     });
     updateTag(TAGS.products);
     after(() => notifyNewOrder(order.id).catch((e) => console.error("Order alert failed:", e)));
-    return { ok: true, orderNumber: order.number };
+    // For Google Analytics: "prix à confirmer" articles count at 0 until the team sets their price
+    const purchase = {
+      transaction_id: String(order.number),
+      value: subtotal,
+      items: items.map((i) => ({ item_id: i.productId, item_name: i.productName, price: i.unitPrice, quantity: i.quantity })),
+    };
+    return { ok: true, orderNumber: order.number, purchase };
   } catch (e) {
     if (e instanceof Error && e.message === "OUT_OF_STOCK") {
       return { ok: false, error: t.errors.unavailable, refresh: true };

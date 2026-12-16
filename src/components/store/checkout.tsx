@@ -9,6 +9,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/fr";
 import { href } from "@/lib/routes";
 import { formatPrice } from "@/lib/utils";
+import { trackPurchase } from "@/lib/analytics";
 
 export function CartAndCheckout({ locale, t }: { locale: Locale; t: Pick<Dictionary, "cart" | "errors" | "product"> }) {
   const { items, subtotal, toConfirm, ready, setQuantity, remove, clear } = useCart();
@@ -16,7 +17,9 @@ export function CartAndCheckout({ locale, t }: { locale: Locale; t: Pick<Diction
 
   const success = state?.ok ? state : null;
   useEffect(() => {
-    if (success) clear();
+    if (!success) return;
+    clear();
+    if (success.purchase) trackPurchase(success.purchase);
   }, [success, clear]);
 
   if (success) {

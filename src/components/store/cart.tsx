@@ -1,5 +1,6 @@
 "use client";
 
+import { trackAddToCart } from "@/lib/analytics";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 export type CartItem = {
@@ -60,6 +61,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const add = useCallback<CartContextValue["add"]>((item, quantity = 1) => {
     setLastAdded({ name: document.documentElement.lang === "ar" ? item.nameAr : item.nameFr, at: Date.now() });
+    trackAddToCart({ item_id: item.productId, item_name: item.nameFr, price: item.onRequest ? 0 : item.price, quantity });
     setItems((prev) => {
       const existing = prev.find((i) => i.productId === item.productId);
       if (existing) {
