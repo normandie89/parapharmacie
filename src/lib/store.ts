@@ -276,7 +276,7 @@ export async function getPosts(limit?: number) {
   "use cache";
   cacheLife("hours");
   cacheTag(TAGS.blog);
-  return db.blogPost.findMany({
+  const rows = await db.blogPost.findMany({
     where: visiblePost(),
     orderBy: { publishedAt: "desc" },
     take: limit,
@@ -287,11 +287,16 @@ export async function getPosts(limit?: number) {
       titleAr: true,
       excerptFr: true,
       excerptAr: true,
+      contentFr: true,
+      contentAr: true,
       coverImage: true,
       publishedAt: true,
-      category: { select: { nameFr: true, nameAr: true } },
+      category: { select: { slug: true, nameFr: true, nameAr: true } },
     },
   });
+  // Reading time (about 200 words a minute) instead of the full text
+  const minutes = (text: string) => Math.max(1, Math.round(text.split(/\s+/).length / 200));
+  return rows.map(({ contentFr, contentAr, ...p }) => ({ ...p, minutesFr: minutes(contentFr), minutesAr: minutes(contentAr) }));
 }
 
 export async function getPost(slug: string) {
