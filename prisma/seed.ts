@@ -173,6 +173,39 @@ async function createFaqPage() {
   await prisma.setting.create({ data: { key: flag, value: new Date().toISOString() } });
 }
 
+// Blog articles written for the site (prisma/data/blog-articles.json), saved as DRAFTS so they
+// can be read and published from Admin > Blog. Runs once (Setting flag); an article whose
+// address is already used is skipped, so nothing written in the admin is overwritten.
+async function importBlogArticles() {
+  const flag = "blogArticles:v1";
+  if (await prisma.setting.findUnique({ where: { key: flag } })) return;
+  type Article = {
+    slug: string; titleFr: string; titleAr: string; excerptFr: string; excerptAr: string;
+    contentFr: string; contentAr: string; coverImage: string; metaTitle: string; metaDescription: string;
+    category: string; products: string[]; blocks: unknown[];
+  };
+  const articles: Article[] = JSON.parse(readFileSync(join(__dirname, "data", "blog-articles.json"), "utf8"));
+  let created = 0;
+  for (const { category, products, blocks, ...a } of articles) {
+    if (await prisma.blogPost.findUnique({ where: { slug: a.slug } })) continue;
+    const cat = await prisma.blogCategory.findUnique({ where: { slug: category } });
+    const found = await prisma.product.findMany({ where: { slug: { in: products } }, select: { id: true, slug: true } });
+    const ordered = products.flatMap((s) => found.filter((p) => p.slug === s).map((p) => ({ id: p.id })));
+    await prisma.blogPost.create({
+      data: {
+        ...a,
+        blocks: blocks as object[],
+        status: "DRAFT",
+        categoryId: cat?.id ?? null,
+        products: { connect: ordered },
+      },
+    });
+    created++;
+  }
+  await prisma.setting.create({ data: { key: flag, value: new Date().toISOString() } });
+  console.log(`Blog articles: ${created} drafts created`);
+}
+
 async function main() {
   // Admin account. Without SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD, "admin" / "admin" is created,
   // but only while the site has no admin account at all (it never overwrites an existing one).
@@ -350,6 +383,7 @@ Avant de commander, vérifiez que la taille du brassard correspond à votre tour
   for (const c of blogCategories) {
     await prisma.blogCategory.upsert({ where: { slug: c.slug }, update: {}, create: c });
   }
+  await importBlogArticles();
 }
 
 main()
