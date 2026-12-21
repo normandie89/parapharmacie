@@ -27,8 +27,13 @@ export default async function EditPostPage({ params, searchParams }: PageProps<"
         title={post.titleFr}
         actions={
           <>
-            {post.status === "PUBLISHED" && (
+            {post.status === "PUBLISHED" && post.publishedAt && post.publishedAt <= new Date() ? (
               <Link href={`/blog/${post.slug}`} target="_blank" className="btn-secondary">Voir sur le site ↗</Link>
+            ) : (
+              <>
+                <Link href={`/blog/${post.slug}?apercu=1`} target="_blank" className="btn-secondary">Aperçu ↗</Link>
+                <Link href={`/ar/blog/${post.slug}?apercu=1`} target="_blank" className="btn-secondary">Aperçu arabe ↗</Link>
+              </>
             )}
             <ConfirmButton action={deletePost} hidden={{ id }} confirm="Supprimer cet article ?">
               Supprimer

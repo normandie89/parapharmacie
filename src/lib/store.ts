@@ -308,3 +308,16 @@ export async function getPost(slug: string) {
   if (!post) return null;
   return { ...post, products: post.products.map(toCard) };
 }
+
+/** Same as getPost, whatever the status (drafts, scheduled): only for the admin preview, never cached. */
+export async function getPostPreview(slug: string) {
+  const post = await db.blogPost.findUnique({
+    where: { slug },
+    include: {
+      category: { select: { nameFr: true, nameAr: true } },
+      products: { where: visibleProduct, select: productCard },
+    },
+  });
+  if (!post) return null;
+  return { ...post, products: post.products.map(toCard) };
+}
