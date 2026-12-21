@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { PrismaClient, type Espace } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { readFileSync } from "node:fs";
@@ -206,6 +207,45 @@ async function importBlogArticles() {
   console.log(`Blog articles: ${created} drafts created`);
 }
 
+/**
+ * v2 of the 4 articles (longer, with links to other articles and shop sections).
+ * Only replaces the text of an article that nobody has changed in the admin since v1
+ * (checked with a fingerprint of the v1 text); edited articles are left as they are.
+ */
+async function updateBlogArticlesV2() {
+  const flag = "blogArticles:v2";
+  if (await prisma.setting.findUnique({ where: { key: flag } })) return;
+  const v1: Record<string, string> = {
+    "choisir-aide-a-la-marche-canne-deambulateur-rollator": "56d1155997f4995c",
+    "tensiometre-electronique-ou-manuel-bien-mesurer-sa-tension": "1e8ef6fb5f076019",
+    "lit-medical-a-domicile-choisir-et-prevenir-les-escarres": "de9028d97e162393",
+    "nebuliseur-et-concentrateur-d-oxygene-a-domicile-guide": "bc4b5b00f72b0c55",
+  };
+  const norm = (t: string) => t.replace(/\r\n/g, "\n").trim();
+  const fingerprint = (fr: string, ar: string) => createHash("sha256").update(norm(fr) + norm(ar)).digest("hex").slice(0, 16);
+  type Article = { slug: string; contentFr: string; contentAr: string; products: string[] };
+  const articles: Article[] = JSON.parse(readFileSync(join(__dirname, "data", "blog-articles.json"), "utf8"));
+  let updated = 0;
+  let kept = 0;
+  for (const a of articles) {
+    const post = await prisma.blogPost.findUnique({ where: { slug: a.slug }, select: { id: true, contentFr: true, contentAr: true } });
+    if (!post || !v1[a.slug]) continue;
+    if (fingerprint(post.contentFr, post.contentAr) !== v1[a.slug]) {
+      kept++;
+      continue;
+    }
+    const found = await prisma.product.findMany({ where: { slug: { in: a.products } }, select: { id: true, slug: true } });
+    const ordered = a.products.flatMap((s) => found.filter((p) => p.slug === s).map((p) => ({ id: p.id })));
+    await prisma.blogPost.update({
+      where: { id: post.id },
+      data: { contentFr: a.contentFr, contentAr: a.contentAr, products: { set: ordered } },
+    });
+    updated++;
+  }
+  await prisma.setting.create({ data: { key: flag, value: new Date().toISOString() } });
+  console.log(`Blog articles v2: ${updated} updated, ${kept} left as edited in the admin`);
+}
+
 async function main() {
   // Admin account. Without SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD, "admin" / "admin" is created,
   // but only while the site has no admin account at all (it never overwrites an existing one).
@@ -384,6 +424,7 @@ Avant de commander, vérifiez que la taille du brassard correspond à votre tour
     await prisma.blogCategory.upsert({ where: { slug: c.slug }, update: {}, create: c });
   }
   await importBlogArticles();
+  await updateBlogArticlesV2();
 }
 
 main()
