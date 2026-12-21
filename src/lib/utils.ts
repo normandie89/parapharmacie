@@ -25,8 +25,8 @@ export function formatPrice(value: Num, locale: Locale = "fr"): string {
   }).format(toNumber(value));
 }
 
-export function formatDate(date: Date, withTime = false): string {
-  return new Intl.DateTimeFormat("fr-MA", {
+export function formatDate(date: Date, withTime = false, locale: "fr" | "ar" = "fr"): string {
+  return new Intl.DateTimeFormat(locale === "ar" ? "ar-MA" : "fr-MA", {
     dateStyle: "medium",
     ...(withTime ? { timeStyle: "short" } : {}),
     timeZone: "Africa/Casablanca",

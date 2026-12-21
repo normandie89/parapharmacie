@@ -3,11 +3,14 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getI18n } from "@/i18n/current";
-import { getPost, getPostPreview } from "@/lib/store";
+import { getLinkedProducts, getPost, getPostPreview, getPosts } from "@/lib/store";
+import { getSiteSettings } from "@/lib/site-settings";
+import { PostCard } from "@/components/store/post-card";
+import { ReadingProgress } from "@/components/store/reading-progress";
 import { can, getCurrentAdmin } from "@/lib/auth";
 import { href } from "@/lib/routes";
 import { formatDate, localized } from "@/lib/utils";
-import { RichText } from "@/components/store/rich-text";
+import { RichText, outline } from "@/components/store/rich-text";
 import { ProductRail } from "@/components/store/product-card";
 import { ArticleBlocks } from "@/components/store/page-blocks";
 import { parseBlocks } from "@/lib/page-blocks";
@@ -50,6 +53,15 @@ async function Post({ params, searchParams }: PageProps<"/[lang]/blog/[slug]">) 
   const { post, preview } = await loadPost(slug, searchParams);
   if (!post) notFound();
   const visible = post.status === "PUBLISHED" && !!post.publishedAt && post.publishedAt <= new Date();
+  const content = localized(post, "content", locale);
+  const excerpt = localized(post, "excerpt", locale);
+  const toc = outline(content);
+  const linked = [...new Set([...content.matchAll(/\]\(\/([a-z0-9-]+)\)/g)].map((m) => m[1]))];
+  const [thumbRows, site, others] = await Promise.all([getLinkedProducts(linked), getSiteSettings(), getPosts(4)]);
+  const thumbs = Object.fromEntries(thumbRows.map((p) => [p.slug, p.images[0]?.url ?? null]));
+  const minutes = Math.max(1, Math.round(content.split(/\s+/).length / 200));
+  const more = others.filter((o) => o.slug !== post.slug).slice(0, 3);
+  const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(localized(post, "title", locale))}`;
   return (
     <>
       {preview && (
@@ -59,25 +71,99 @@ async function Post({ params, searchParams }: PageProps<"/[lang]/blog/[slug]">) 
           <Link href={`/admin/blog/${post.id}`}>Retour à l&apos;éditeur</Link>
         </div>
       )}
-      <article className="article section wrap max-w-4xl">
-        <Link href={href(locale, "/blog")} className="eyebrow">
-          {post.category ? localized(post.category, "name", locale) : t.blog.eyebrow}
-        </Link>
-        <h1 className="mt-3">{localized(post, "title", locale)}</h1>
-        {post.publishedAt && <p className="muted mt-3">{formatDate(post.publishedAt)}</p>}
+      <ReadingProgress target=".article-body" />
+      <header className="article-hero wrap">
+        <div className="article-hero-text">
+          <Link href={href(locale, "/blog")} className="article-chip">
+            {post.category ? localized(post.category, "name", locale) : t.blog.eyebrow}
+          </Link>
+          <h1>{localized(post, "title", locale)}</h1>
+          {excerpt && <p className="article-lead">{excerpt}</p>}
+          <p className="article-meta">
+            <span className="article-author">
+              <span className="article-avatar" aria-hidden="true">+</span>
+              {t.blog.byTeam}
+            </span>
+            <span>{t.blog.readingTime.replace("{n}", String(minutes))}</span>
+            {post.publishedAt && <span>{formatDate(post.publishedAt, false, locale)}</span>}
+          </p>
+        </div>
         {post.coverImage && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={post.coverImage} alt="" className="cover" />
+          <div className="article-hero-visual">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={post.coverImage} alt="" />
+          </div>
         )}
-        <RichText text={localized(post, "content", locale)} locale={locale} className="mt-10 text-lg" />
-        <ArticleBlocks blocks={parseBlocks(post.blocks)} locale={locale} t={t} />
-      </article>
+      </header>
+
+      <div className="article-layout wrap">
+        <aside className="article-aside">
+          {toc.length > 1 && (
+            <nav className="article-toc" aria-label={t.blog.toc}>
+              <p className="article-aside-title">{t.blog.toc}</p>
+              <ol>
+                {toc.map((h) => (
+                  <li key={h.id}>
+                    <a href={`#${h.id}`}>{h.label}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+          <div className="article-promise">
+            <p className="article-aside-title">{t.blog.promiseTitle}</p>
+            <ul>
+              {t.blog.promises.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+            <a className="button whatsapp-button" href={wa} target="_blank" rel="noreferrer">
+              {t.blog.askButton}
+            </a>
+          </div>
+        </aside>
+
+        <article className="article article-body">
+          {toc.length > 1 && (
+            <details className="article-toc-mobile">
+              <summary>{t.blog.toc}</summary>
+              <ol>
+                {toc.map((h) => (
+                  <li key={h.id}>
+                    <a href={`#${h.id}`}>{h.label}</a>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )}
+          <RichText
+            text={content}
+            locale={locale}
+            className="text-lg"
+            article={{ thumbs, note: t.blog.note, alert: t.blog.alert }}
+          />
+          <ArticleBlocks blocks={parseBlocks(post.blocks)} locale={locale} t={t} />
+        </article>
+      </div>
+
       {post.products.length > 0 && (
         <section className="section wrap">
           <div className="section-heading">
             <h2>{t.blog.relatedProducts}</h2>
           </div>
           <ProductRail products={post.products} locale={locale} t={t} />
+        </section>
+      )}
+      {more.length > 0 && (
+        <section className="section wrap">
+          <div className="section-heading">
+            <h2>{t.blog.alsoRead}</h2>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {more.map((p) => (
+              <PostCard key={p.id} post={p} locale={locale} readMore={t.blog.readMore} />
+            ))}
+          </div>
         </section>
       )}
     </>

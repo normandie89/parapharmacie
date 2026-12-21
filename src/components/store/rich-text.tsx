@@ -14,14 +14,78 @@ import { href } from "@/lib/routes";
  *   **text** / *text* -> bold / italic
  * No HTML is interpreted, so content can never inject scripts.
  */
-export function RichText({ text, className, locale = "fr" }: { text: string; className?: string; locale?: Locale }) {
+/** Extra rendering for blog articles: anchors on h2 titles, product photos next to product links, callouts. */
+export type ArticleOptions = {
+  thumbs: Record<string, string | null>; // product slug -> photo
+  note: string; // label of a "> quote" box
+  alert: string; // label of a "> quote" box that mentions an emergency
+};
+
+const strip = (s: string) => s.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\*+/g, "").trim();
+
+/** Anchor of an article title (letters of any script, digits and hyphens). */
+export function headingId(title: string): string {
+  return strip(title)
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/** The "## " titles of a text, for a table of contents. */
+export function outline(text: string): { id: string; label: string }[] {
+  return text
+    .split(/\r?\n/)
+    .filter((l) => /^##\s+/.test(l))
+    .map((l) => ({ id: headingId(l.replace(/^##\s+/, "")), label: strip(l.replace(/^##\s+/, "")) }));
+}
+
+const productSlug = (line: string, thumbs: ArticleOptions["thumbs"]) => {
+  for (const m of line.matchAll(/\]\(\/([a-z0-9-]+)\)/g)) if (m[1] in thumbs) return m[1];
+  return null;
+};
+const EMERGENCY = /urgence|secours|imm[ée]diatement|الإسعاف|فوراً|مستعجلة/i;
+
+export function RichText({
+  text,
+  className,
+  locale = "fr",
+  article,
+}: {
+  text: string;
+  className?: string;
+  locale?: Locale;
+  article?: ArticleOptions;
+}) {
   const blocks = text.replace(/\r\n/g, "\n").split(/\n{2,}/);
   const out: ReactNode[] = [];
   const md = (s: string) => <Inline text={s} locale={locale} />;
   blocks.forEach((block, i) => {
     const lines = block.split("\n").filter((l) => l.trim() !== "");
     if (lines.length === 0) return;
-    if (lines.every((l) => /^\s*[-*•]\s+/.test(l))) {
+    const items = lines.map((l) => l.replace(/^\s*[-*•]\s+/, ""));
+    if (article && lines.every((l) => /^\s*[-*•]\s+/.test(l)) && items.every((l) => productSlug(l, article.thumbs))) {
+      out.push(
+        <ul key={i} className="product-mentions">
+          {items.map((l, j) => {
+            const slug = productSlug(l, article.thumbs)!;
+            const img = article.thumbs[slug];
+            return (
+              <li key={j}>
+                <SmartLink url={`/${slug}`} locale={locale} className="thumb">
+                  {img ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={img} alt="" loading="lazy" />
+                  ) : null}
+                </SmartLink>
+                <span>{md(l)}</span>
+              </li>
+            );
+          })}
+        </ul>,
+      );
+    } else if (lines.every((l) => /^\s*[-*•]\s+/.test(l))) {
       out.push(
         <ul key={i} className="list-disc space-y-1 ps-6">
           {lines.map((l, j) => (
@@ -37,6 +101,18 @@ export function RichText({ text, className, locale = "fr" }: { text: string; cla
           ))}
         </ol>,
       );
+    } else if (article && lines.every((l) => /^\s*>/.test(l))) {
+      const body = lines.map((l) => l.replace(/^\s*>\s?/, "")).join("\n");
+      const alert = EMERGENCY.test(body);
+      out.push(
+        <aside key={i} className={`callout${alert ? " alert" : ""}`}>
+          <span className="callout-icon" aria-hidden="true">{alert ? "!" : "i"}</span>
+          <div>
+            <strong className="callout-label">{alert ? article.alert : article.note}</strong>
+            <p className="whitespace-pre-line">{md(body)}</p>
+          </div>
+        </aside>,
+      );
     } else if (lines.every((l) => /^\s*>/.test(l))) {
       out.push(
         <blockquote key={i} className="whitespace-pre-line">
@@ -48,7 +124,7 @@ export function RichText({ text, className, locale = "fr" }: { text: string; cla
       const H = `h${level}` as "h2" | "h3" | "h4";
       const size = level === 2 ? "pt-2 text-xl font-semibold" : level === 3 ? "pt-1 text-lg font-semibold" : "text-base font-semibold";
       out.push(
-        <H key={`${i}h`} className={size}>
+        <H key={`${i}h`} className={size} id={article && level === 2 ? headingId(lines[0].replace(/^#{2,4}\s+/, "")) : undefined}>
           {md(lines[0].replace(/^#{2,4}\s+/, ""))}
         </H>,
       );

@@ -309,6 +309,18 @@ export async function getPost(slug: string) {
   return { ...post, products: post.products.map(toCard) };
 }
 
+/** Photos and names of the products linked in an article's text (shown next to the links). */
+export async function getLinkedProducts(slugs: string[]) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAGS.products);
+  if (slugs.length === 0) return [];
+  return db.product.findMany({
+    where: { ...visibleProduct, slug: { in: slugs } },
+    select: { slug: true, images: { select: { url: true }, orderBy: { sortOrder: "asc" }, take: 1 } },
+  });
+}
+
 /** Same as getPost, whatever the status (drafts, scheduled): only for the admin preview, never cached. */
 export async function getPostPreview(slug: string) {
   const post = await db.blogPost.findUnique({
