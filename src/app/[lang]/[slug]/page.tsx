@@ -110,6 +110,14 @@ async function CollectionPage({
       filters={parseFilters(searchParams)}
       basePath={href(locale, `/${slug}`)}
       fixedCollection={slug}
+      schema={{
+        path: `/${slug}`,
+        name,
+        description,
+        image: c.image,
+        parent: c.parent ? { name: localized(c.parent, "name", locale), path: `/${c.parent.slug}` } : null,
+        children: c.children.map((s) => ({ name: localized(s, "name", locale), path: `/${s.slug}` })),
+      }}
       header={
         <div className={c.image ? "collection-hero has-image" : "collection-hero"}>
           <div>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/fr";
-import { getBrands, getCollections, searchProducts, type ProductFilters, type SortOption } from "@/lib/store";
+import { PRODUCTS_PER_PAGE, getBrands, getCollections, searchProducts, type ProductFilters, type SortOption } from "@/lib/store";
 import { href } from "@/lib/routes";
 import { cn, localized } from "@/lib/utils";
 import { ProductGrid } from "./product-card";
@@ -10,6 +10,12 @@ import { SortSelect } from "./sort-select";
 import { CollectionIcon, EspaceIcon } from "@/components/collection-icon";
 import { CollectionNavScroll } from "./collection-nav-scroll";
 import { ESPACES, espaceName } from "@/lib/espaces";
+import { getSiteSettings } from "@/lib/site-settings";
+import { siteUrl } from "@/lib/seo";
+import { collectionSchema, jsonLdString } from "@/lib/product-schema";
+
+/** What the page is, for its schema.org graph (the products come from the grid itself). */
+export type ListingSchema = Omit<Parameters<typeof collectionSchema>[0], "locale" | "base" | "settings" | "products" | "total" | "offset">;
 
 const SORTS: SortOption[] = ["featured", "newest", "price-asc", "price-desc", "name"];
 
@@ -36,6 +42,7 @@ export async function CatalogueView({
   basePath,
   fixedCollection,
   header,
+  schema,
 }: {
   locale: Locale;
   t: Dictionary;
@@ -43,14 +50,19 @@ export async function CatalogueView({
   basePath: string;
   fixedCollection?: string;
   header: ReactNode;
+  schema?: ListingSchema;
 }) {
   const effective = { ...filters, collection: fixedCollection ?? filters.collection };
-  const [{ products, total, pageCount }, collections, brands] = await Promise.all([
+  const [{ products, total, pageCount }, collections, brands, settings] = await Promise.all([
     searchProducts(effective),
     getCollections(),
     getBrands(),
+    getSiteSettings(),
   ]);
   const page = filters.page ?? 1;
+  const jsonLd = schema
+    ? collectionSchema({ ...schema, locale, base: siteUrl(), settings, products, total, offset: (page - 1) * PRODUCTS_PER_PAGE })
+    : null;
   const url = (patch: Partial<Record<keyof ProductFilters, string | number | undefined>>) => {
     const merged: Record<string, string | number | undefined> = {
       q: filters.q,
@@ -79,6 +91,7 @@ export async function CatalogueView({
 
   return (
     <section className="catalogue section wrap">
+      {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />}
       {header}
 
       {roots.length > 0 && (

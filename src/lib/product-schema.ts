@@ -25,6 +25,34 @@ function plain(text: string | null | undefined, max = 5000) {
   return out ? out.slice(0, max) : undefined;
 }
 
+/** The shop and the website: the same nodes, with the same @id, on every page that has a schema. */
+function shopNodes(base: string, locale: Locale, settings: SiteSettings) {
+  const lang = locale === "ar" ? "ar-MA" : "fr-MA";
+  const home = `${base}${href(locale, "/")}`;
+  const ids = { org: `${base}/#organization`, site: `${base}/#website` };
+  const organization = {
+    "@type": ["Organization", "OnlineStore"],
+    "@id": ids.org,
+    name: site.name,
+    url: base,
+    logo: { "@type": "ImageObject", url: `${base}/apple-icon.png` },
+    telephone: settings.phone || undefined,
+    email: settings.email || undefined,
+    address: settings.address ? { "@type": "PostalAddress", streetAddress: settings.address, addressCountry: "MA" } : undefined,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: settings.phone || undefined,
+      availableLanguage: ["fr", "ar"],
+      areaServed: "MA",
+    },
+  };
+
+  const website = { "@type": "WebSite", "@id": ids.site, url: home, name: site.name, inLanguage: lang, publisher: { "@id": ids.org } };
+
+  return [organization, website] as const;
+}
+
 /**
  * schema.org graph of a product page, built only from what the page shows.
  * - Organization, WebSite, ItemPage and BreadcrumbList: always.
@@ -59,25 +87,7 @@ export function productSchema({
   };
   const category = p.collections[0];
 
-  const organization = {
-    "@type": ["Organization", "OnlineStore"],
-    "@id": ids.org,
-    name: site.name,
-    url: base,
-    logo: { "@type": "ImageObject", url: `${base}/apple-icon.png` },
-    telephone: settings.phone || undefined,
-    email: settings.email || undefined,
-    address: settings.address ? { "@type": "PostalAddress", streetAddress: settings.address, addressCountry: "MA" } : undefined,
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "customer service",
-      telephone: settings.phone || undefined,
-      availableLanguage: ["fr", "ar"],
-      areaServed: "MA",
-    },
-  };
-
-  const website = { "@type": "WebSite", "@id": ids.site, url: home, name: site.name, inLanguage: lang, publisher: { "@id": ids.org } };
+  const [organization, website] = shopNodes(base, locale, settings);
 
   const crumbs = [
     { name: locale === "ar" ? "الرئيسية" : "Accueil", item: home },
@@ -185,4 +195,91 @@ export function productSchema({
 /** JSON for a <script type="application/ld+json">, safe to put in the page. */
 export function jsonLdString(data: unknown) {
   return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+type ListedProduct = { slug: string; nameFr: string; nameAr: string; image: string | null };
+
+/**
+ * schema.org graph of a collection page or of /catalogue, built from what the page shows:
+ * Organization, WebSite, CollectionPage and BreadcrumbList always; the image, the sub-collections
+ * and the ItemList of the products in the grid only when the page has them.
+ */
+export function collectionSchema({
+  locale,
+  base,
+  settings,
+  path,
+  name,
+  description,
+  image,
+  parent,
+  children = [],
+  products,
+  total,
+  offset,
+}: {
+  locale: Locale;
+  base: string;
+  settings: SiteSettings;
+  path: string; // "/aide-a-la-marche" or "/catalogue", without the language prefix
+  name: string;
+  description?: string | null;
+  image?: string | null;
+  parent?: { name: string; path: string } | null;
+  children?: { name: string; path: string }[];
+  products: ListedProduct[];
+  total: number; // products in the current view, all pages together
+  offset: number; // position of the first product shown, minus one (page 2 starts at 24)
+}) {
+  const lang = locale === "ar" ? "ar-MA" : "fr-MA";
+  const url = `${base}${href(locale, path)}`;
+  const home = `${base}${href(locale, "/")}`;
+  const ids = { site: `${base}/#website`, page: `${url}#page`, crumbs: `${url}#breadcrumb`, list: `${url}#products` };
+  const [organization, website] = shopNodes(base, locale, settings);
+
+  const crumbs = [
+    { name: locale === "ar" ? "الرئيسية" : "Accueil", item: home },
+    ...(parent ? [{ name: parent.name, item: `${base}${href(locale, parent.path)}` }] : []),
+    { name },
+  ];
+  const breadcrumb = {
+    "@type": "BreadcrumbList",
+    "@id": ids.crumbs,
+    itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, ...(c.item && { item: c.item }) })),
+  };
+
+  const list = products.length
+    ? {
+        "@type": "ItemList",
+        "@id": ids.list,
+        numberOfItems: total,
+        itemListOrder: "https://schema.org/ItemListOrderAscending",
+        itemListElement: products.map((p, i) => ({
+          "@type": "ListItem",
+          position: offset + i + 1,
+          url: `${base}${href(locale, `/${p.slug}`)}`,
+          name: localized(p, "name", locale),
+          ...(p.image && { image: abs(base, p.image) }),
+        })),
+      }
+    : undefined;
+
+  const page = {
+    "@type": "CollectionPage",
+    "@id": ids.page,
+    url,
+    name,
+    description: plain(description, 1000),
+    inLanguage: lang,
+    isPartOf: { "@id": ids.site },
+    about: { "@type": "Thing", name },
+    breadcrumb: { "@id": ids.crumbs },
+    ...(image && { primaryImageOfPage: { "@type": "ImageObject", url: abs(base, image) } }),
+    ...(children.length && {
+      hasPart: children.map((c) => ({ "@type": "CollectionPage", url: `${base}${href(locale, c.path)}`, name: c.name })),
+    }),
+    ...(list && { mainEntity: { "@id": ids.list } }),
+  };
+
+  return { "@context": "https://schema.org", "@graph": [organization, website, page, breadcrumb, ...(list ? [list] : [])] };
 }

@@ -30,6 +30,7 @@ async function Catalogue({ searchParams }: Pick<PageProps<"/[lang]/catalogue">, 
       t={t}
       filters={filters}
       basePath={href(locale, "/catalogue")}
+      schema={{ path: "/catalogue", name: t.nav.allProducts, description: t.catalogue.text }}
       header={
         <div className="section-heading">
           <div>
