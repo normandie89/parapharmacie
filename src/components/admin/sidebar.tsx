@@ -10,9 +10,10 @@ export async function Sidebar() {
   const user = await requireAdmin();
   const role = user.role;
 
-  const [newOrders, newSubmissions] = await Promise.all([
+  const [newOrders, newSubmissions, pendingReviews] = await Promise.all([
     can(role, "orders") ? db.order.count({ where: { status: "NEW" } }) : 0,
     can(role, "submissions") ? db.formSubmission.count({ where: { status: "NEW" } }) : 0,
+    can(role, "catalog") ? db.review.count({ where: { status: "PENDING" } }) : 0,
   ]);
 
   const groups: NavGroup[] = [
@@ -34,6 +35,7 @@ export async function Sidebar() {
         { href: "/admin/products", label: "Produits", icon: "products" },
         { href: "/admin/collections", label: "Collections", icon: "collections" },
         { href: "/admin/brands", label: "Marques", icon: "brands" },
+        { href: "/admin/reviews", label: "Avis clients", icon: "star", badge: pendingReviews },
       ],
     });
   if (can(role, "blog"))

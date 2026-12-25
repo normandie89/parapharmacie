@@ -3,6 +3,7 @@ import type {
   OrderStatus,
   PostStatus,
   ProductStatus,
+  ReviewStatus,
   SubmissionStatus,
   SubmissionType,
 } from "@prisma/client";
@@ -28,6 +29,12 @@ export const PRODUCT_STATUS: Record<ProductStatus, { label: string; tone: Tone }
 export const POST_STATUS: Record<PostStatus, { label: string; tone: Tone }> = {
   DRAFT: { label: "Brouillon", tone: "gray" },
   PUBLISHED: { label: "Publié", tone: "green" },
+};
+
+export const REVIEW_STATUS: Record<ReviewStatus, { label: string; tone: Tone }> = {
+  PENDING: { label: "À valider", tone: "amber" },
+  APPROVED: { label: "Publié", tone: "green" },
+  REJECTED: { label: "Refusé", tone: "red" },
 };
 
 export const SUBMISSION_STATUS: Record<SubmissionStatus, { label: string; tone: Tone }> = {

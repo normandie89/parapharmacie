@@ -102,3 +102,22 @@ export async function detectTelegramChat(_prev: ActionState): Promise<ActionStat
     return { error: e instanceof Error ? e.message : "Telegram injoignable." };
   }
 }
+
+export async function saveShipping(_prev: ActionState, fd: FormData): Promise<ActionState> {
+  const admin = await requireAdmin("settings");
+  const s = await readSiteSettings();
+  const feeRaw = str(fd, "deliveryFee").replace(",", ".").replace(/\s|MAD|DH/gi, "");
+  if (feeRaw && !/^\d{1,5}(\.\d{1,2})?$/.test(feeRaw)) return { error: "Frais de livraison : un montant en dirhams, ex : 30 (0 = gratuite)." };
+  const int = (k: string, min: number, max: number, def: number) => {
+    const n = Number(str(fd, k));
+    return Number.isInteger(n) && n >= min && n <= max ? n : def;
+  };
+  const deliveryDaysMin = int("deliveryDaysMin", 0, 30, s.deliveryDaysMin);
+  const deliveryDaysMax = Math.max(deliveryDaysMin, int("deliveryDaysMax", 0, 60, s.deliveryDaysMax));
+  const returnDays = int("returnDays", 0, 365, s.returnDays);
+  const returnFees = ["free", "customer"].includes(str(fd, "returnFees")) ? str(fd, "returnFees") : "";
+  await save({ ...s, deliveryFee: feeRaw, deliveryDaysMin, deliveryDaysMax, returnDays, returnFees });
+  updateTag(TAGS.products);
+  await audit(admin, "Livraison et retours modifiés (données Google)", "/admin/settings");
+  return { success: "Enregistré. Les fiches produits avec un prix l'indiquent maintenant à Google." };
+}

@@ -3,9 +3,9 @@ import { requireAdmin } from "@/lib/auth";
 import { readSiteSettings } from "@/lib/site-settings";
 import { emailConfigured, telegramConfigured } from "@/lib/notify";
 import { Badge, PageHeader } from "@/components/admin/ui";
-import { Checkbox, FormSection, TextField } from "@/components/admin/fields";
+import { Checkbox, FormSection, SelectField, TextField } from "@/components/admin/fields";
 import { ActionForm, SubmitButton } from "@/components/admin/action-form";
-import { detectTelegramChat, saveAlerts, saveShopDetails, saveTracking, sendTestAlert } from "./actions";
+import { detectTelegramChat, saveAlerts, saveShipping, saveShopDetails, saveTracking, sendTestAlert } from "./actions";
 
 export const metadata: Metadata = { title: "Paramètres" };
 
@@ -48,6 +48,40 @@ export default async function SettingsPage() {
                 placeholder="GTM-ABC1234"
                 hint="Dans Tag Manager, l'identifiant en haut de l'écran. Collez seulement l'identifiant, pas le code. Vide = désactivé."
               />
+              <SubmitButton>Enregistrer</SubmitButton>
+            </ActionForm>
+          </FormSection>
+
+          <FormSection
+            title="Livraison et retours"
+            description="Envoyés à Google avec les produits qui ont un prix (fiches marchands dans Search Console). Laissez vide ce que vous ne voulez pas indiquer."
+          >
+            <ActionForm action={saveShipping} className="space-y-4">
+              <TextField
+                label="Frais de livraison (MAD, partout au Maroc)"
+                name="deliveryFee"
+                defaultValue={s.deliveryFee}
+                inputMode="decimal"
+                placeholder="ex : 30"
+                hint="0 = livraison gratuite. Vide = non indiqué à Google."
+              />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <TextField label="Délai minimum (jours)" name="deliveryDaysMin" type="number" min={0} max={30} defaultValue={String(s.deliveryDaysMin)} />
+                <TextField label="Délai maximum (jours)" name="deliveryDaysMax" type="number" min={0} max={60} defaultValue={String(s.deliveryDaysMax)} />
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <TextField label="Retour possible sous (jours)" name="returnDays" type="number" min={0} max={365} defaultValue={String(s.returnDays)} hint="0 = pas de retour." />
+                <SelectField
+                  label="Frais de retour"
+                  name="returnFees"
+                  defaultValue={s.returnFees}
+                  placeholder="Non indiqué à Google"
+                  options={[
+                    { value: "free", label: "Gratuits pour le client" },
+                    { value: "customer", label: "À la charge du client" },
+                  ]}
+                />
+              </div>
               <SubmitButton>Enregistrer</SubmitButton>
             </ActionForm>
           </FormSection>

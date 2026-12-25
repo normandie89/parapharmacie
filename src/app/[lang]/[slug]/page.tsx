@@ -16,6 +16,9 @@ import { siteUrl } from "@/lib/seo";
 import { RichText } from "@/components/store/rich-text";
 import { PageBlocks } from "@/components/store/page-blocks";
 import { StoreIcon } from "@/components/store/icons";
+import { ProductReviews, RatingLine } from "@/components/store/reviews";
+import { getReviewSummary } from "@/lib/reviews";
+import { jsonLdString, productSchema } from "@/lib/product-schema";
 
 type Props = PageProps<"/[lang]/[slug]">;
 
@@ -155,27 +158,12 @@ async function ProductPage({ slug, locale, t }: { slug: string; locale: Locale; 
   const howToUse = localized(p, "howToUse", locale);
   const price = p.salePrice ?? p.price;
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name,
-    image: p.images.map((i) => i.url),
-    description: shortDesc || undefined,
-    sku: p.sku ?? undefined,
-    brand: p.brand ? { "@type": "Brand", name: p.brand.name } : undefined,
-    offers: p.priceOnRequest
-      ? undefined
-      : {
-          "@type": "Offer",
-          priceCurrency: "MAD",
-          price: price.toFixed(2),
-          availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-        },
-  };
+  const reviews = await getReviewSummary(p.id);
+  const jsonLd = productSchema({ p, locale, base: siteUrl(), settings: site, reviews });
 
   return (
     <div className="wrap">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
       <div className="product-breadcrumb">
         <Link href={href(locale, "/catalogue")}>{t.product.back}</Link>
         <span>
@@ -203,6 +191,7 @@ async function ProductPage({ slug, locale, t }: { slug: string; locale: Locale; 
             {name}
             {p.volume && <span>{p.volume}</span>}
           </h1>
+          <RatingLine summary={reviews} locale={locale} t={t.reviews} />
           <p className="detail-reference">
             {p.sku && <>{p.sku} · </>}
             {p.priceOnRequest ? null : p.stock > 0 ? (
@@ -323,6 +312,8 @@ async function ProductPage({ slug, locale, t }: { slug: string; locale: Locale; 
           )}
         </div>
       </section>
+
+      <ProductReviews productId={p.id} summary={reviews} locale={locale} t={t.reviews} />
 
       <section className="product-faq section">
         <p className="eyebrow">{t.product.faqEyebrow}</p>

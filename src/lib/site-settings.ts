@@ -28,6 +28,12 @@ export type SiteSettings = {
   notifyMessages: boolean;
   // Tracking
   gtmId: string; // Google Tag Manager container, e.g. GTM-ABC1234 (empty = off)
+  // Delivery and returns, used in the product schema for Google (Merchant listings)
+  deliveryFee: string; // MAD for all of Morocco, "0" = free, "" = not set (no shipping details in the schema)
+  deliveryDaysMin: number;
+  deliveryDaysMax: number;
+  returnDays: number; // 0 = no returns
+  returnFees: string; // "free" | "customer" | "" (not set: no return policy in the schema)
 };
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
@@ -44,6 +50,11 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   notifyOrders: true,
   notifyMessages: true,
   gtmId: "",
+  deliveryFee: "",
+  deliveryDaysMin: 2,
+  deliveryDaysMax: 5,
+  returnDays: 14,
+  returnFees: "",
 };
 
 export function parseSiteSettings(raw: string | null | undefined): SiteSettings {
@@ -58,6 +69,8 @@ export function parseSiteSettings(raw: string | null | undefined): SiteSettings 
     if (typeof v === typeof out[k]) (out as Record<string, unknown>)[k] = v;
   }
   if (!GTM_ID.test(out.gtmId)) out.gtmId = "";
+  if (!/^\d{1,5}(\.\d{1,2})?$/.test(out.deliveryFee)) out.deliveryFee = "";
+  if (!["free", "customer"].includes(out.returnFees)) out.returnFees = "";
   return out;
 }
 

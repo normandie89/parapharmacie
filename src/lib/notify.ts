@@ -120,3 +120,19 @@ export async function notifyNewSubmission(id: string) {
   ].filter((l, i) => l || i > 2).join("\n");
   await broadcast(kind, text);
 }
+
+export async function notifyNewReview(id: string) {
+  const s = await readSiteSettings();
+  if (!s.notifyMessages) return;
+  const r = await db.review.findUnique({ where: { id }, include: { product: { select: { nameFr: true } } } });
+  if (!r) return;
+  const text = [
+    `Produit : ${r.product.nameFr}`,
+    `Note : ${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)} (${r.rating}/5)`,
+    `Nom : ${r.name}${r.city ? `, ${r.city}` : ""}${r.verified ? " (achat vérifié)" : ""}`,
+    "",
+    r.comment,
+    `\nÀ valider : ${siteUrl()}/admin/reviews`,
+  ].join("\n");
+  await broadcast("Nouvel avis client", text);
+}

@@ -119,6 +119,7 @@ model Product {
   images            ProductImage[]
   orderItems        OrderItem[]
   blogPosts         BlogPost[]
+  reviews           Review[]
   createdAt         DateTime      @default(now())
   updatedAt         DateTime      @updatedAt
 
@@ -134,6 +135,33 @@ model ProductImage {
   product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 
   @@index([productId])
+}
+
+// ─────────────────────────── Customer reviews ───────────────────────────
+
+enum ReviewStatus {
+  PENDING // waiting for the team, not shown
+  APPROVED // shown on the product page and in its schema
+  REJECTED // kept for the record, not shown
+}
+
+model Review {
+  id        String       @id @default(cuid())
+  productId String
+  product   Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  name      String // shown as typed (first name + initial is suggested)
+  city      String?
+  phone     String? // private, normalised: used only to check the customer bought the product
+  rating    Int // 1 to 5
+  comment   String
+  locale    String       @default("fr")
+  verified  Boolean      @default(false) // phone matches a delivered order containing this product
+  status    ReviewStatus @default(PENDING)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  @@index([productId, status, createdAt])
+  @@index([status, createdAt])
 }
 
 // ─────────────────────────── Blog ───────────────────────────

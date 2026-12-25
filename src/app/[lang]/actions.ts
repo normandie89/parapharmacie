@@ -10,7 +10,7 @@ import fr from "@/i18n/dictionaries/fr";
 import ar from "@/i18n/dictionaries/ar";
 import { normalizeMoroccanPhone, toNumber } from "@/lib/utils";
 import { clientIp, hit, keyOf } from "@/lib/rate-limit";
-import { notifyNewOrder, notifyNewSubmission } from "@/lib/notify";
+import { notifyNewOrder, notifyNewReview, notifyNewSubmission } from "@/lib/notify";
 import type { AnalyticsItem } from "@/lib/analytics";
 
 export type StoreFormState =
@@ -176,5 +176,49 @@ export async function submitContact(_prev: StoreFormState, fd: FormData): Promis
 
   const sub = await db.formSubmission.create({ data: { type, name, phone: phone!, email, message } });
   after(() => notifyNewSubmission(sub.id).catch((e) => console.error("Message alert failed:", e)));
+  return { ok: true };
+}
+
+// ─────────────── Customer review (shown after approval) ───────────────
+
+export type ReviewFormState =
+  | { ok: true }
+  | { ok: false; error: string; fieldErrors?: Partial<Record<"name" | "rating" | "comment" | "phone", string>> }
+  | undefined;
+
+export async function submitReview(_prev: ReviewFormState, fd: FormData): Promise<ReviewFormState> {
+  const locale = localeOf(fd);
+  const t = dicts[locale];
+  if (isBot(fd)) return { ok: true };
+
+  const productId = String(fd.get("productId") ?? "").slice(0, 50);
+  const name = String(fd.get("name") ?? "").trim().replace(/\s+/g, " ").slice(0, 60);
+  const city = String(fd.get("city") ?? "").trim().slice(0, 60) || null;
+  const comment = String(fd.get("comment") ?? "").trim().slice(0, 1500);
+  const rating = Number(fd.get("rating"));
+  const phoneRaw = String(fd.get("phone") ?? "").trim();
+  const phone = phoneRaw ? normalizeMoroccanPhone(phoneRaw) : null;
+
+  const fieldErrors: NonNullable<Extract<ReviewFormState, { ok: false }>["fieldErrors"]> = {};
+  if (name.length < 2) fieldErrors.name = t.errors.required;
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) fieldErrors.rating = t.reviews.ratingRequired;
+  if (comment.length < 10) fieldErrors.comment = t.reviews.commentTooShort;
+  if (phoneRaw && !phone) fieldErrors.phone = t.errors.phone;
+  if (Object.keys(fieldErrors).length) return { ok: false, error: t.errors.generic, fieldErrors };
+
+  if ((await hit(keyOf("review", "ip", await clientIp()), HOUR)) > 3) return { ok: false, error: t.errors.tooMany };
+
+  const product = await db.product.findFirst({ where: { id: productId, status: "PUBLISHED" }, select: { id: true } });
+  if (!product) return { ok: false, error: t.errors.generic };
+
+  // "Achat vérifié": this phone number received an order containing the product
+  const verified = phone
+    ? (await db.order.count({ where: { phone, status: "DELIVERED", items: { some: { productId } } } })) > 0
+    : false;
+
+  const review = await db.review.create({
+    data: { productId, name, city, phone, rating, comment, locale, verified },
+  });
+  after(() => notifyNewReview(review.id).catch((e) => console.error("Review alert failed:", e)));
   return { ok: true };
 }
