@@ -225,6 +225,12 @@ export async function getPage(slug: string) {
   return { ...page, blocks: parseBlocks(page.blocks) };
 }
 
+/** Same as getPage, whatever the status: only for the admin preview, never cached. */
+export async function getPagePreview(slug: string) {
+  const page = await db.page.findUnique({ where: { slug } });
+  return page ? { ...page, blocks: parseBlocks(page.blocks) } : null;
+}
+
 export async function getFooterPages() {
   "use cache";
   cacheLife("hours");

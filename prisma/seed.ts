@@ -246,6 +246,30 @@ async function updateBlogArticlesV2() {
   console.log(`Blog articles v2: ${updated} updated, ${kept} left as edited in the admin`);
 }
 
+/** B2B landing page "Équiper mon cabinet au Maroc", created once as a draft (published from Admin > Pages). */
+async function importCabinetPage() {
+  const flag = "page:equiper-mon-cabinet:v1";
+  if (await prisma.setting.findUnique({ where: { key: flag } })) return;
+  const page = JSON.parse(readFileSync(join(__dirname, "data", "page-equiper-cabinet.json"), "utf8"));
+  if (await prisma.page.findUnique({ where: { slug: page.slug } })) {
+    console.log("Page /equiper-mon-cabinet already exists: left as it is");
+  } else {
+    await prisma.page.create({
+      data: {
+        slug: page.slug,
+        titleFr: page.titleFr,
+        titleAr: page.titleAr,
+        metaTitle: page.metaTitle,
+        metaDescription: page.metaDescription,
+        blocks: page.blocks,
+        status: "DRAFT",
+      },
+    });
+    console.log("Page /equiper-mon-cabinet created as a draft");
+  }
+  await prisma.setting.create({ data: { key: flag, value: new Date().toISOString() } });
+}
+
 async function main() {
   // Admin account. Without SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD, "admin" / "admin" is created,
   // but only while the site has no admin account at all (it never overwrites an existing one).
@@ -425,6 +449,7 @@ Avant de commander, vérifiez que la taille du brassard correspond à votre tour
   }
   await importBlogArticles();
   await updateBlogArticlesV2();
+  await importCabinetPage();
 }
 
 main()

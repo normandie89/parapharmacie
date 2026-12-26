@@ -24,7 +24,14 @@ export default async function EditPagePage({ params, searchParams }: PageProps<"
         title={page.titleFr}
         actions={
           <>
-            <Link href={`/${page.slug}`} target="_blank" className="btn-secondary">Voir sur le site</Link>
+            {page.status === "PUBLISHED" ? (
+              <Link href={`/${page.slug}`} target="_blank" className="btn-secondary">Voir sur le site</Link>
+            ) : (
+              <>
+                <Link href={`/${page.slug}?apercu=1`} target="_blank" className="btn-secondary">Aperçu ↗</Link>
+                <Link href={`/ar/${page.slug}?apercu=1`} target="_blank" className="btn-secondary">Aperçu arabe ↗</Link>
+              </>
+            )}
             <ConfirmButton action={deletePage} hidden={{ id }} confirm="Supprimer définitivement cette page ?">
               Supprimer
             </ConfirmButton>

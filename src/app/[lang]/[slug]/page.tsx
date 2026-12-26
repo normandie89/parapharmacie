@@ -5,7 +5,8 @@ import type { Metadata } from "next";
 import { getI18n } from "@/i18n/current";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/fr";
-import { getCollection, getPage, getProduct, resolveSlug } from "@/lib/store";
+import { getCollection, getPage, getPagePreview, getProduct, resolveSlug } from "@/lib/store";
+import { can, getCurrentAdmin } from "@/lib/auth";
 import { href } from "@/lib/routes";
 import { formatPrice, localized } from "@/lib/utils";
 import { CatalogueView, GridSkeleton, parseFilters } from "@/components/store/catalogue-view";
@@ -23,11 +24,15 @@ import { jsonLdString, productSchema } from "@/lib/product-schema";
 type Props = PageProps<"/[lang]/[slug]">;
 
 // x.com/{slug}: a collection, a product or a custom page (page builder)
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { slug } = await params;
   const { locale } = await getI18n();
   const kind = await resolveSlug(slug);
   const languages = { "fr-MA": `/${slug}`, "ar-MA": `/ar/${slug}` };
+  if (!kind) {
+    const draft = await loadPagePreview(slug, searchParams);
+    if (draft) return { title: `Aperçu : ${localized(draft, "title", locale)}`, robots: { index: false, follow: false } };
+  }
   if (kind === "collection") {
     const c = (await getCollection(slug))!;
     const name = localized(c, "name", locale);
@@ -81,7 +86,28 @@ async function SlugContent({ params, searchParams }: Props) {
     if (!page) notFound();
     return <PageBlocks blocks={page.blocks} locale={locale} t={t} title={localized(page, "title", locale)} />;
   }
+  const draft = await loadPagePreview(slug, searchParams);
+  if (draft) {
+    return (
+      <>
+        <div className="preview-bar" dir="ltr">
+          <strong>Aperçu</strong>
+          {draft.status === "PUBLISHED" ? " — cette page est publiée." : " — brouillon, invisible pour les visiteurs."}
+          <Link href={`/admin/pages/${draft.id}`}>Retour à l&apos;éditeur</Link>
+        </div>
+        <PageBlocks blocks={draft.blocks} locale={locale} t={t} title={localized(draft, "title", locale)} />
+      </>
+    );
+  }
   notFound();
+}
+
+/** "?apercu=1" shows a draft page to a signed-in admin only (same rule as articles). */
+async function loadPagePreview(slug: string, searchParams: Props["searchParams"]) {
+  const { apercu } = await searchParams;
+  if (!apercu) return null;
+  const admin = await getCurrentAdmin();
+  return admin && can(admin.role, "blog") ? getPagePreview(slug) : null;
 }
 
 // ─────────────── Collection ───────────────

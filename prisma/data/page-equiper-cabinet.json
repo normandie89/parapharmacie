@@ -1,0 +1,360 @@
+{
+ "slug": "equiper-mon-cabinet",
+ "titleFr": "Équiper mon cabinet au Maroc",
+ "titleAr": "تجهيز عيادتي في المغرب",
+ "metaTitle": "Équiper mon cabinet médical au Maroc : mobilier, diagnostic, consommables",
+ "metaDescription": "Équipez votre cabinet médical au Maroc avec un seul fournisseur : divans, tensiomètres, stéthoscopes, ECG, consommables. Devis gratuit, livraison partout au Maroc, paiement à la livraison.",
+ "blocks": [
+  {
+   "type": "hero",
+   "titleFr": "Équiper mon cabinet médical au Maroc",
+   "titleAr": "تجهيز عيادتي الطبية في المغرب",
+   "textFr": "Mobilier, matériel de consultation, diagnostic et consommables : envoyez-nous votre liste, nous vous préparons un devis complet et nous livrons votre cabinet partout au Maroc. Vous payez à la livraison.",
+   "textAr": "الأثاث، معدات الفحص، التشخيص والمستهلكات: أرسلوا لنا لائحتكم، نُعدّ لكم عرض سعر كاملاً ونوصل إلى عيادتكم في كل مدن المغرب. الدفع عند الاستلام.",
+   "image": "/assets/hero-poster.webp",
+   "ctaFr": "Demander mon devis gratuit",
+   "ctaAr": "اطلب عرض السعر مجاناً",
+   "ctaHref": "https://wa.me/212669906231?text=Bonjour%2C%20je%20souhaite%20%C3%A9quiper%20mon%20cabinet.%20/%20%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AC%D9%87%D9%8A%D8%B2%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%AA%D9%8A.%0A"
+  },
+  {
+   "type": "text",
+   "titleFr": "Un seul interlocuteur pour tout votre cabinet",
+   "titleAr": "جهة واحدة لتجهيز عيادتكم بالكامل",
+   "bodyFr": "Ouvrir un cabinet, c'est une longue liste : le divan, l'escabeau, le tabouret, la lampe, le tensiomètre, le stéthoscope, la balance, les gants, les compresses… Chercher chaque article chez un fournisseur différent prend des semaines, et il manque toujours quelque chose le jour de l'ouverture.\n\nChez Pharmacie Para, vous nous envoyez **votre liste complète, en une seule fois**. Nous la vérifions avec vous, nous vous proposons les articles qui correspondent à votre activité, et vous recevez un devis unique pour tout le cabinet. La même chose vaut si vous renouvelez une salle d'examen, si vous ajoutez une nouvelle activité, ou si vous voulez simplement refaire votre stock de consommables.\n\nNous travaillons avec des **médecins généralistes, pédiatres, gynécologues, cardiologues, kinésithérapeutes, infirmiers, cabinets de soins et cliniques**, partout au Maroc. Sur cette page, vous trouverez tout ce que nous pouvons livrer dans un cabinet, pièce par pièce, avec une check-list par spécialité pour ne rien oublier.\n\nLa plupart de nos équipements sont affichés « prix à confirmer » : le prix dépend des quantités et de l'ensemble de votre commande. C'est justement l'intérêt du devis : un prix clair pour tout votre cabinet, confirmé par téléphone **avant** l'envoi.",
+   "bodyAr": "فتح عيادة يعني لائحة طويلة: سرير الفحص، السلّم، الكرسي، المصباح، جهاز الضغط، السماعة، الميزان، القفازات، الكمادات… البحث عن كل منتج عند مورد مختلف يأخذ أسابيع، ودائماً ينقص شيء يوم الافتتاح.\n\nفي Pharmacie Para، ترسلون لنا **لائحتكم الكاملة دفعة واحدة**. نراجعها معكم، نقترح عليكم المنتجات المناسبة لنشاطكم، وتتوصلون بعرض سعر واحد للعيادة كلها. نفس الشيء إذا كنتم تجددون غرفة الفحص، أو تضيفون نشاطاً جديداً، أو تريدون فقط تجديد مخزون المستهلكات.\n\nنتعامل مع **الأطباء العامين، أطباء الأطفال، أطباء النساء، أطباء القلب، أخصائيي الترويض، الممرضين، مراكز العلاج والمصحات** في كل أنحاء المغرب. في هذه الصفحة تجدون كل ما يمكننا توصيله إلى عيادتكم، قسماً بقسم، مع لائحة مراجعة حسب التخصص حتى لا تنسوا شيئاً.\n\nأغلب معداتنا معروضة بـ«سعر يُؤكَّد بالهاتف»: السعر يتعلق بالكميات وبمجموع طلبكم. وهذه بالضبط فائدة عرض السعر: ثمن واضح لعيادتكم كلها، نؤكده لكم بالهاتف **قبل** الإرسال."
+  },
+  {
+   "type": "cards",
+   "titleFr": "Tout ce que nous livrons dans votre cabinet",
+   "titleAr": "كل ما نوصله إلى عيادتكم",
+   "items": [
+    {
+     "image": "/catalogue/divan-d-examen-a-tetiere-reglable.webp",
+     "titleFr": "Mobilier médical",
+     "titleAr": "الأثاث الطبي",
+     "textFr": "Divans d'examen, escabeaux, tabourets, paravents, guéridons et chariots.",
+     "textAr": "أسرّة الفحص، السلالم، الكراسي، الحواجز، الطاولات المتنقلة والعربات.",
+     "href": "/mobilier-medical"
+    },
+    {
+     "image": "/catalogue/tensiometre-spengler-vaquez-laubry-classic-a-sangles.webp",
+     "titleFr": "Tension et auscultation",
+     "titleAr": "الضغط والسماعات",
+     "textFr": "Tensiomètres pour adulte et enfant, et stéthoscopes.",
+     "textAr": "أجهزة الضغط للكبار والأطفال، والسماعات الطبية.",
+     "href": "/appareil-tension"
+    },
+    {
+     "image": "/catalogue/lampe-d-examen-led-a-bras-flexible.webp",
+     "titleFr": "Diagnostic",
+     "titleAr": "التشخيص",
+     "textFr": "Lampes d'examen, thermomètres, oxymètres, lecteur de glycémie.",
+     "textAr": "مصابيح الفحص، موازين الحرارة، أجهزة قياس الأكسجين، جهاز السكري.",
+     "href": "/diagnostic"
+    },
+    {
+     "image": "/catalogue/ecg-6-pistes-avec-interpretation.webp",
+     "titleFr": "ECG et monitoring",
+     "titleAr": "تخطيط القلب والمراقبة",
+     "textFr": "Électrocardiographes, Holter, moniteurs et échographes.",
+     "textAr": "أجهزة تخطيط القلب، الهولتر، أجهزة المراقبة والإيكوغرافيا.",
+     "href": "/monitoring-diagnostic"
+    },
+    {
+     "image": "/catalogue/balance-a-colonne-avec-toise-et-imc.webp",
+     "titleFr": "Pesage",
+     "titleAr": "الموازين",
+     "textFr": "Balances à colonne avec toise, pèse-bébé et toises.",
+     "textAr": "موازين بعمود القامة، موازين الرضع وأجهزة قياس الطول.",
+     "href": "/pesage"
+    },
+    {
+     "image": "/catalogue/gants-d-examen-nitrile.webp",
+     "titleFr": "Consommables",
+     "titleAr": "المستهلكات الطبية",
+     "textFr": "Gants, compresses, bandes, sparadrap, draps d'examen.",
+     "textAr": "القفازات، الكمادات، الأربطة، اللصاق، أوراق سرير الفحص.",
+     "href": "/consommables"
+    },
+    {
+     "image": "/catalogue/pince-kocher.webp",
+     "titleFr": "Instruments",
+     "titleAr": "الأدوات الجراحية",
+     "textFr": "Pinces, ciseaux, manches de bistouri, boîtes et tambours.",
+     "textAr": "الملاقط، المقصات، مقابض المشرط، العلب والطبول.",
+     "href": "/instruments-chirurgicaux"
+    },
+    {
+     "image": "/catalogue/table-de-massage-fixe.webp",
+     "titleFr": "Kinésithérapie",
+     "titleAr": "الترويض الطبي",
+     "textFr": "Tables de massage, barres parallèles, balles de rééducation.",
+     "textAr": "طاولات التدليك، القضبان المتوازية، كرات إعادة التأهيل.",
+     "href": "/kinesitherapie"
+    }
+   ]
+  },
+  {
+   "type": "imageText",
+   "image": "/catalogue/divan-d-examen-a-tetiere-reglable.webp",
+   "imageRight": false,
+   "titleFr": "La salle d'examen, le cœur du cabinet",
+   "titleAr": "غرفة الفحص، قلب العيادة",
+   "bodyFr": "Tout commence par le **divan d'examen**. Il existe en inox, plus facile à nettoyer, en métal époxy, plus léger pour le budget, avec une têtière réglable pour le confort du patient, ou sur roulettes si vous devez le déplacer. Pour une consultation plus souple, la [table d'examen électrique](/table-d-examen-electrique-3-sections) se règle en hauteur avec une pédale.\n\nAutour du divan, quelques pièces changent le quotidien :\n\n- un **escabeau à deux marches**, indispensable pour les patients âgés ou les enfants ;\n- un **tabouret** pour vous, à vérin ou en forme de selle, pour travailler à la bonne hauteur ;\n- un **paravent** à deux ou trois volets, pour que le patient se change à l'abri des regards ;\n- une **lampe d'examen** sur bras flexible, que vous orientez exactement où vous en avez besoin ;\n- un **guéridon** pour poser votre matériel, et un rouleau de [drap d'examen en papier](/drap-d-examen-en-papier) changé entre chaque patient.\n\nUn conseil avant de commander : mesurez votre salle et laissez un passage autour du divan, des deux côtés si possible. Envoyez-nous ces mesures avec votre liste, nous vous aidons à choisir des pièces qui tiennent dans l'espace.",
+   "bodyAr": "كل شيء يبدأ بـ**سرير الفحص**. يوجد من الفولاذ وهو أسهل في التنظيف، أو من المعدن المطلي وهو أخف على الميزانية، أو برأسية قابلة للتعديل لراحة المريض، أو بعجلات إذا كنتم تحتاجون لتحريكه. ولفحص أكثر مرونة، [طاولة الفحص الكهربائية](/table-d-examen-electrique-3-sections) يُضبط ارتفاعها بواسطة دواسة.\n\nحول السرير، بعض القطع تغيّر العمل اليومي:\n\n- **سلّم بدرجتين**، ضروري للمرضى المسنين وللأطفال؛\n- **كرسي** للطبيب، بمكبس أو على شكل سرج، للعمل على الارتفاع المناسب؛\n- **حاجز** بجزأين أو ثلاثة، ليغيّر المريض ملابسه بعيداً عن الأنظار؛\n- **مصباح فحص** بذراع مرنة، توجهونه بالضبط حيث تحتاجون؛\n- **طاولة متنقلة** لوضع أدواتكم، ولفافة [ورق سرير الفحص](/drap-d-examen-en-papier) تُغيَّر بعد كل مريض.\n\nنصيحة قبل الطلب: قيسوا غرفتكم واتركوا ممراً حول السرير، من الجهتين إن أمكن. أرسلوا لنا هذه القياسات مع لائحتكم، ونساعدكم على اختيار قطع تناسب المساحة.",
+   "ctaFr": "Voir tout le mobilier médical",
+   "ctaAr": "شاهد كل الأثاث الطبي",
+   "ctaHref": "/mobilier-medical"
+  },
+  {
+   "type": "products",
+   "titleFr": "Pour la salle d'examen",
+   "titleAr": "لغرفة الفحص",
+   "source": "manual",
+   "collection": "",
+   "limit": 12,
+   "products": "divan-d-examen-a-tetiere-reglable,divan-d-examen-en-inox,divan-d-examen-en-metal-epoxy,divan-d-examen-inox-sur-roulettes,table-d-examen-electrique-3-sections,escabeau-inox-2-marches-tapis-antiglisse,tabouret-medical-a-verin,tabouret-selle-chrome-avec-repose-pieds,paravent-inox-3-volets,lampe-d-examen-led-a-bras-flexible,gueridon-inox-2-plateaux,drap-d-examen-en-papier"
+  },
+  {
+   "type": "text",
+   "titleFr": "Le matériel de consultation, toujours à portée de main",
+   "titleAr": "معدات الفحص، دائماً في متناول اليد",
+   "bodyFr": "Sur le bureau ou dans le tiroir du guéridon, ce sont les instruments que vous utilisez à chaque patient.\n\n**Le stéthoscope.** Le [Spengler Magister](/stethoscope-spengler-magister-adulte) est un choix sûr pour la consultation de tous les jours. Nous proposons aussi des modèles à simple ou double pavillon, et le [stéthoscope de Pinard](/stethoscope-de-pinard-en-aluminium) pour le suivi de grossesse.\n\n**Le tensiomètre.** Beaucoup de médecins gardent un tensiomètre manuel de la gamme Spengler Vaquez-Laubry, et un [tensiomètre mural Spengler Maxi](/tensiometre-mural-spengler-maxi) fixé au mur, toujours prêt. Pour les enfants, pensez au [tensiomètre Spengler Lian Nano enfant](/tensiometre-spengler-lian-nano-enfant) : un brassard adapté donne une mesure fiable. Le [tensiomètre électronique OMRON M2](/tensiometre-bras-omron-m2) est pratique en salle d'attente ou pour conseiller vos patients qui se mesurent à la maison.\n\n**La température et l'oxygène.** Un [thermomètre frontal sans contact](/thermometre-frontal-infrarouge-sans-contact) évite tout contact avec les enfants qui pleurent, et un [oxymètre de pouls Beurer PO 30](/oxymetre-de-pouls-beurer-po-30) donne en quelques secondes la saturation et le pouls.\n\n**Les petits indispensables.** Le [marteau à réflexes](/marteau-a-reflexes), les [diapasons](/diapasons-en-inox-jeu-de-8), l'[abaisse-langue en bois](/abaisse-langue-en-bois), le [lecteur de glycémie Accu-Chek Active](/lecteur-de-glycemie-accu-chek-active) avec ses [lancettes](/lancettes-jetables), et les [spéculums auriculaires](/speculums-auriculaires-rigides).\n\nPensez aussi aux pièces de rechange, qui évitent d'immobiliser un appareil : [brassard](/brassard-pour-tensiometre-electronique), [poire de tensiomètre](/poire-complete-pour-tensiometre-manuel) et [membrane de stéthoscope](/membrane-pour-stethoscope-laubry).",
+   "bodyAr": "على المكتب أو في درج الطاولة المتنقلة، هذه هي الأدوات التي تستعملونها مع كل مريض.\n\n**السماعة الطبية.** سماعة [Spengler Magister](/stethoscope-spengler-magister-adulte) اختيار مضمون للفحص اليومي. نوفر أيضاً نماذج برأس واحد أو برأسين، و[سماعة بينار](/stethoscope-de-pinard-en-aluminium) لتتبع الحمل.\n\n**جهاز الضغط.** كثير من الأطباء يحتفظون بجهاز ضغط يدوي من سلسلة Spengler Vaquez-Laubry، و[جهاز ضغط حائطي Spengler Maxi](/tensiometre-mural-spengler-maxi) مثبت على الحائط وجاهز دائماً. للأطفال، فكروا في [جهاز Spengler Lian Nano للأطفال](/tensiometre-spengler-lian-nano-enfant): الحزام المناسب يعطي قياساً موثوقاً. و[جهاز الضغط الإلكتروني OMRON M2](/tensiometre-bras-omron-m2) عملي في قاعة الانتظار أو لنصح المرضى الذين يقيسون ضغطهم في المنزل.\n\n**الحرارة والأكسجين.** [ميزان الحرارة الجبهي بدون لمس](/thermometre-frontal-infrarouge-sans-contact) يجنبكم لمس الأطفال الذين يبكون، و[جهاز قياس الأكسجين Beurer PO 30](/oxymetre-de-pouls-beurer-po-30) يعطي في ثوانٍ نسبة الأكسجين والنبض.\n\n**الأساسيات الصغيرة.** [مطرقة المنعكسات](/marteau-a-reflexes)، [الشوكات الرنانة](/diapasons-en-inox-jeu-de-8)، [خافض اللسان الخشبي](/abaisse-langue-en-bois)، [جهاز قياس السكري Accu-Chek Active](/lecteur-de-glycemie-accu-chek-active) مع [الإبر](/lancettes-jetables)، و[منظار الأذن](/speculums-auriculaires-rigides).\n\nفكروا أيضاً في قطع الغيار التي تجنب توقف الجهاز: [الحزام](/brassard-pour-tensiometre-electronique)، [منفاخ جهاز الضغط](/poire-complete-pour-tensiometre-manuel) و[غشاء السماعة](/membrane-pour-stethoscope-laubry)."
+  },
+  {
+   "type": "products",
+   "titleFr": "Pour la consultation",
+   "titleAr": "للفحص اليومي",
+   "source": "manual",
+   "collection": "",
+   "limit": 12,
+   "products": "stethoscope-spengler-magister-adulte,stethoscope-double-pavillon,tensiometre-spengler-vaquez-laubry-classic-a-sangles,tensiometre-mural-spengler-maxi,tensiometre-spengler-lian-nano-enfant,tensiometre-bras-omron-m2,thermometre-frontal-infrarouge-sans-contact,oxymetre-de-pouls-beurer-po-30,marteau-a-reflexes,lecteur-de-glycemie-accu-chek-active,abaisse-langue-en-bois,speculums-auriculaires-rigides"
+  },
+  {
+   "type": "text",
+   "titleFr": "Peser, mesurer, suivre la croissance",
+   "titleAr": "الوزن والطول وتتبع النمو",
+   "bodyFr": "Le poids et la taille font partie de presque toutes les consultations. Une [balance à colonne avec toise et IMC](/balance-a-colonne-avec-toise-et-imc) donne les trois en une seule fois, et la [balance électronique à toise ultrasonique](/balance-electronique-a-toise-ultrasonique) mesure la taille sans toucher la tête du patient.\n\nEn pédiatrie, le [pèse-bébé électronique Beurer BY 80](/pese-bebe-electronique-beurer-by-80) et la [toise électronique pour bébé](/toise-electronique-pour-bebe) permettent de suivre la courbe de croissance à chaque visite. Une [toise murale à ruban](/toise-murale-a-ruban) suffit pour les plus grands.\n\nPour les patients qui ne tiennent pas debout, le [fauteuil pèse-personne](/fauteuil-pese-personne) permet de les peser assis, en toute sécurité.",
+   "bodyAr": "الوزن والطول جزء من أغلب الفحوصات. [الميزان بعمود القامة ومؤشر كتلة الجسم](/balance-a-colonne-avec-toise-et-imc) يعطي الثلاثة دفعة واحدة، و[الميزان الإلكتروني بمقياس الطول فوق الصوتي](/balance-electronique-a-toise-ultrasonique) يقيس الطول دون لمس رأس المريض.\n\nفي طب الأطفال، [ميزان الرضع الإلكتروني Beurer BY 80](/pese-bebe-electronique-beurer-by-80) و[مقياس طول الرضع الإلكتروني](/toise-electronique-pour-bebe) يسمحان بتتبع منحنى النمو في كل زيارة. و[مقياس الطول الحائطي](/toise-murale-a-ruban) يكفي للأطفال الأكبر سناً.\n\nللمرضى الذين لا يستطيعون الوقوف، [الكرسي الميزان](/fauteuil-pese-personne) يسمح بوزنهم وهم جالسون بكل أمان."
+  },
+  {
+   "type": "table",
+   "titleFr": "Check-list : quoi prévoir selon votre spécialité",
+   "titleAr": "لائحة المراجعة: ماذا توفرون حسب تخصصكم",
+   "header": true,
+   "rowsFr": [
+    [
+     "Votre activité",
+     "Salle d'examen",
+     "Consultation et diagnostic",
+     "À prévoir aussi"
+    ],
+    [
+     "Médecine générale",
+     "[Divan d’examen](/divan-d-examen-a-tetiere-reglable), [escabeau](/escabeau-inox-2-marches-tapis-antiglisse), [tabouret](/tabouret-medical-a-verin), [lampe d’examen](/lampe-d-examen-led-a-bras-flexible)",
+     "[Stéthoscope](/stethoscope-spengler-magister-adulte), [tensiomètre](/tensiometre-spengler-vaquez-laubry-classic-a-sangles), [thermomètre](/thermometre-frontal-infrarouge-sans-contact), [oxymètre](/oxymetre-de-pouls-beurer-po-30), [marteau à réflexes](/marteau-a-reflexes)",
+     "[Balance avec toise](/balance-a-colonne-avec-toise-et-imc), [gants](/gants-d-examen-nitrile), [drap d’examen](/drap-d-examen-en-papier), [abaisse-langue](/abaisse-langue-en-bois)"
+    ],
+    [
+     "Pédiatrie",
+     "[Divan d’examen](/divan-d-examen-en-inox), [escabeau](/escabeau-inox-2-marches-tapis-antiglisse), [paravent](/paravent-inox-2-volets)",
+     "[Tensiomètre enfant](/tensiometre-spengler-lian-nano-enfant), [thermomètre sans contact](/thermometre-frontal-infrarouge-sans-contact), [spéculums auriculaires](/speculums-auriculaires-souples)",
+     "[Pèse-bébé](/pese-bebe-electronique-beurer-by-80), [toise bébé](/toise-electronique-pour-bebe), [nébuliseur](/nebuliseur-electrique-compact), [insufflateur enfant](/insufflateur-en-silicone-enfant)"
+    ],
+    [
+     "Gynécologie",
+     "[Table d’examen gynécologique](/table-d-examen-gynecologique-en-inox), [paravent](/paravent-inox-3-volets), [lampe d’examen](/lampe-d-examen-led-avec-variateur)",
+     "[Spéculum Cusco inox](/speculum-vaginal-cusco-inox), [spéculum à usage unique](/speculum-vaginal-sterile-a-usage-unique), [stéthoscope de Pinard](/stethoscope-de-pinard-en-aluminium), [échographe portable](/echographe-portable)",
+     "[Pince Pozzi-Palmer](/pince-pozzi-palmer), [pince Cheron](/pince-cheron), [test de grossesse](/test-de-grossesse), [gants](/gants-d-examen-latex-non-poudres)"
+    ],
+    [
+     "Cardiologie",
+     "[Divan d’examen](/divan-d-examen-a-tetiere-reglable), [pied porte-moniteur](/pied-porte-moniteur-sur-roulettes-avec-panier)",
+     "[ECG 6 pistes](/ecg-6-pistes-avec-interpretation), [ECG portable 12 pistes](/ecg-portable-12-pistes-avec-interpretation), [Holter ECG](/holter-ecg-3-pistes), [tensiomètre mural](/tensiometre-mural-spengler-maxi)",
+     "[Électrodes à ventouse](/electrodes-ecg-a-ventouse), [électrodes à pince](/electrodes-ecg-a-pince), [câble patient](/cable-ecg-patient)"
+    ],
+    [
+     "Kinésithérapie",
+     "[Table de massage fixe](/table-de-massage-fixe), [table pliante](/table-de-massage-pliante-en-aluminium), [tabouret roulant](/tabouret-roulant-avec-dossier-et-repose-pieds)",
+     "[Barres parallèles](/barres-paralleles-de-reeducation), [balles de rééducation](/balles-de-reeducation)",
+     "[Bande de kinésiologie](/bande-de-kinesiologie), [cannes](/aide-a-la-marche), [bandes](/bande-adhesive-tensoplast-8-cm-x-2-5-m)"
+    ],
+    [
+     "Soins infirmiers et petite chirurgie",
+     "[Chariot à pansements](/chariot-a-pansements-inox-2-plateaux), [guéridon](/gueridon-inox-3-plateaux-avec-tiroir), [potence à sérum](/potence-a-serum-inox-pieds-chromes)",
+     "[Pince Kocher](/pince-kocher), [ciseaux Mayo](/ciseaux-mayo-courbes-14-cm), [manches de bistouri](/manches-de-bistouri), [tambour à compresses](/tambour-a-compresses-inox)",
+     "[Compresses stériles](/compresses-steriles), [gants stériles](/gants-chirurgicaux-latex-steriles), [lames de bistouri](/lames-de-bistouri-steriles), [garrot](/garrot-elastique-a-clip)"
+    ]
+   ],
+   "rowsAr": [
+    [
+     "نشاطكم",
+     "غرفة الفحص",
+     "الفحص والتشخيص",
+     "يُستحسن توفيره أيضاً"
+    ],
+    [
+     "الطب العام",
+     "[سرير الفحص](/divan-d-examen-a-tetiere-reglable)، [سلّم](/escabeau-inox-2-marches-tapis-antiglisse)، [كرسي](/tabouret-medical-a-verin)، [مصباح الفحص](/lampe-d-examen-led-a-bras-flexible)",
+     "[سماعة](/stethoscope-spengler-magister-adulte)، [جهاز الضغط](/tensiometre-spengler-vaquez-laubry-classic-a-sangles)، [ميزان الحرارة](/thermometre-frontal-infrarouge-sans-contact)، [جهاز الأكسجين](/oxymetre-de-pouls-beurer-po-30)، [مطرقة المنعكسات](/marteau-a-reflexes)",
+     "[ميزان بمقياس الطول](/balance-a-colonne-avec-toise-et-imc)، [قفازات](/gants-d-examen-nitrile)، [ورق سرير الفحص](/drap-d-examen-en-papier)، [خافض اللسان](/abaisse-langue-en-bois)"
+    ],
+    [
+     "طب الأطفال",
+     "[سرير الفحص](/divan-d-examen-en-inox)، [سلّم](/escabeau-inox-2-marches-tapis-antiglisse)، [حاجز](/paravent-inox-2-volets)",
+     "[جهاز ضغط للأطفال](/tensiometre-spengler-lian-nano-enfant)، [ميزان حرارة بدون لمس](/thermometre-frontal-infrarouge-sans-contact)، [منظار الأذن](/speculums-auriculaires-souples)",
+     "[ميزان الرضع](/pese-bebe-electronique-beurer-by-80)، [مقياس طول الرضع](/toise-electronique-pour-bebe)، [جهاز البخاخ](/nebuliseur-electrique-compact)، [منفاخ إنعاش للأطفال](/insufflateur-en-silicone-enfant)"
+    ],
+    [
+     "طب النساء",
+     "[طاولة الفحص النسائي](/table-d-examen-gynecologique-en-inox)، [حاجز](/paravent-inox-3-volets)، [مصباح الفحص](/lampe-d-examen-led-avec-variateur)",
+     "[منظار مهبلي Cusco](/speculum-vaginal-cusco-inox)، [منظار مهبلي للاستعمال الواحد](/speculum-vaginal-sterile-a-usage-unique)، [سماعة بينار](/stethoscope-de-pinard-en-aluminium)، [إيكوغرافيا محمولة](/echographe-portable)",
+     "[ملقط Pozzi-Palmer](/pince-pozzi-palmer)، [ملقط Cheron](/pince-cheron)، [اختبار الحمل](/test-de-grossesse)، [قفازات](/gants-d-examen-latex-non-poudres)"
+    ],
+    [
+     "طب القلب",
+     "[سرير الفحص](/divan-d-examen-a-tetiere-reglable)، [حامل جهاز المراقبة](/pied-porte-moniteur-sur-roulettes-avec-panier)",
+     "[تخطيط القلب 6 مسارات](/ecg-6-pistes-avec-interpretation)، [تخطيط قلب محمول 12 مساراً](/ecg-portable-12-pistes-avec-interpretation)، [هولتر القلب](/holter-ecg-3-pistes)، [جهاز ضغط حائطي](/tensiometre-mural-spengler-maxi)",
+     "[أقطاب بالشفط](/electrodes-ecg-a-ventouse)، [أقطاب بالملقط](/electrodes-ecg-a-pince)، [كابل المريض](/cable-ecg-patient)"
+    ],
+    [
+     "الترويض الطبي",
+     "[طاولة تدليك ثابتة](/table-de-massage-fixe)، [طاولة قابلة للطي](/table-de-massage-pliante-en-aluminium)، [كرسي بعجلات](/tabouret-roulant-avec-dossier-et-repose-pieds)",
+     "[قضبان متوازية](/barres-paralleles-de-reeducation)، [كرات إعادة التأهيل](/balles-de-reeducation)",
+     "[شريط الكينيزيو](/bande-de-kinesiologie)، [العكاكيز](/aide-a-la-marche)، [أربطة](/bande-adhesive-tensoplast-8-cm-x-2-5-m)"
+    ],
+    [
+     "التمريض والجراحة الصغرى",
+     "[عربة الضمادات](/chariot-a-pansements-inox-2-plateaux)، [طاولة متنقلة](/gueridon-inox-3-plateaux-avec-tiroir)، [عمود المصل](/potence-a-serum-inox-pieds-chromes)",
+     "[ملقط Kocher](/pince-kocher)، [مقص Mayo](/ciseaux-mayo-courbes-14-cm)، [مقابض المشرط](/manches-de-bistouri)، [طبل الكمادات](/tambour-a-compresses-inox)",
+     "[كمادات معقمة](/compresses-steriles)، [قفازات معقمة](/gants-chirurgicaux-latex-steriles)، [شفرات المشرط](/lames-de-bistouri-steriles)، [رباط الضغط](/garrot-elastique-a-clip)"
+    ]
+   ],
+   "noteFr": "Chaque nom est un lien vers la fiche du produit. Envoyez-nous la ligne de votre spécialité sur WhatsApp, nous vous préparons le devis correspondant.",
+   "noteAr": "كل اسم رابط نحو صفحة المنتج. أرسلوا لنا سطر تخصصكم على واتساب، ونُعدّ لكم عرض السعر المناسب."
+  },
+  {
+   "type": "cta",
+   "titleFr": "Votre liste est prête ?",
+   "titleAr": "لائحتكم جاهزة؟",
+   "textFr": "Envoyez-la nous telle quelle, même incomplète ou en photo. Nous vous rappelons avec un devis pour tout le cabinet.",
+   "textAr": "أرسلوها لنا كما هي، حتى لو كانت ناقصة أو مصورة. نتصل بكم بعرض سعر للعيادة كلها.",
+   "labelFr": "Envoyer ma liste sur WhatsApp",
+   "labelAr": "أرسل لائحتي عبر واتساب",
+   "href": "https://wa.me/212669906231?text=Bonjour%2C%20je%20souhaite%20%C3%A9quiper%20mon%20cabinet.%20/%20%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AC%D9%87%D9%8A%D8%B2%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%AA%D9%8A.%0A"
+  },
+  {
+   "type": "text",
+   "titleFr": "Les consommables : ne jamais être à court",
+   "titleAr": "المستهلكات: حتى لا تنفد أبداً",
+   "bodyFr": "Un cabinet bien équipé peut être bloqué par une simple boîte de gants vide. Les consommables se commandent au départ avec le matériel, puis régulièrement.\n\n**Les gants d'examen** existent en [nitrile](/gants-d-examen-nitrile), sans latex, en [latex non poudré](/gants-d-examen-latex-non-poudres), en [latex poudré](/gants-d-examen-latex-poudres) et en [vinyle](/gants-d-examen-vinyle). Pour les gestes stériles, prévoyez des [gants chirurgicaux stériles](/gants-chirurgicaux-latex-steriles).\n\n**Pour les pansements :** des [compresses stériles](/compresses-steriles), de la [gaze hydrophile](/pieces-de-gaze-hydrophile), des bandes Velpeau en plusieurs largeurs, des bandes adhésives Tensoplast et du [sparadrap Neoplast](/sparadrap-neoplast-perfore).\n\n**Au quotidien :** le [drap d'examen en papier](/drap-d-examen-en-papier), les [masques jetables](/masques-jetables), les [abaisse-langue](/abaisse-langue-en-bois), les [garrots](/garrot-elastique-a-clip), les [lancettes](/lancettes-jetables) et les [lames de bistouri stériles](/lames-de-bistouri-steriles).\n\nLe plus simple : faites une liste de vos quantités pour un mois. Quand le stock baisse, renvoyez-nous la même liste sur WhatsApp, nous préparons la commande sans tout recommencer.",
+   "bodyAr": "عيادة مجهزة جيداً يمكن أن تتوقف بسبب علبة قفازات فارغة. المستهلكات تُطلب في البداية مع المعدات، ثم بانتظام.\n\n**قفازات الفحص** متوفرة من [النتريل](/gants-d-examen-nitrile) بدون لاتكس، ومن [اللاتكس بدون بودرة](/gants-d-examen-latex-non-poudres)، ومن [اللاتكس بالبودرة](/gants-d-examen-latex-poudres)، ومن [الفينيل](/gants-d-examen-vinyle). وللتدخلات المعقمة، وفروا [قفازات جراحية معقمة](/gants-chirurgicaux-latex-steriles).\n\n**للضمادات:** [كمادات معقمة](/compresses-steriles)، [شاش قطني](/pieces-de-gaze-hydrophile)، أربطة Velpeau بعدة مقاسات، أربطة لاصقة Tensoplast و[لصاق Neoplast](/sparadrap-neoplast-perfore).\n\n**للاستعمال اليومي:** [ورق سرير الفحص](/drap-d-examen-en-papier)، [الكمامات](/masques-jetables)، [خافض اللسان](/abaisse-langue-en-bois)، [رباط الضغط](/garrot-elastique-a-clip)، [الإبر](/lancettes-jetables) و[شفرات المشرط المعقمة](/lames-de-bistouri-steriles).\n\nالأسهل: اكتبوا لائحة بكمياتكم لشهر واحد. عندما ينقص المخزون، أرسلوا لنا نفس اللائحة على واتساب، ونُعدّ الطلب دون البدء من جديد."
+  },
+  {
+   "type": "products",
+   "titleFr": "Consommables du cabinet",
+   "titleAr": "مستهلكات العيادة",
+   "source": "manual",
+   "collection": "",
+   "limit": 12,
+   "products": "gants-d-examen-nitrile,gants-d-examen-latex-non-poudres,gants-chirurgicaux-latex-steriles,compresses-steriles,pieces-de-gaze-hydrophile,bande-velpeau-avec-attache-10-cm-x-4-m,sparadrap-neoplast-perfore,drap-d-examen-en-papier,masques-jetables,garrot-elastique-a-clip,lancettes-jetables,lames-de-bistouri-steriles"
+  },
+  {
+   "type": "text",
+   "titleFr": "Soins et petite chirurgie",
+   "titleAr": "العلاجات والجراحة الصغرى",
+   "bodyFr": "Pour les sutures, les pansements et les petits gestes, une **boîte d'instruments en inox** se constitue avec quelques pièces de base : une [pince Kocher](/pince-kocher), une [pince Péan](/pince-pean), une [pince Halstead](/pince-halstead-courbe), une [pince à dissection](/pince-a-dissection-16-cm), des [ciseaux Mayo](/ciseaux-mayo-courbes-14-cm) ou [Metzenbaum](/ciseaux-metzenbaum-droits-18-cm), et des [manches de bistouri](/manches-de-bistouri).\n\nPour ranger et préparer ce matériel : des [containers de stérilisation](/containers-de-sterilisation), un [tambour à compresses](/tambour-a-compresses-inox) et des [cupules en inox](/cupules-inox). Le [chariot à pansements en inox](/chariot-a-pansements-inox-2-plateaux) garde tout au même endroit et se déplace d'un patient à l'autre.\n\nSi vous posez des perfusions, une [potence à sérum](/potence-a-serum-inox-pieds-chromes) sur pieds roulants complète la salle de soins.",
+   "bodyAr": "للخياطة والضمادات والتدخلات الصغيرة، تتكون **علبة الأدوات من الفولاذ** من بعض القطع الأساسية: [ملقط Kocher](/pince-kocher)، [ملقط Péan](/pince-pean)، [ملقط Halstead](/pince-halstead-courbe)، [ملقط التشريح](/pince-a-dissection-16-cm)، [مقص Mayo](/ciseaux-mayo-courbes-14-cm) أو [Metzenbaum](/ciseaux-metzenbaum-droits-18-cm)، و[مقابض المشرط](/manches-de-bistouri).\n\nلترتيب هذه الأدوات وتحضيرها: [علب التعقيم](/containers-de-sterilisation)، [طبل الكمادات](/tambour-a-compresses-inox) و[أكواب الفولاذ](/cupules-inox). و[عربة الضمادات من الفولاذ](/chariot-a-pansements-inox-2-plateaux) تحفظ كل شيء في مكان واحد وتتنقل من مريض لآخر.\n\nإذا كنتم تضعون المحاليل، فإن [عمود المصل](/potence-a-serum-inox-pieds-chromes) بعجلات يكمل غرفة العلاج."
+  },
+  {
+   "type": "text",
+   "titleFr": "Pour aller plus loin : ECG, échographie et urgence",
+   "titleAr": "للتوسع: تخطيط القلب، الإيكوغرافيا والطوارئ",
+   "bodyFr": "Certains cabinets ajoutent des examens sur place, pour éviter d'envoyer le patient ailleurs.\n\n**L'électrocardiogramme.** Nous proposons des ECG de 3, 6 ou 12 pistes, en appareil de bureau ou portable, comme le [CardioMaster 3000 d'Optimium](/ecg-3-pistes-cardiomaster-3000-optimium-pro) ou l'[ECG portable 12 pistes](/ecg-portable-12-pistes-avec-interpretation), ainsi qu'un [Holter ECG](/holter-ecg-3-pistes) pour enregistrer l'activité du cœur pendant 24 heures.\n\n**L'échographie.** L'[échographe portable](/echographe-portable) est léger et se transporte facilement, pour le cabinet comme pour les visites ; l'[échographe mobile sur chariot](/echographe-mobile-avec-chariot) se déplace d'une salle à l'autre.\n\n**L'urgence.** Un [défibrillateur semi-automatique HeartPlus](/defibrillateur-externe-semi-automatique-heartplus), un [insufflateur adulte](/insufflateur-en-silicone-adulte) avec son [masque de réanimation](/masque-de-reanimation-en-silicone), un [aspirateur de mucosités](/aspirateur-de-mucosites-portable-phlegm) et un [concentrateur d'oxygène](/concentrateur-d-oxygene-5-l) permettent de réagir en attendant les secours.\n\nCes appareils se choisissent selon votre activité et le nombre de patients que vous recevez. Le plus simple est de nous appeler : nous vous expliquons les différences entre les modèles avec des mots simples, et vous décidez.",
+   "bodyAr": "بعض العيادات تضيف فحوصات في عين المكان، حتى لا ترسل المريض إلى مكان آخر.\n\n**تخطيط القلب.** نوفر أجهزة تخطيط القلب بـ3 أو 6 أو 12 مساراً، مكتبية أو محمولة، مثل [CardioMaster 3000 من Optimium](/ecg-3-pistes-cardiomaster-3000-optimium-pro) أو [جهاز التخطيط المحمول 12 مساراً](/ecg-portable-12-pistes-avec-interpretation)، بالإضافة إلى [هولتر القلب](/holter-ecg-3-pistes) لتسجيل نشاط القلب طيلة 24 ساعة.\n\n**الإيكوغرافيا.** [جهاز الإيكوغرافيا المحمول](/echographe-portable) خفيف وسهل الحمل، للعيادة وللزيارات؛ و[جهاز الإيكوغرافيا على عربة](/echographe-mobile-avec-chariot) يتنقل من غرفة لأخرى.\n\n**الطوارئ.** [مزيل الرجفان نصف الأوتوماتيكي HeartPlus](/defibrillateur-externe-semi-automatique-heartplus)، [منفاخ الإنعاش للكبار](/insufflateur-en-silicone-adulte) مع [قناع الإنعاش](/masque-de-reanimation-en-silicone)، [شافط المخاط](/aspirateur-de-mucosites-portable-phlegm) و[مكثف الأكسجين](/concentrateur-d-oxygene-5-l) تسمح بالتصرف في انتظار الإسعاف.\n\nهذه الأجهزة تُختار حسب نشاطكم وعدد المرضى الذين تستقبلونهم. الأسهل أن تتصلوا بنا: نشرح لكم الفرق بين النماذج بكلمات بسيطة، وأنتم تقررون."
+  },
+  {
+   "type": "products",
+   "titleFr": "Examens et urgence",
+   "titleAr": "الفحوصات والطوارئ",
+   "source": "manual",
+   "collection": "",
+   "limit": 10,
+   "products": "ecg-3-pistes-cardiomaster-3000-optimium-pro,ecg-6-pistes-avec-interpretation,ecg-portable-12-pistes-avec-interpretation,holter-ecg-3-pistes,moniteur-multiparametres-ecran-8-4,echographe-portable,echographe-mobile-avec-chariot,defibrillateur-externe-semi-automatique-heartplus,aspirateur-de-mucosites-portable-phlegm,concentrateur-d-oxygene-5-l"
+  },
+  {
+   "type": "text",
+   "titleFr": "Comment se passe votre commande",
+   "titleAr": "كيف يتم طلبكم",
+   "bodyFr": "1. **Vous envoyez votre liste**, sur WhatsApp, par téléphone ou avec le formulaire en bas de cette page. Une liste écrite à la main et prise en photo convient très bien.\n2. **Nous vous rappelons.** Nous vérifions chaque article avec vous, nous vous conseillons si vous hésitez entre deux modèles, et nous confirmons la disponibilité.\n3. **Vous recevez votre devis** : le prix de chaque article, le total et les frais de livraison pour votre ville. Rien n'est envoyé sans votre accord.\n4. **Nous livrons votre cabinet**, partout au Maroc, généralement en 2 à 5 jours ouvrés. Le livreur vous appelle avant de passer ; vérifiez le colis en sa présence.\n5. **Vous payez à la livraison.** Aucun paiement en ligne n'est demandé.\n\nUn produit ne vous convient pas ? Les produits non ouverts et en parfait état peuvent être retournés sous 14 jours.",
+   "bodyAr": "1. **ترسلون لائحتكم** عبر واتساب أو بالهاتف أو بالاستمارة أسفل هذه الصفحة. لائحة مكتوبة باليد ومصورة تكفي تماماً.\n2. **نتصل بكم.** نراجع كل منتج معكم، ننصحكم إذا كنتم مترددين بين نموذجين، ونؤكد التوفر.\n3. **تتوصلون بعرض السعر**: ثمن كل منتج، المجموع ومصاريف التوصيل إلى مدينتكم. لا نرسل أي شيء دون موافقتكم.\n4. **نوصل إلى عيادتكم** في كل مدن المغرب، عادة خلال 2 إلى 5 أيام عمل. يتصل بكم عامل التوصيل قبل المرور؛ تحققوا من الطرد بحضوره.\n5. **تدفعون عند الاستلام.** لا يُطلب أي أداء عبر الإنترنت.\n\nمنتج لا يناسبكم؟ يمكن إرجاع المنتجات غير المفتوحة والسليمة خلال 14 يوماً."
+  },
+  {
+   "type": "faq",
+   "titleFr": "Questions fréquentes des professionnels",
+   "titleAr": "أسئلة المهنيين المتكررة",
+   "items": [
+    {
+     "qFr": "Puis-je commander tout l'équipement de mon cabinet en une seule fois ?",
+     "aFr": "Oui, c'est même le plus simple. Envoyez-nous votre liste complète : vous recevez un devis unique, et la commande est préparée et livrée ensemble.",
+     "qAr": "هل يمكنني طلب كل تجهيزات عيادتي دفعة واحدة؟",
+     "aAr": "نعم، وهذا هو الأسهل. أرسلوا لنا لائحتكم الكاملة: تتوصلون بعرض سعر واحد، ويُحضَّر الطلب ويُوصَّل مرة واحدة."
+    },
+    {
+     "qFr": "Pourquoi les prix ne sont-ils pas affichés ?",
+     "aFr": "Pour les équipements professionnels, le prix dépend des quantités et de l'ensemble de la commande. Nous vous le confirmons par téléphone avec le devis, avant tout envoi.",
+     "qAr": "لماذا الأسعار غير معروضة؟",
+     "aAr": "بالنسبة للمعدات المهنية، السعر يتعلق بالكميات وبمجموع الطلب. نؤكده لكم بالهاتف مع عرض السعر، قبل أي إرسال."
+    },
+    {
+     "qFr": "Je ne sais pas exactement quoi acheter. Pouvez-vous m'aider ?",
+     "aFr": "Oui, gratuitement. Dites-nous votre spécialité et la taille de votre cabinet, nous vous proposons une liste de départ que vous ajustez à votre façon. La check-list plus haut sur cette page est un bon point de départ.",
+     "qAr": "لا أعرف بالضبط ماذا أشتري. هل يمكنكم مساعدتي؟",
+     "aAr": "نعم، مجاناً. أخبرونا بتخصصكم ومساحة عيادتكم، ونقترح عليكم لائحة أولية تعدّلونها كما تريدون. لائحة المراجعة أعلى هذه الصفحة نقطة انطلاق جيدة."
+    },
+    {
+     "qFr": "Livrez-vous dans ma ville ?",
+     "aFr": "Nous livrons partout au Maroc : Casablanca, Rabat, Tanger, Fès, Agadir, Marrakech et toutes les autres villes, généralement en 2 à 5 jours ouvrés. Les frais de livraison sont indiqués dans votre devis.",
+     "qAr": "هل توصلون إلى مدينتي؟",
+     "aAr": "نوصل إلى كل مدن المغرب: الدار البيضاء، الرباط، طنجة، فاس، أكادير، مراكش وباقي المدن، عادة خلال 2 إلى 5 أيام عمل. مصاريف التوصيل مذكورة في عرض السعر."
+    },
+    {
+     "qFr": "Comment se fait le paiement ?",
+     "aFr": "Vous payez à la livraison, à la réception de votre commande. Aucun paiement en ligne n'est demandé.",
+     "qAr": "كيف يتم الأداء؟",
+     "aAr": "تدفعون عند الاستلام، عند توصلكم بالطلب. لا يُطلب أي أداء عبر الإنترنت."
+    },
+    {
+     "qFr": "Puis-je recommander les consommables régulièrement ?",
+     "aFr": "Oui. Gardez votre liste de consommables et renvoyez-la nous sur WhatsApp quand votre stock baisse : nous préparons la même commande.",
+     "qAr": "هل يمكنني إعادة طلب المستهلكات بانتظام؟",
+     "aAr": "نعم. احتفظوا بلائحة المستهلكات وأرسلوها لنا على واتساب عندما ينقص المخزون: نُحضّر نفس الطلب."
+    },
+    {
+     "qFr": "Puis-je retourner un article ?",
+     "aFr": "Oui, les produits non ouverts et en parfait état peuvent être retournés sous 14 jours. Contactez-nous pour organiser le retour.",
+     "qAr": "هل يمكنني إرجاع منتج؟",
+     "aAr": "نعم، يمكن إرجاع المنتجات غير المفتوحة والسليمة خلال 14 يوماً. اتصلوا بنا لتنظيم الإرجاع."
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "titleFr": "Équipez votre cabinet sans perdre de temps",
+   "titleAr": "جهزوا عيادتكم دون إضاعة الوقت",
+   "textFr": "Un message suffit : envoyez votre liste, recevez votre devis, payez à la livraison.",
+   "textAr": "رسالة واحدة تكفي: أرسلوا لائحتكم، توصلوا بعرض السعر، وادفعوا عند الاستلام.",
+   "labelFr": "Demander mon devis sur WhatsApp",
+   "labelAr": "اطلب عرض السعر عبر واتساب",
+   "href": "https://wa.me/212669906231?text=Bonjour%2C%20je%20souhaite%20%C3%A9quiper%20mon%20cabinet.%20/%20%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AC%D9%87%D9%8A%D8%B2%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%AA%D9%8A.%0A"
+  },
+  {
+   "type": "contact",
+   "titleFr": "Demandez votre devis",
+   "titleAr": "اطلبوا عرض السعر",
+   "textFr": "Vous préférez écrire ? Indiquez votre spécialité, votre ville et la liste des articles qui vous intéressent. Nous vous rappelons rapidement avec votre devis.",
+   "textAr": "تفضلون الكتابة؟ اذكروا تخصصكم، مدينتكم ولائحة المنتجات التي تهمكم. نتصل بكم بسرعة مع عرض السعر."
+  }
+ ]
+}
