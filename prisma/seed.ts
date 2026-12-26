@@ -270,6 +270,28 @@ async function importCabinetPage() {
   await prisma.setting.create({ data: { key: flag, value: new Date().toISOString() } });
 }
 
+/** v2 of the cabinet page: text sections become image + text. Only if the page still has the v1 content. */
+async function updateCabinetPageV2() {
+  const flag = "page:equiper-mon-cabinet:v2";
+  if (await prisma.setting.findUnique({ where: { key: flag } })) return;
+  const canon = (v: unknown): unknown =>
+    Array.isArray(v)
+      ? v.map(canon)
+      : v && typeof v === "object"
+        ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canon((v as Record<string, unknown>)[k])]))
+        : v;
+  const fingerprint = (blocks: unknown) => createHash("sha256").update(JSON.stringify(canon(blocks))).digest("hex").slice(0, 16);
+  const current = await prisma.page.findUnique({ where: { slug: "equiper-mon-cabinet" } });
+  if (current && fingerprint(current.blocks) === "39d509b1e5ef5f1f") {
+    const page = JSON.parse(readFileSync(join(__dirname, "data", "page-equiper-cabinet.json"), "utf8"));
+    await prisma.page.update({ where: { id: current.id }, data: { blocks: page.blocks } });
+    console.log("Page /equiper-mon-cabinet updated (v2 layout)");
+  } else if (current) {
+    console.log("Page /equiper-mon-cabinet edited in the admin: left as it is");
+  }
+  await prisma.setting.create({ data: { key: flag, value: new Date().toISOString() } });
+}
+
 async function main() {
   // Admin account. Without SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD, "admin" / "admin" is created,
   // but only while the site has no admin account at all (it never overwrites an existing one).
@@ -450,6 +472,7 @@ Avant de commander, vérifiez que la taille du brassard correspond à votre tour
   await importBlogArticles();
   await updateBlogArticlesV2();
   await importCabinetPage();
+  await updateCabinetPageV2();
 }
 
 main()
