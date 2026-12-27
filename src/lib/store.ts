@@ -111,9 +111,9 @@ export async function searchProducts({ q, collection, brand, sort = "featured", 
     }),
     ...(q && {
       OR: [
-        { nameFr: { contains: q, mode: "insensitive" } },
+        { nameFr: { contains: q } },
         { nameAr: { contains: q } },
-        { brand: { name: { contains: q, mode: "insensitive" } } },
+        { brand: { name: { contains: q } } },
       ],
     }),
   };

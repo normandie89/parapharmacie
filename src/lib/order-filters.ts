@@ -20,7 +20,7 @@ export function orderWhere(sp: URLSearchParams): Prisma.OrderWhereInput {
     ...(q
       ? {
           OR: [
-            { customerName: { contains: q, mode: "insensitive" } },
+            { customerName: { contains: q } },
             { phone: { contains: q.replace(/\s/g, "") } },
             ...(/^\d+$/.test(q) && Number(q) < 2 ** 31 ? [{ number: Number(q) }] : []),
           ],

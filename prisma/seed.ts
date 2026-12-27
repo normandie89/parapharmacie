@@ -82,7 +82,7 @@ async function partnerBrands() {
     if (logo && !brand.logo) await prisma.brand.update({ where: { id: brand.id }, data: { logo } });
     // Products that name the brand but have no brand yet
     await prisma.product.updateMany({
-      where: { brandId: null, nameFr: { contains: name, mode: "insensitive" } },
+      where: { brandId: null, nameFr: { contains: name } },
       data: { brandId: brand.id },
     });
   }

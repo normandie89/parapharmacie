@@ -16,7 +16,7 @@ export default async function ActivityPage({ searchParams }: PageProps<"/admin/a
   const user = typeof sp.user === "string" ? sp.user : "";
   const page = Math.min(500, Math.max(1, Math.floor(Number(sp.page)) || 1));
   const where = {
-    ...(q ? { action: { contains: q, mode: "insensitive" as const } } : {}),
+    ...(q ? { action: { contains: q } } : {}),
     ...(user ? { userId: user } : {}),
   };
   const [entries, total, users] = await Promise.all([

@@ -26,9 +26,9 @@ export default async function ProductsPage({ searchParams }: PageProps<"/admin/p
     ...(collectionId && { collections: { some: { id: collectionId } } }),
     ...(q && {
       OR: [
-        { nameFr: { contains: q, mode: "insensitive" } },
+        { nameFr: { contains: q } },
         { nameAr: { contains: q } },
-        { sku: { contains: q, mode: "insensitive" } },
+        { sku: { contains: q } },
       ],
     }),
   };

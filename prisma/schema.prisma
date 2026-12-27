@@ -6,7 +6,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
@@ -39,10 +39,10 @@ model AdminUser {
 model Brand {
   id            String    @id @default(cuid())
   name          String
-  slug          String    @unique
-  logo          String?
-  descriptionFr String?
-  descriptionAr String?
+  slug          String @unique @db.VarChar(255)
+  logo          String? @db.MediumText
+  descriptionFr String? @db.MediumText
+  descriptionAr String? @db.MediumText
   featured      Boolean   @default(false)
   active        Boolean   @default(true)
   createdAt     DateTime  @default(now())
@@ -55,19 +55,19 @@ model Collection {
   id              String       @id @default(cuid())
   nameFr          String
   nameAr          String
-  slug            String       @unique
-  descriptionFr   String?
-  descriptionAr   String?
-  contentFr       String? // long text at the bottom of the collection page
-  contentAr       String?
+  slug            String @unique @db.VarChar(255)
+  descriptionFr   String? @db.MediumText
+  descriptionAr   String? @db.MediumText
+  contentFr       String? @db.MediumText // long text at the bottom of the collection page
+  contentAr       String? @db.MediumText
   icon            String? // icon shown in the menu, see src/lib/collection-icons.ts
   espace          Espace       @default(PATIENT) // menu group: Espace patient / médecin / clinique (URLs unchanged)
-  image           String?
+  image           String? @db.MediumText
   sortOrder       Int          @default(0)
   active          Boolean      @default(true)
   showOnHome      Boolean      @default(false) // shown as a product rail on the home page
-  metaTitle       String?
-  metaDescription String?
+  metaTitle       String? @db.MediumText
+  metaDescription String? @db.MediumText
   parentId        String?
   parent          Collection?  @relation("CollectionTree", fields: [parentId], references: [id], onDelete: SetNull)
   children        Collection[] @relation("CollectionTree")
@@ -91,9 +91,9 @@ enum ProductStatus {
 
 model Product {
   id                String        @id @default(cuid())
-  nameFr            String
-  nameAr            String
-  slug              String        @unique
+  nameFr            String @db.VarChar(255)
+  nameAr            String @db.VarChar(255)
+  slug              String @unique @db.VarChar(255)
   sku               String?       @unique
   price             Decimal       @db.Decimal(10, 2) // MAD
   salePrice         Decimal?      @db.Decimal(10, 2) // MAD, optional promo price
@@ -101,18 +101,18 @@ model Product {
   stock             Int           @default(0)
   lowStockThreshold Int           @default(5)
   volume            String? // e.g. "50 ml", "200 g"
-  shortDescFr       String?
-  shortDescAr       String?
-  descriptionFr     String?
-  descriptionAr     String?
-  howToUseFr        String?
-  howToUseAr        String?
-  ingredients       String?
+  shortDescFr       String? @db.MediumText
+  shortDescAr       String? @db.MediumText
+  descriptionFr     String? @db.MediumText
+  descriptionAr     String? @db.MediumText
+  howToUseFr        String? @db.MediumText
+  howToUseAr        String? @db.MediumText
+  ingredients       String? @db.MediumText
   status            ProductStatus @default(DRAFT)
   featured          Boolean       @default(false)
   isNew             Boolean       @default(false)
-  metaTitle         String?
-  metaDescription   String?
+  metaTitle         String? @db.MediumText
+  metaDescription   String? @db.MediumText
   brandId           String?
   brand             Brand?        @relation(fields: [brandId], references: [id], onDelete: SetNull)
   collections       Collection[]
@@ -129,7 +129,7 @@ model Product {
 
 model ProductImage {
   id        String  @id @default(cuid())
-  url       String
+  url       String @db.MediumText
   sortOrder Int     @default(0)
   productId String
   product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
@@ -153,7 +153,7 @@ model Review {
   city      String?
   phone     String? // private, normalised: used only to check the customer bought the product
   rating    Int // 1 to 5
-  comment   String
+  comment   String @db.MediumText
   locale    String       @default("fr")
   verified  Boolean      @default(false) // phone matches a delivered order containing this product
   status    ReviewStatus @default(PENDING)
@@ -170,7 +170,7 @@ model BlogCategory {
   id     String     @id @default(cuid())
   nameFr String
   nameAr String
-  slug   String     @unique
+  slug   String @unique @db.VarChar(255)
   posts  BlogPost[]
 }
 
@@ -181,19 +181,19 @@ enum PostStatus {
 
 model BlogPost {
   id              String        @id @default(cuid())
-  slug            String        @unique
-  titleFr         String
-  titleAr         String
-  excerptFr       String?
-  excerptAr       String?
-  contentFr       String
-  contentAr       String
+  slug            String @unique @db.VarChar(255)
+  titleFr         String @db.VarChar(255)
+  titleAr         String @db.VarChar(255)
+  excerptFr       String? @db.MediumText
+  excerptAr       String? @db.MediumText
+  contentFr       String @db.LongText
+  contentAr       String @db.LongText
   blocks          Json          @default("[]") // extra blocks shown after the text (CTA, FAQ, table, HTML…)
-  coverImage      String?
+  coverImage      String? @db.MediumText
   status          PostStatus    @default(DRAFT)
   publishedAt     DateTime?
-  metaTitle       String?
-  metaDescription String?
+  metaTitle       String? @db.MediumText
+  metaDescription String? @db.MediumText
   categoryId      String?
   category        BlogCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   authorId        String?
@@ -221,15 +221,15 @@ model Order {
   number       Int                  @unique @default(autoincrement())
   customerName String
   phone        String
-  message      String?
+  message      String? @db.MediumText
   locale       String               @default("fr")
   status       OrderStatus          @default(NEW)
   subtotal     Decimal              @db.Decimal(10, 2)
   shippingFee  Decimal              @default(0) @db.Decimal(10, 2) // set by the team after the phone call
   total        Decimal              @db.Decimal(10, 2) // subtotal + shippingFee
-  address      String? // delivery address, filled in by the team after the phone call
+  address      String? @db.MediumText // delivery address, filled in by the team after the phone call
   city         String?
-  adminNotes   String?
+  adminNotes   String? @db.MediumText
   items        OrderItem[]
   history      OrderStatusHistory[]
   createdAt    DateTime             @default(now())
@@ -245,7 +245,7 @@ model OrderItem {
   order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
   productId   String?
   product     Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
-  productName String // snapshot, so the order stays readable if the product changes
+  productName String @db.MediumText // snapshot, so the order stays readable if the product changes
   unitPrice   Decimal  @db.Decimal(10, 2)
   quantity    Int
   lineTotal   Decimal  @db.Decimal(10, 2)
@@ -260,7 +260,7 @@ model OrderStatusHistory {
   orderId     String
   order       Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
   status      OrderStatus
-  note        String?
+  note        String? @db.MediumText
   adminUserId String?
   adminUser   AdminUser?  @relation(fields: [adminUserId], references: [id], onDelete: SetNull)
   createdAt   DateTime    @default(now())
@@ -271,7 +271,7 @@ model OrderStatusHistory {
 /// Phone numbers that may not order on the website (fake or refused orders)
 model BlockedPhone {
   phone     String   @id // normalised, as stored on orders
-  reason    String?
+  reason    String? @db.MediumText
   createdBy String?
   createdAt DateTime @default(now())
 }
@@ -296,9 +296,9 @@ model FormSubmission {
   name       String
   phone      String
   email      String?
-  message    String
+  message    String @db.MediumText
   status     SubmissionStatus @default(NEW)
-  adminNotes String?
+  adminNotes String? @db.MediumText
   createdAt  DateTime         @default(now())
   updatedAt  DateTime         @updatedAt
 
@@ -309,7 +309,7 @@ model FormSubmission {
 
 model Setting {
   key       String   @id
-  value     String
+  value     String @db.LongText
   updatedAt DateTime @updatedAt
 }
 
@@ -318,8 +318,8 @@ model AuditLog {
   id        String   @id @default(cuid())
   userId    String?
   userName  String
-  action    String // e.g. "Commande #12 : statut Confirmée"
-  link      String? // admin page of the item
+  action    String @db.MediumText // e.g. "Commande #12 : statut Confirmée"
+  link      String? @db.MediumText // admin page of the item
   ip        String?
   createdAt DateTime @default(now())
 
@@ -330,13 +330,13 @@ model AuditLog {
 
 model Redirect {
   id        String    @id @default(cuid())
-  fromPath  String    @unique // e.g. "/ancien-produit" (path only, no domain)
-  toPath    String // e.g. "/nouveau-produit" or a full URL
+  fromPath  String @unique @db.VarChar(500) // e.g. "/ancien-produit" (path only, no domain)
+  toPath    String @db.MediumText // e.g. "/nouveau-produit" or a full URL
   permanent Boolean   @default(true) // true = 301, false = 302
   active    Boolean   @default(true)
   hits      Int       @default(0)
   lastHitAt DateTime?
-  note      String?
+  note      String? @db.MediumText
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
 }
@@ -345,21 +345,21 @@ model Redirect {
 
 model Page {
   id              String     @id @default(cuid())
-  slug            String     @unique // page URL: x.com/{slug}
-  titleFr         String
-  titleAr         String
+  slug            String @unique @db.VarChar(255) // page URL: x.com/{slug}
+  titleFr         String @db.VarChar(255)
+  titleAr         String @db.VarChar(255)
   blocks          Json       @default("[]") // list of content blocks, see src/lib/page-blocks.ts
   status          PostStatus @default(DRAFT)
   showInFooter    Boolean    @default(false)
-  metaTitle       String?
-  metaDescription String?
+  metaTitle       String? @db.MediumText
+  metaDescription String? @db.MediumText
   createdAt       DateTime   @default(now())
   updatedAt       DateTime   @updatedAt
 }
 
 /// Counters for login attempts, orders and messages (abuse protection)
 model RateLimit {
-  key     String   @id
+  key     String @id @db.VarChar(255)
   count   Int      @default(0)
   resetAt DateTime
 }

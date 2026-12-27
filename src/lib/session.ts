@@ -1,7 +1,7 @@
 // Session token helpers (no DB access, safe to import from proxy.ts)
 import { SignJWT, jwtVerify } from "jose";
 import { createHash } from "node:crypto";
-import { findDatabaseUrl } from "./database-url.mjs";
+import { mysqlUrl } from "./database-url.mjs";
 
 export const SESSION_COOKIE = "admin_session";
 export const SESSION_MAX_AGE = 60 * 60 * 24 * 7; // 7 days
@@ -24,7 +24,7 @@ function key() {
     if (process.env.NODE_ENV === "production") {
       console.warn("[security] AUTH_SECRET is missing or shorter than 32 characters: set it in the hosting settings.");
     }
-    const dbUrl = process.env.DATABASE_URL || findDatabaseUrl(process.env)?.value;
+    const dbUrl = mysqlUrl(process.env);
     if (!dbUrl) throw new Error("Set AUTH_SECRET (32+ characters) or a database URL");
     cachedKey = new Uint8Array(createHash("sha256").update(`admin-session:${dbUrl}`).digest());
   }

@@ -23,9 +23,9 @@ export function productWhere(f: ProductFilters): Prisma.ProductWhereInput {
     ...(f.collection && { collections: { some: { id: f.collection } } }),
     ...(f.q && {
       OR: [
-        { nameFr: { contains: f.q, mode: "insensitive" } },
+        { nameFr: { contains: f.q } },
         { nameAr: { contains: f.q } },
-        { sku: { contains: f.q, mode: "insensitive" } },
+        { sku: { contains: f.q } },
       ],
     }),
   };

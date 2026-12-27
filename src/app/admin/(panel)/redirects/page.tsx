@@ -18,7 +18,7 @@ export default async function RedirectsPage({ searchParams }: PageProps<"/admin/
   const q = typeof sp.q === "string" ? sp.q.trim() : "";
   const page = Math.max(1, Number(sp.page) || 1);
   const where: Prisma.RedirectWhereInput = q
-    ? { OR: [{ fromPath: { contains: q, mode: "insensitive" } }, { toPath: { contains: q, mode: "insensitive" } }] }
+    ? { OR: [{ fromPath: { contains: q } }, { toPath: { contains: q } }] }
     : {};
   const [rows, total] = await Promise.all([
     db.redirect.findMany({ where, orderBy: { createdAt: "desc" }, skip: (page - 1) * PER_PAGE, take: PER_PAGE }),

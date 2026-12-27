@@ -10,16 +10,18 @@ import { db } from "./db";
 
 /** Adds one to the counter and returns the new count for the current window. */
 export async function hit(key: string, windowSeconds: number): Promise<number> {
-  const rows = await db.$queryRaw<{ count: number }[]>`
-    INSERT INTO "RateLimit" ("key", "count", "resetAt")
-    VALUES (${key}, 1, NOW() + make_interval(secs => ${windowSeconds}))
-    ON CONFLICT ("key") DO UPDATE SET
-      "count" = CASE WHEN "RateLimit"."resetAt" < NOW() THEN 1 ELSE "RateLimit"."count" + 1 END,
-      "resetAt" = CASE WHEN "RateLimit"."resetAt" < NOW() THEN NOW() + make_interval(secs => ${windowSeconds}) ELSE "RateLimit"."resetAt" END
-    RETURNING "count"`;
+  // One statement, so two requests at the same time can't both start a new window. UTC_TIMESTAMP:
+  // dates are stored in UTC whatever the server's time zone.
+  await db.$executeRaw`
+    INSERT INTO \`RateLimit\` (\`key\`, \`count\`, \`resetAt\`)
+    VALUES (${key}, 1, UTC_TIMESTAMP(3) + INTERVAL ${windowSeconds} SECOND)
+    ON DUPLICATE KEY UPDATE
+      \`count\` = IF(\`resetAt\` < UTC_TIMESTAMP(3), 1, \`count\` + 1),
+      \`resetAt\` = IF(\`resetAt\` < UTC_TIMESTAMP(3), UTC_TIMESTAMP(3) + INTERVAL ${windowSeconds} SECOND, \`resetAt\`)`;
+  const row = await db.rateLimit.findUnique({ where: { key }, select: { count: true } });
   // Housekeeping: now and then, remove expired counters
   if (Math.random() < 0.02) db.rateLimit.deleteMany({ where: { resetAt: { lt: new Date() } } }).catch(() => {});
-  return rows[0]?.count ?? 1;
+  return row?.count ?? 1;
 }
 
 /** Current count without adding to it (0 when expired or unknown). */

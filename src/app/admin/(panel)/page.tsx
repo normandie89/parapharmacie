@@ -38,10 +38,12 @@ export default async function DashboardPage({ searchParams }: PageProps<"/admin"
       showOrders ? db.order.groupBy({ by: ["status"], _count: true }) : [],
       showOrders ? db.formSubmission.count({ where: { status: "NEW" } }) : 0,
       showCatalog
-        ? db.$queryRaw<{ id: string; nameFr: string; stock: number }[]>`
-            SELECT id, "nameFr", stock FROM "Product"
-            WHERE status = 'PUBLISHED' AND stock <= "lowStockThreshold"
-            ORDER BY stock ASC LIMIT 8`
+        ? db.product.findMany({
+            where: { status: "PUBLISHED", stock: { lte: db.product.fields.lowStockThreshold } },
+            select: { id: true, nameFr: true, stock: true },
+            orderBy: { stock: "asc" },
+            take: 8,
+          })
         : [],
       showOrders ? db.order.findMany({ orderBy: { createdAt: "desc" }, take: 8 }) : [],
       showCatalog ? db.product.count({ where: { status: "PUBLISHED" } }) : 0,

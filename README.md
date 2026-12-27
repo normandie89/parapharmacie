@@ -2,12 +2,12 @@
 
 Online parapharmacy store for Morocco: French + Arabic (RTL), cash on delivery, with an admin panel.
 
-**Stack:** Next.js 16 (App Router, Cache Components) · PostgreSQL · Prisma · Tailwind CSS 4
+**Stack:** Next.js 16 (App Router, Cache Components) · MySQL (Hostinger) · Prisma · Tailwind CSS 4
 
 ## Getting started
 
 ```bash
-cp .env.example .env          # then fill DATABASE_URL, AUTH_SECRET, SITE_URL
+cp .env.example .env          # then fill MYSQL_DATABASE/USER/PASSWORD (or a mysql:// DATABASE_URL), AUTH_SECRET, SITE_URL
 npm install
 npm run db:migrate            # create the tables
 npm run db:seed               # first admin account + starter collections
@@ -85,25 +85,21 @@ src/proxy.ts                  URL scheme (FR at root, AR under /ar) + admin guar
 - Design images (hero, editorial block): put the files in `public/assets/` and set their paths in
   `src/config/site.ts`.
 
-## Production
+## Production (Hostinger)
 
-```bash
-npm run build
-npm run db:deploy             # apply migrations on the production database
-npm start
-```
+The site runs on Hostinger (Node.js), deployed automatically from GitHub. `npm run build` applies the
+database migrations, the one-time data copy and the starter data (`scripts/migrate.sh`), then builds.
 
-## Deploying on Vercel
+Database: a MySQL database of the Hostinger account, set in the site's environment variables with
+`MYSQL_DATABASE`, `MYSQL_USER` and `MYSQL_PASSWORD` (host `127.0.0.1` by default, or `MYSQL_HOST` / `MYSQL_PORT`).
 
-1. Import the GitHub repository in Vercel (framework: Next.js, defaults are fine).
-2. Storage tab: create a **Postgres** database (Neon) and a **Blob** store, and connect both to the project.
-   They add `DATABASE_URL` and `BLOB_READ_WRITE_TOKEN` automatically.
-3. Settings → Environment Variables: `AUTH_SECRET` (long random string), `SITE_URL` (e.g. `https://your-project.vercel.app`),
-   optionally `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` (without them, the first deploy creates `admin` / `admin`: change it in Utilisateurs).
-4. Deploy. The `vercel-build` script applies the database migrations, creates the admin account and starter data, then builds.
+### Former PostgreSQL database
 
-Uploaded images go to Vercel Blob when `BLOB_READ_WRITE_TOKEN` is set (Vercel has no permanent disk).
-Vercel limits a request to 4.5 MB, so keep the images sent in one save under that total.
+Until December 2026 the data was in Prisma Postgres (through Vercel). While its address is still set
+(`DATABASE_URL` = `postgresql://…`), the build copies everything into MySQL once
+(`scripts/copy-from-postgres.ts`: one transaction, every table counted; on failure nothing is kept and the
+build stops). Later builds only report anything the old database received after the copy. Once the
+switch is confirmed, remove `DATABASE_URL` and `DATABASE_URL_POOLED` from the environment variables.
 
 ## Icônes et favicon (Figma)
 
