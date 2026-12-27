@@ -253,7 +253,18 @@ a.demo-bar:hover span { opacity: 1; text-decoration: underline; }
 .filter-chips .chip { font-size: 13px; padding: 6px 12px; }
 .results-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
 .results-bar p { font-weight: 600; }
-.results-bar select { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; background: #fff; font-size: 14px; }
+/* Sort menu: own chevron (the browser's one sat against the rounded edge), on the end side in both languages */
+.results-bar select {
+  appearance: none; -webkit-appearance: none; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px; min-height: 40px; padding: 8px 40px 8px 16px;
+  font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.2;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1f2a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 14px;
+  transition: border-color .2s, box-shadow .2s;
+}
+[dir=rtl] .results-bar select { padding: 8px 16px 8px 40px; background-position: left 14px center; }
+.results-bar select:hover { border-color: var(--ink); }
+.results-bar select:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.results-bar label { color: var(--muted, #4b5d66); }
 .pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 36px; }
 .pagination a { min-width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; border: 1px solid var(--line); background: #fff; font-weight: 600; }
 .pagination a.selected { background: var(--ink); color: #fff; border-color: var(--ink); }
