@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, verifySession } from "@/lib/session";
 import { findRedirect } from "@/lib/redirects";
+import { isKnownPath } from "@/lib/known-paths";
 
 /**
  * URL scheme
@@ -62,13 +63,27 @@ export async function proxy(request: NextRequest) {
   // Files (public/ assets, robots.txt, sitemap.xml, old .html URLs without a redirect)
   if (/\.[a-z0-9]+$/i.test(pathname)) return NextResponse.next();
 
-  if (pathname === "/ar" || pathname.startsWith("/ar/")) return NextResponse.next();
-
   if (pathname === "/fr" || pathname.startsWith("/fr/")) {
     const url = request.nextUrl.clone();
     url.pathname = pathname.slice(3) || "/";
     return NextResponse.redirect(url, 308);
   }
+
+  const arabic = pathname === "/ar" || pathname.startsWith("/ar/");
+  // Unknown address: same "Page introuvable" page, but with a real 404 status for Google.
+  // (Draft previews, ?apercu=1, are checked by the page itself.)
+  const missing =
+    (request.method === "GET" || request.method === "HEAD") &&
+    !request.nextUrl.searchParams.has("apercu") &&
+    !(await isKnownPath(arabic ? pathname.slice(3) || "/" : pathname));
+
+  if (missing) {
+    // Served by app/[lang]/[...missing], which answers 404 (the address bar keeps the typed address)
+    const url = request.nextUrl.clone();
+    url.pathname = `/${arabic ? "ar" : "fr"}/introuvable${arabic ? pathname.slice(3) : pathname}`;
+    return NextResponse.rewrite(url);
+  }
+  if (arabic) return NextResponse.next();
 
   const url = request.nextUrl.clone();
   url.pathname = `/fr${pathname === "/" ? "" : pathname}`;

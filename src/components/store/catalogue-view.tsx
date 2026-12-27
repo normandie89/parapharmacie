@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/fr";
-import { PRODUCTS_PER_PAGE, getBrands, getCollections, searchProducts, type ProductFilters, type SortOption } from "@/lib/store";
+import { PRODUCTS_PER_PAGE, getBrands, getCollections, hasPricedProducts, searchProducts, type ProductFilters, type SortOption } from "@/lib/store";
 import { href } from "@/lib/routes";
 import { cn, localized } from "@/lib/utils";
 import { ProductGrid } from "./product-card";
@@ -53,12 +53,14 @@ export async function CatalogueView({
   schema?: ListingSchema;
 }) {
   const effective = { ...filters, collection: fixedCollection ?? filters.collection };
-  const [{ products, total, pageCount }, collections, brands, settings] = await Promise.all([
+  const [{ products, total, pageCount }, collections, brands, settings, priced] = await Promise.all([
     searchProducts(effective),
     getCollections(),
     getBrands(),
     getSiteSettings(),
+    hasPricedProducts(),
   ]);
+  const sorts = priced ? SORTS : SORTS.filter((s) => s !== "price-asc" && s !== "price-desc");
   const page = filters.page ?? 1;
   const jsonLd = schema
     ? collectionSchema({ ...schema, locale, base: siteUrl(), settings, products, total, offset: (page - 1) * PRODUCTS_PER_PAGE })
@@ -227,7 +229,7 @@ export async function CatalogueView({
               <p>{total} {t.catalogue.results}</p>
               <label className="flex items-center gap-2 text-sm">
                 {t.catalogue.sortBy}
-                <SortSelect name="sort" defaultValue={filters.sort ?? "featured"} form="catalogue-form" options={SORTS.map((s) => ({ value: s, label: t.catalogue.sort[s] }))} />
+                <SortSelect name="sort" defaultValue={filters.sort ?? "featured"} form="catalogue-form" options={sorts.map((s) => ({ value: s, label: t.catalogue.sort[s] }))} />
               </label>
             </div>
             {products.length === 0 ? (

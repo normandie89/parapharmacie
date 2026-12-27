@@ -24,6 +24,7 @@ export const RESERVED_SLUGS = [
   "contact",
   "panier",
   "marques",
+  "introuvable",
   "sitemap.xml",
   "robots.txt",
 ] as const;

@@ -5,6 +5,7 @@ import type { ProductCardData } from "@/lib/store";
 import { href } from "@/lib/routes";
 import { formatPrice, localized } from "@/lib/utils";
 import { QuickAdd, Rail } from "./header-client";
+import { MAX_QTY } from "@/lib/cart-limits";
 
 export function ProductCard({ product, locale, t }: { product: ProductCardData; locale: Locale; t: Dictionary }) {
   const name = localized(product, "name", locale);
@@ -54,7 +55,7 @@ export function ProductCard({ product, locale, t }: { product: ProductCardData; 
               price: product.priceOnRequest ? 0 : price,
               image: product.image,
               // 10 per product per order (checked again on the server); "prix à confirmer" has no stock check
-              maxQuantity: product.priceOnRequest ? 10 : Math.min(product.stock, 10),
+              maxQuantity: product.priceOnRequest ? MAX_QTY : Math.min(product.stock, MAX_QTY),
               onRequest: product.priceOnRequest || undefined,
             }}
           />

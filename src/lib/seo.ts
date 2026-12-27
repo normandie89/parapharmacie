@@ -41,9 +41,24 @@ export async function getSettings() {
   };
 }
 
+/**
+ * The text edited in Admin → SEO, with a valid sitemap line: an incomplete "Sitemap" line
+ * (no address) is replaced, and the line is added when missing, so Google always finds the sitemap.
+ */
+export function withSitemapLine(text: string) {
+  const lines = text.replace(/\r\n?/g, "\n").split("\n");
+  const valid = (l: string) => /^\s*sitemap\s*:\s*https?:\/\/\S+/i.test(l);
+  const kept = lines.filter((l) => !/^\s*sitemap\b/i.test(l) || valid(l));
+  if (!kept.some(valid)) {
+    while (kept.length && !kept[kept.length - 1].trim()) kept.pop();
+    kept.push("", `Sitemap: ${siteUrl()}/sitemap.xml`);
+  }
+  return kept.join("\n").replace(/\n*$/, "\n");
+}
+
 export async function getRobotsTxt() {
   const s = await getSettings();
-  return s.robots ?? defaultRobots();
+  return withSitemapLine(s.robots ?? defaultRobots());
 }
 
 function xmlEscape(s: string) {

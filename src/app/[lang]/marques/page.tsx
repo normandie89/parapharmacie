@@ -7,7 +7,13 @@ import { localized } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
-  return { title: t.brands.title, alternates: { canonical: href(locale, "/marques"), languages: { "fr-MA": "/marques", "ar-MA": "/ar/marques" } } };
+  const names = (await getBrands()).map((b) => b.name);
+  const list = names.length > 4 ? `${names.slice(0, 4).join(", ")}…` : names.join(", ");
+  return {
+    title: t.brands.title.replace(/\.$/, ""),
+    description: t.brands.metaDescription.replace("{brands}", list).replace("….", "…"),
+    alternates: { canonical: href(locale, "/marques"), languages: { "fr-MA": "/marques", "ar-MA": "/ar/marques" } },
+  };
 }
 
 export default async function BrandsPage() {

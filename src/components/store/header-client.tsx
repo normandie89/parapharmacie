@@ -21,9 +21,10 @@ export function CartLink({ locale, label }: { locale: Locale; label: string }) {
 
 /** Same page in the other language: /x <-> /ar/x */
 export function LanguageSwitch({ locale, label }: { locale: Locale; label: string }) {
-  const pathname = usePathname();
-  const target =
-    locale === "ar" ? pathname.replace(/^\/ar(?=\/|$)/, "") || "/" : pathname === "/" ? "/ar" : `/ar${pathname}`;
+  // French pages are served internally under /fr (see proxy.ts): on pages built ahead of time
+  // usePathname() can return that internal path, so strip either prefix first.
+  const path = usePathname().replace(/^\/(fr|ar)(?=\/|$)/, "") || "/";
+  const target = locale === "ar" ? path : path === "/" ? "/ar" : `/ar${path}`;
   return (
     <a href={target} className="icon-link" lang={locale === "ar" ? "fr" : "ar"}>
       {label}
@@ -147,5 +148,24 @@ export function EspaceTabs({
         </div>
       ))}
     </div>
+  );
+}
+
+/**
+ * Floating WhatsApp button: the message names the page the visitor is on (worked out at the
+ * moment of the tap, so it is right after moving between pages without a reload).
+ */
+export function WhatsAppFloat({ number, hello, question, children }: { number: string; hello: string; question: string; children: React.ReactNode }) {
+  const base = `https://wa.me/${number}`;
+  const onClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const home = /^\/(ar)?\/?$/.test(location.pathname);
+    const title = document.title.replace(/\s+[—|-]\s+[^—|-]+$/, "").trim();
+    const text = home || !title ? hello : `${question.replace("{page}", title)}\n${location.origin}${location.pathname}`;
+    e.currentTarget.href = `${base}?text=${encodeURIComponent(text)}`;
+  };
+  return (
+    <a className="whatsapp-float" href={base} target="_blank" rel="noreferrer" aria-label="WhatsApp" onClick={onClick}>
+      {children}
+    </a>
   );
 }

@@ -1,3 +1,4 @@
+import { collectionDescription, ownTitle, pageDescription, productDescription, productTitle } from "@/lib/meta-text";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -20,6 +21,7 @@ import { StoreIcon } from "@/components/store/icons";
 import { ProductReviews, RatingLine } from "@/components/store/reviews";
 import { getReviewSummary } from "@/lib/reviews";
 import { jsonLdString, productSchema } from "@/lib/product-schema";
+import { MAX_QTY } from "@/lib/cart-limits";
 
 type Props = PageProps<"/[lang]/[slug]">;
 
@@ -37,8 +39,9 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     const c = (await getCollection(slug))!;
     const name = localized(c, "name", locale);
     return {
-      title: (locale === "fr" && c.metaTitle) || name,
-      description: (locale === "fr" && c.metaDescription) || localized(c, "description", locale) || undefined,
+      title: (locale === "fr" && ownTitle(c.metaTitle)) || name,
+      description:
+        (locale === "fr" && c.metaDescription) || collectionDescription(locale, { name, description: localized(c, "description", locale) }),
       alternates: { canonical: href(locale, `/${slug}`), languages },
       openGraph: c.image ? { images: [c.image] } : undefined,
     };
@@ -47,8 +50,10 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     const p = (await getProduct(slug))!;
     const name = localized(p, "name", locale);
     return {
-      title: (locale === "fr" && p.metaTitle) || (p.brand ? `${p.brand.name} ${name}` : name),
-      description: (locale === "fr" && p.metaDescription) || localized(p, "shortDesc", locale) || undefined,
+      title: (locale === "fr" && ownTitle(p.metaTitle)) || productTitle(name, p.brand?.name),
+      description:
+        (locale === "fr" && p.metaDescription) ||
+        productDescription(locale, { name, shortDesc: localized(p, "shortDesc", locale), priceOnRequest: p.priceOnRequest }),
       alternates: { canonical: href(locale, `/${slug}`), languages },
       openGraph: p.image ? { images: [p.image] } : undefined,
     };
@@ -58,8 +63,8 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     const title = localized(page, "title", locale);
     const firstImage = page.blocks.find((b) => "image" in b && b.image) as { image: string } | undefined;
     return {
-      title: (locale === "fr" && page.metaTitle) || title,
-      description: (locale === "fr" && page.metaDescription) || undefined,
+      title: (locale === "fr" && ownTitle(page.metaTitle)) || title,
+      description: (locale === "fr" && page.metaDescription) || pageDescription(locale, page.blocks as Record<string, unknown>[]),
       alternates: { canonical: href(locale, `/${slug}`), languages },
       openGraph: firstImage ? { images: [firstImage.image] } : undefined,
     };
@@ -254,7 +259,7 @@ async function ProductPage({ slug, locale, t }: { slug: string; locale: Locale; 
               price: p.priceOnRequest ? 0 : price,
               image: p.image,
               // "Prix à confirmer": no stock check, the team confirms on the call (10 per order, as for every product)
-              maxQuantity: p.priceOnRequest ? 10 : Math.min(p.stock, 10),
+              maxQuantity: p.priceOnRequest ? MAX_QTY : Math.min(p.stock, MAX_QTY),
               onRequest: p.priceOnRequest || undefined,
             }}
             labels={{ add: t.product.addToCart, outOfStock: t.product.outOfStock, quantity: t.product.quantity }}

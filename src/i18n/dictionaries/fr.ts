@@ -70,6 +70,8 @@ const fr = {
     subCollections: "Sous-collections",
   },
   product: {
+    whatsappHello: "Bonjour, j'ai une question.",
+    whatsappQuestion: "Bonjour, j'ai une question sur : {page}",
     back: "← Revenir au catalogue",
     addToCart: "Ajouter au panier",
     priceOnRequest: "Prix à confirmer",
@@ -129,6 +131,7 @@ const fr = {
     backHome: "Retour à l'accueil",
   },
   contact: {
+    metaDescription: "Contactez Pharmacie Para par téléphone, WhatsApp ou via le formulaire : conseils sur le matériel médical, demandes de devis et questions sur une commande. Livraison partout au Maroc.",
     title: "Contactez-nous",
     text: "Une question, un produit introuvable ? Écrivez-nous, notre équipe vous répond rapidement.",
     name: "Votre nom",
@@ -191,14 +194,14 @@ const fr = {
     bannerTitle: "Vous ne trouvez pas votre réponse ?",
     bannerText: "Envoyez-nous votre question sur WhatsApp : nous vous aidons à choisir le bon produit, sans engagement.",
   },
-  brands: { eyebrow: "LES MARQUES", title: "Nos marques.", products: "Voir les produits" },
+  brands: { metaDescription: "Les marques de matériel médical et de parapharmacie disponibles chez Pharmacie Para : {brands}. Livraison partout au Maroc, paiement à la livraison.", eyebrow: "LES MARQUES", title: "Nos marques.", products: "Voir les produits" },
   errors: {
     required: "Ce champ est obligatoire.",
     phone: "Numéro de téléphone marocain invalide (ex : 0612345678).",
     generic: "Une erreur est survenue, veuillez réessayer.",
     cartEmpty: "Votre panier est vide.",
     unavailable: "Certains produits ne sont plus disponibles en quantité suffisante. Vérifiez votre panier.",
-    cartLimit: "Commande limitée à 10 unités par produit et 30 au total. Pour une commande plus importante, appelez-nous.",
+    cartLimit: "Votre panier contient plus de 20 produits différents. Pour une commande de cette taille, appelez-nous ou écrivez-nous sur WhatsApp.",
     tooMany: "Trop de demandes envoyées. Réessayez dans une heure ou appelez-nous.",
     blocked: "Nous ne pouvons pas enregistrer cette commande en ligne. Appelez-nous ou écrivez-nous sur WhatsApp pour commander.",
   },

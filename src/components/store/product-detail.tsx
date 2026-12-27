@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useCart, type CartItem } from "./cart";
+import { MAX_QTY } from "@/lib/cart-limits";
 
 export function ProductGallery({ images, alt, caption }: { images: string[]; alt: string; caption?: string }) {
   const [active, setActive] = useState(0);

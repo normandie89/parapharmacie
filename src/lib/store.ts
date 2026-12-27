@@ -91,6 +91,14 @@ const ORDER: Record<SortOption, Prisma.ProductOrderByWithRelationInput[]> = {
   name: [{ nameFr: "asc" }],
 };
 
+/** false while every product is "Prix à confirmer": sorting by price would then change nothing */
+export async function hasPricedProducts() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAGS.products);
+  return (await db.product.count({ where: { ...visibleProduct, priceOnRequest: false } })) > 0;
+}
+
 export async function searchProducts({ q, collection, brand, sort = "featured", page = 1 }: ProductFilters) {
   "use cache";
   cacheLife("hours");
@@ -267,9 +275,10 @@ export async function getBlockProducts(source: "featured" | "collection" | "manu
 export async function getBrands(featuredOnly = false) {
   "use cache";
   cacheLife("hours");
-  cacheTag(TAGS.brands);
+  cacheTag(TAGS.brands, TAGS.products);
+  // A brand without any published product is hidden (its "Voir les produits" would be empty)
   return db.brand.findMany({
-    where: { active: true, ...(featuredOnly && { featured: true }) },
+    where: { active: true, products: { some: visibleProduct }, ...(featuredOnly && { featured: true }) },
     orderBy: { name: "asc" },
     select: { id: true, slug: true, name: true, logo: true, descriptionFr: true, descriptionAr: true },
   });

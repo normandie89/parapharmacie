@@ -6,7 +6,7 @@ import { ContactForm } from "@/components/store/contact-form";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
-  return { title: t.contact.title, alternates: { canonical: href(locale, "/contact"), languages: { "fr-MA": "/contact", "ar-MA": "/ar/contact" } } };
+  return { title: t.contact.title, description: t.contact.metaDescription, alternates: { canonical: href(locale, "/contact"), languages: { "fr-MA": "/contact", "ar-MA": "/ar/contact" } } };
 }
 
 export default async function ContactPage() {

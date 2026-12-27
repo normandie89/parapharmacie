@@ -12,6 +12,7 @@ import { normalizeMoroccanPhone, toNumber } from "@/lib/utils";
 import { clientIp, hit, keyOf } from "@/lib/rate-limit";
 import { notifyNewOrder, notifyNewReview, notifyNewSubmission } from "@/lib/notify";
 import type { AnalyticsItem } from "@/lib/analytics";
+import { MAX_QTY } from "@/lib/cart-limits";
 
 export type StoreFormState =
   | { ok: true; orderNumber?: number; purchase?: { transaction_id: string; value: number; items: AnalyticsItem[] } }
@@ -30,16 +31,13 @@ function isBot(fd: FormData) {
   return String(fd.get("website") ?? "") !== "";
 }
 
-// Limits per order (bigger orders: by phone)
+// Any quantity can be ordered: only technical bounds (number of different products, MAX_QTY per product)
 const MAX_LINES = 20;
-const MAX_QTY_PER_LINE = 10;
-const MAX_UNITS = 30;
 
 const cartSchema = z
-  .array(z.object({ productId: z.string().min(1).max(50), quantity: z.number().int().min(1).max(MAX_QTY_PER_LINE) }))
+  .array(z.object({ productId: z.string().min(1).max(50), quantity: z.number().int().min(1).max(MAX_QTY) }))
   .min(1)
   .max(MAX_LINES)
-  .refine((lines) => lines.reduce((n, l) => n + l.quantity, 0) <= MAX_UNITS)
   .refine((lines) => new Set(lines.map((l) => l.productId)).size === lines.length);
 
 const HOUR = 60 * 60;
