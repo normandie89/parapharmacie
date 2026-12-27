@@ -15,7 +15,9 @@ export function mysqlUrl(env) {
     return `mysql://${encodeURIComponent(user)}:${encodeURIComponent(password)}@${host}:${port}/${encodeURIComponent(name)}`;
   }
   const url = env.DATABASE_URL;
-  return url && /^mysql:\/\//.test(url) ? url : undefined;
+  if (!url || !/^mysql:\/\//.test(url)) return undefined;
+  // Hostinger: "localhost" can resolve to IPv6 (::1), which the database user may not be allowed from
+  return url.replace(/@localhost(?=[:/])/, "@127.0.0.1");
 }
 
 const POSTGRES = ["DATABASE_URL", "POSTGRES_PRISMA_URL", "POSTGRES_URL", "DATABASE_URL_UNPOOLED", "POSTGRES_URL_NON_POOLING", "DATABASE_URL_POOLED"];
