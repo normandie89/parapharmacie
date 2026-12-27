@@ -246,6 +246,50 @@ async function updateBlogArticlesV2() {
   console.log(`Blog articles v2: ${updated} updated, ${kept} left as edited in the admin`);
 }
 
+/**
+ * Blog articles v3: general information only (no medical figures or care instructions); the
+ * "Consultez votre médecin" notice is shown by the article page itself. An article is replaced
+ * only if its text is still the v2 text (an article edited in the admin is left as it is).
+ */
+async function updateBlogArticlesV3() {
+  const flag = "blogArticles:v3";
+  if (await prisma.setting.findUnique({ where: { key: flag } })) return;
+  const v2: Record<string, string> = {
+    "choisir-aide-a-la-marche-canne-deambulateur-rollator": "4412d30f0e6a7ef1",
+    "tensiometre-electronique-ou-manuel-bien-mesurer-sa-tension": "92a1c4a781c75423",
+    "lit-medical-a-domicile-choisir-et-prevenir-les-escarres": "e80a1fa2129f9de9",
+    "nebuliseur-et-concentrateur-d-oxygene-a-domicile-guide": "805c72640ee176d4"
+  };
+  const norm = (t: string) => t.replace(/\r\n/g, "\n").trim();
+  const fingerprint = (fr: string, ar: string) => createHash("sha256").update(norm(fr) + norm(ar)).digest("hex").slice(0, 16);
+  type Article = {
+    slug: string; titleFr: string; titleAr: string; excerptFr: string; excerptAr: string;
+    contentFr: string; contentAr: string; metaTitle: string; metaDescription: string; blocks: unknown[];
+  };
+  const articles: Article[] = JSON.parse(readFileSync(join(__dirname, "data", "blog-articles.json"), "utf8"));
+  let updated = 0;
+  let kept = 0;
+  for (const a of articles) {
+    const post = await prisma.blogPost.findUnique({ where: { slug: a.slug }, select: { id: true, contentFr: true, contentAr: true } });
+    if (!post || !v2[a.slug]) continue;
+    if (fingerprint(post.contentFr, post.contentAr) !== v2[a.slug]) {
+      kept++;
+      continue;
+    }
+    await prisma.blogPost.update({
+      where: { id: post.id },
+      data: {
+        titleFr: a.titleFr, titleAr: a.titleAr, excerptFr: a.excerptFr, excerptAr: a.excerptAr,
+        contentFr: a.contentFr, contentAr: a.contentAr, metaTitle: a.metaTitle, metaDescription: a.metaDescription,
+        blocks: a.blocks as object[],
+      },
+    });
+    updated++;
+  }
+  await prisma.setting.create({ data: { key: flag, value: new Date().toISOString() } });
+  console.log(`Blog articles v3: ${updated} updated, ${kept} left as edited in the admin`);
+}
+
 /** B2B landing page "Équiper mon cabinet au Maroc", created once as a draft (published from Admin > Pages). */
 async function importCabinetPage() {
   const flag = "page:equiper-mon-cabinet:v1";
@@ -471,6 +515,7 @@ Avant de commander, vérifiez que la taille du brassard correspond à votre tour
   }
   await importBlogArticles();
   await updateBlogArticlesV2();
+  await updateBlogArticlesV3();
   await importCabinetPage();
   await updateCabinetPageV2();
 }

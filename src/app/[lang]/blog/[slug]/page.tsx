@@ -87,6 +87,10 @@ async function Post({ params, searchParams }: PageProps<"/[lang]/blog/[slug]">) 
             <span>{t.blog.readingTime.replace("{n}", String(minutes))}</span>
             {post.publishedAt && <span>{formatDate(post.publishedAt, false, locale)}</span>}
           </p>
+          {/* Shown on every article, before the text: general information, not medical advice */}
+          <p className="article-doctor" role="note">
+            <strong>{t.blog.doctorTitle}</strong> {t.blog.doctorText}
+          </p>
         </div>
         {post.coverImage && (
           <div className="article-hero-visual">

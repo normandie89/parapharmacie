@@ -170,7 +170,7 @@ const fr = {
     ratingRequired: "Choisissez une note de 1 à 5 étoiles.",
     commentTooShort: "Écrivez au moins quelques mots (10 caractères).",
   },
-  blog: { eyebrow: "CONSEILS & ARTICLES", title: "Nos conseils.", readMore: "Lire l'article", empty: "Aucun article pour le moment.", relatedProducts: "Les produits de l'article.",
+  blog: { doctorTitle: "Consultez votre médecin.", doctorText: "Cet article donne des informations générales pour vous aider à choisir votre matériel. Nous ne sommes pas médecins : il ne remplace pas l'avis d'un médecin ou d'un professionnel de santé, à consulter avant tout achat ou toute utilisation.", eyebrow: "CONSEILS & ARTICLES", title: "Nos conseils.", readMore: "Lire l'article", empty: "Aucun article pour le moment.", relatedProducts: "Les produits de l'article.",
     toc: "Dans cet article",
     readingTime: "{n} min de lecture",
     byTeam: "Par l'équipe Pharmacie Para",
