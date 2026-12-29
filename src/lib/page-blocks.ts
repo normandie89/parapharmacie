@@ -52,8 +52,17 @@ const tableBlock = z.object({
   noteFr: s, noteAr: s,
 });
 
+// Links to the other published pages whose address starts with a prefix (ex. the city pages
+// "materiel-medical-…"). A draft never shows: a page appears here once it is published.
+const pageLinksBlock = z.object({
+  type: z.literal("pageLinks"),
+  titleFr: s, titleAr: s, textFr: s, textAr: s,
+  prefix: z.string().max(100).catch(""),
+});
+
 export const blockSchema = z.discriminatedUnion("type", [
   heroBlock, textBlock, imageBlock, imageTextBlock, cardsBlock, productsBlock, faqBlock, ctaBlock, contactBlock, htmlBlock, tableBlock,
+  pageLinksBlock,
 ]);
 export type Block = z.infer<typeof blockSchema>;
 export type BlockType = Block["type"];
@@ -82,6 +91,7 @@ export const BLOCK_LABELS: Record<BlockType, { label: string; help: string }> = 
   contact: { label: "Formulaire de contact", help: "Le formulaire de contact du site." },
   table: { label: "Tableau", help: "Lignes et colonnes, ex. comparatif ou tailles." },
   html: { label: "Bloc HTML", help: "Code HTML libre (vidéo YouTube, encadré…)." },
+  pageLinks: { label: "Liens vers des pages", help: "Liste les pages publiées dont l'adresse commence par… (ex. pages villes)." },
 };
 
 /** Blocks available inside a blog article (shown after the main text). */
@@ -100,6 +110,7 @@ export function emptyBlock(type: BlockType): Block {
     case "cta": return { type, ...t, textFr: "", textAr: "", labelFr: "", labelAr: "", href: "" };
     case "contact": return { type, ...t, textFr: "", textAr: "" };
     case "html": return { type, htmlFr: "", htmlAr: "" };
+    case "pageLinks": return { type, ...t, textFr: "", textAr: "", prefix: "" };
     case "table": {
       const grid = () => [["", "", ""], ["", "", ""], ["", "", ""]];
       return { type, ...t, header: true, rowsFr: grid(), rowsAr: grid(), noteFr: "", noteAr: "" };

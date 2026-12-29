@@ -89,7 +89,7 @@ async function SlugContent({ params, searchParams }: Props) {
   if (kind === "page") {
     const page = await getPage(slug);
     if (!page) notFound();
-    return <PageBlocks blocks={page.blocks} locale={locale} t={t} title={localized(page, "title", locale)} />;
+    return <PageBlocks blocks={page.blocks} locale={locale} t={t} title={localized(page, "title", locale)} slug={page.slug} />;
   }
   const draft = await loadPagePreview(slug, searchParams);
   if (draft) {
@@ -100,7 +100,7 @@ async function SlugContent({ params, searchParams }: Props) {
           {draft.status === "PUBLISHED" ? " — cette page est publiée." : " — brouillon, invisible pour les visiteurs."}
           <Link href={`/admin/pages/${draft.id}`}>Retour à l&apos;éditeur</Link>
         </div>
-        <PageBlocks blocks={draft.blocks} locale={locale} t={t} title={localized(draft, "title", locale)} />
+        <PageBlocks blocks={draft.blocks} locale={locale} t={t} title={localized(draft, "title", locale)} slug={draft.slug} />
       </>
     );
   }

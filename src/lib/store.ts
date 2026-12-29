@@ -233,6 +233,19 @@ export async function getPage(slug: string) {
   return { ...page, blocks: parseBlocks(page.blocks) };
 }
 
+/** Published pages whose address starts with prefix (block "Liens vers des pages"). */
+export async function getPageLinks(prefix: string) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAGS.pages);
+  if (!prefix.trim()) return [];
+  return db.page.findMany({
+    where: { status: "PUBLISHED", slug: { startsWith: prefix.trim() } },
+    select: { slug: true, titleFr: true, titleAr: true },
+    orderBy: { titleFr: "asc" },
+  });
+}
+
 /** Same as getPage, whatever the status: only for the admin preview, never cached. */
 export async function getPagePreview(slug: string) {
   const page = await db.page.findUnique({ where: { slug } });

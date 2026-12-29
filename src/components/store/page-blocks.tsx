@@ -1,14 +1,14 @@
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/fr";
 import { pick, type Block } from "@/lib/page-blocks";
-import { getBlockProducts } from "@/lib/store";
+import { getBlockProducts, getPageLinks } from "@/lib/store";
 import { ProductRail } from "./product-card";
 import { ContactForm } from "./contact-form";
 import { cleanHtml } from "@/lib/sanitize";
 import { Inline, RichText, SmartLink } from "./rich-text";
 
 /** article = the block sits inside a blog article (narrow column, no page margins) */
-type Ctx = { locale: Locale; t: Dictionary; article?: boolean };
+type Ctx = { locale: Locale; t: Dictionary; article?: boolean; slug?: string };
 
 /** Renders the extra blocks of a blog article, after its main text. */
 export function ArticleBlocks({ blocks, locale, t }: Omit<Ctx, "article"> & { blocks: Block[] }) {
@@ -23,7 +23,7 @@ export function ArticleBlocks({ blocks, locale, t }: Omit<Ctx, "article"> & { bl
 }
 
 /** Renders the blocks of a page created with the page builder. */
-export function PageBlocks({ blocks, locale, t, title }: Ctx & { blocks: Block[]; title: string }) {
+export function PageBlocks({ blocks, locale, t, title, slug }: Ctx & { blocks: Block[]; title: string }) {
   // Pages that don't start with a banner get a plain title so there is always one <h1>
   const hasHero = blocks[0]?.type === "hero";
   return (
@@ -34,7 +34,7 @@ export function PageBlocks({ blocks, locale, t, title }: Ctx & { blocks: Block[]
         </header>
       )}
       {blocks.map((b, i) => (
-        <BlockView key={i} block={b} locale={locale} t={t} first={i === 0} />
+        <BlockView key={i} block={b} locale={locale} t={t} first={i === 0} slug={slug} />
       ))}
     </>
   );
@@ -54,7 +54,7 @@ function Img({ src, alt = "" }: { src: string; alt?: string }) {
   return <img src={src} alt={alt} loading="lazy" />;
 }
 
-async function BlockView({ block: b, locale, t, first, article }: Ctx & { block: Block; first: boolean }) {
+async function BlockView({ block: b, locale, t, first, article, slug }: Ctx & { block: Block; first: boolean }) {
   const L = (field: string) => pick(b as Record<string, unknown>, field, locale);
   const H = first ? "h1" : "h2";
   // In an article the column already has its margins
@@ -156,6 +156,23 @@ async function BlockView({ block: b, locale, t, first, article }: Ctx & { block:
           </div>
         </section>
       );
+    case "pageLinks": {
+      const pages = (await getPageLinks(b.prefix)).filter((pg) => pg.slug !== slug);
+      if (pages.length === 0) return null;
+      return (
+        <section className={box("wrap block-section")}>
+          {L("title") && <H className="block-heading">{L("title")}</H>}
+          {L("text") && <p className="block-intro">{L("text")}</p>}
+          <ul className="page-links">
+            {pages.map((pg) => (
+              <li key={pg.slug}>
+                <SmartLink url={`/${pg.slug}`} locale={locale}>{(locale === "ar" && pg.titleAr) || pg.titleFr}</SmartLink>
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    }
     case "html": {
       const html = cleanHtml(L("html"));
       return html.trim() ? <div className={box("wrap block-section html-block")} dangerouslySetInnerHTML={{ __html: html }} /> : null;

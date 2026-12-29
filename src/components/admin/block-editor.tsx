@@ -432,6 +432,19 @@ function BlockFields({
           <Bi label="Texte" field="text" value={block} patch={p} area rows={3} />
         </>
       );
+    case "pageLinks":
+      return (
+        <>
+          <Bi label="Titre" field="title" value={block} patch={p} />
+          <Bi label="Texte" field="text" value={block} patch={p} area rows={2} />
+          <Input
+            label="Début de l'adresse des pages"
+            hint="ex : materiel-medical- (seules les pages publiées apparaissent)"
+            value={block.prefix}
+            onChange={(prefix) => p({ prefix: prefix.replace(/^\/+/, "") })}
+          />
+        </>
+      );
     case "table":
       return (
         <>

@@ -336,6 +336,36 @@ async function updateCabinetPageV2() {
   await prisma.setting.create({ data: { key: flag, value: new Date().toISOString() } });
 }
 
+/** "Matériel médical Maroc" landing page (published) and one page per city (drafts, published from the admin). */
+async function importMaterielMedicalPages() {
+  const flag = "pages:materiel-medical:v1";
+  if (await prisma.setting.findUnique({ where: { key: flag } })) return;
+  type SeedPage = { slug: string; titleFr: string; titleAr: string; metaTitle: string; metaDescription: string; status: "DRAFT" | "PUBLISHED"; blocks: object[] };
+  const pages: SeedPage[] = JSON.parse(readFileSync(join(__dirname, "data", "pages-materiel-medical.json"), "utf8"));
+  let created = 0;
+  for (const page of pages) {
+    if (await prisma.page.findUnique({ where: { slug: page.slug } })) {
+      console.log(`Page /${page.slug} already exists: left as it is`);
+      continue;
+    }
+    await prisma.page.create({
+      data: {
+        slug: page.slug,
+        titleFr: page.titleFr,
+        titleAr: page.titleAr,
+        metaTitle: page.metaTitle,
+        metaDescription: page.metaDescription,
+        blocks: page.blocks,
+        status: page.status,
+        showInFooter: page.status === "PUBLISHED",
+      },
+    });
+    created++;
+  }
+  console.log(`Pages matériel médical: ${created} created (city pages as drafts)`);
+  await prisma.setting.create({ data: { key: flag, value: new Date().toISOString() } });
+}
+
 async function main() {
   // Admin account. Without SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD, "admin" / "admin" is created,
   // but only while the site has no admin account at all (it never overwrites an existing one).
@@ -518,6 +548,7 @@ Avant de commander, vérifiez que la taille du brassard correspond à votre tour
   await updateBlogArticlesV3();
   await importCabinetPage();
   await updateCabinetPageV2();
+  await importMaterielMedicalPages();
 }
 
 main()
