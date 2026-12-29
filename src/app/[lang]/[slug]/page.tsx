@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import { getI18n } from "@/i18n/current";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/fr";
-import { getCollection, getPage, getPagePreview, getProduct, resolveSlug } from "@/lib/store";
+import { getCollection, getCollections, getPage, getPagePreview, getProduct, resolveSlug } from "@/lib/store";
 import { can, getCurrentAdmin } from "@/lib/auth";
 import { href } from "@/lib/routes";
 import { formatPrice, localized } from "@/lib/utils";
@@ -20,7 +20,7 @@ import { PageBlocks } from "@/components/store/page-blocks";
 import { StoreIcon } from "@/components/store/icons";
 import { ProductReviews, RatingLine } from "@/components/store/reviews";
 import { getReviewSummary } from "@/lib/reviews";
-import { jsonLdString, productSchema } from "@/lib/product-schema";
+import { jsonLdString, pageSchema, productSchema } from "@/lib/product-schema";
 import { MAX_QTY } from "@/lib/cart-limits";
 
 type Props = PageProps<"/[lang]/[slug]">;
@@ -89,7 +89,27 @@ async function SlugContent({ params, searchParams }: Props) {
   if (kind === "page") {
     const page = await getPage(slug);
     if (!page) notFound();
-    return <PageBlocks blocks={page.blocks} locale={locale} t={t} title={localized(page, "title", locale)} slug={page.slug} />;
+    const title = localized(page, "title", locale);
+    // City pages sit under the "Matériel médical au Maroc" page in the breadcrumb
+    const main = slug.startsWith("materiel-medical-") && slug !== "materiel-medical-maroc" ? await getPage("materiel-medical-maroc") : null;
+    const jsonLd = pageSchema({
+      locale,
+      base: siteUrl(),
+      settings: await getSiteSettings(),
+      slug,
+      name: (locale === "fr" && page.metaTitle) || title,
+      title,
+      description: (locale === "fr" && page.metaDescription) || pageDescription(locale, page.blocks as Record<string, unknown>[]),
+      blocks: page.blocks,
+      parent: main ? { name: localized(main, "title", locale), path: `/${main.slug}` } : null,
+      collections: new Set((await getCollections()).map((c) => c.slug)),
+    });
+    return (
+      <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
+        <PageBlocks blocks={page.blocks} locale={locale} t={t} title={title} slug={page.slug} />
+      </>
+    );
   }
   const draft = await loadPagePreview(slug, searchParams);
   if (draft) {

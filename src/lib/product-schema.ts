@@ -283,3 +283,126 @@ export function collectionSchema({
 
   return { "@context": "https://schema.org", "@graph": [organization, website, page, breadcrumb, ...(list ? [list] : [])] };
 }
+
+type SchemaBlock = { type: string; [k: string]: unknown };
+
+/**
+ * schema.org graph of a page-builder page, built only from what the page shows:
+ * Organization, WebSite, WebPage and BreadcrumbList always; FAQPage when the page has FAQ blocks;
+ * ItemList of the collections linked from its cards. City pages ("materiel-medical-<ville>") get
+ * the main page in their breadcrumb and the city as the area they cover (delivery, not a local shop).
+ */
+export function pageSchema({
+  locale,
+  base,
+  settings,
+  slug,
+  name,
+  title,
+  description,
+  blocks,
+  parent,
+  collections,
+}: {
+  locale: Locale;
+  base: string;
+  settings: SiteSettings;
+  slug: string;
+  name: string; // what Google shows (meta title or title)
+  title: string; // the page title, used in the breadcrumb
+  description?: string | null;
+  blocks: SchemaBlock[];
+  parent?: { name: string; path: string } | null;
+  collections: Set<string>; // slugs that are collections
+}) {
+  const lang = locale === "ar" ? "ar-MA" : "fr-MA";
+  const sfx = locale === "ar" ? "Ar" : "Fr";
+  const url = `${base}${href(locale, `/${slug}`)}`;
+  const home = `${base}${href(locale, "/")}`;
+  const ids = { site: `${base}/#website`, org: `${base}/#organization`, page: `${url}#webpage`, crumbs: `${url}#breadcrumb`, list: `${url}#collections`, faq: `${url}#faq` };
+  const [organization, website] = shopNodes(base, locale, settings);
+  const pick = (o: Record<string, unknown>, f: string) => {
+    const v = o[`${f}${sfx}`];
+    const fr = o[`${f}Fr`];
+    return typeof v === "string" && v.trim() ? v : typeof fr === "string" ? fr : "";
+  };
+
+  const crumbs = [
+    { name: locale === "ar" ? "الرئيسية" : "Accueil", item: home },
+    ...(parent ? [{ name: parent.name, item: `${base}${href(locale, parent.path)}` }] : []),
+    { name: title },
+  ];
+  const breadcrumb = {
+    "@type": "BreadcrumbList",
+    "@id": ids.crumbs,
+    itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, ...(c.item && { item: c.item }) })),
+  };
+
+  // Collections linked from the cards, once each, in page order
+  const seen = new Set<string>();
+  const linked: { name: string; slug: string }[] = [];
+  let listName = "";
+  for (const b of blocks) {
+    if (b.type !== "cards" || !Array.isArray(b.items)) continue;
+    for (const item of b.items as Record<string, unknown>[]) {
+      const m = typeof item.href === "string" ? item.href.match(/^\/([a-z0-9-]+)$/) : null;
+      if (!m || !collections.has(m[1]) || seen.has(m[1])) continue;
+      seen.add(m[1]);
+      linked.push({ slug: m[1], name: pick(item, "title") });
+      if (!listName) listName = pick(b, "title");
+    }
+  }
+  const list = linked.length
+    ? {
+        "@type": "ItemList",
+        "@id": ids.list,
+        name: listName || undefined,
+        numberOfItems: linked.length,
+        itemListElement: linked.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, url: `${base}${href(locale, `/${c.slug}`)}` })),
+      }
+    : undefined;
+
+  const questions = blocks
+    .filter((b) => b.type === "faq" && Array.isArray(b.items))
+    .flatMap((b) => b.items as Record<string, unknown>[])
+    .map((q) => ({ q: plain(pick(q, "q"), 500), a: plain(pick(q, "a"), 3000) }))
+    .filter((q) => q.q && q.a);
+  const faq = questions.length
+    ? {
+        "@type": "FAQPage",
+        "@id": ids.faq,
+        isPartOf: { "@id": ids.page },
+        mainEntity: questions.map((q) => ({ "@type": "Question", name: q.q, acceptedAnswer: { "@type": "Answer", text: q.a } })),
+      }
+    : undefined;
+
+  // Area covered: Morocco on the main page, the city (taken from the title) on a city page
+  const country = { "@type": "Country", name: locale === "ar" ? "المغرب" : "Maroc" };
+  let spatialCoverage: object | undefined;
+  if (slug === "materiel-medical-maroc") spatialCoverage = country;
+  else if (slug.startsWith("materiel-medical-")) {
+    const city = title.match(/(?:\sà|\sفي)\s+(.+)$/)?.[1]?.trim();
+    if (city) spatialCoverage = { "@type": "City", name: city, containedInPlace: country };
+  }
+
+  const image = (blocks.find((b) => typeof b.image === "string" && b.image) as { image?: string } | undefined)?.image;
+  const page = {
+    "@type": "WebPage",
+    "@id": ids.page,
+    url,
+    name,
+    description: plain(description, 1000),
+    inLanguage: lang,
+    isPartOf: { "@id": ids.site },
+    about: { "@id": ids.org },
+    breadcrumb: { "@id": ids.crumbs },
+    ...(image && { primaryImageOfPage: { "@type": "ImageObject", url: abs(base, image) } }),
+    ...(list && { mainEntity: { "@id": ids.list } }),
+    ...(spatialCoverage && { spatialCoverage }),
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [organization, website, page, breadcrumb, ...(list ? [list] : []), ...(faq ? [faq] : [])],
+  };
+}
