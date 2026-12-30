@@ -366,6 +366,35 @@ async function importMaterielMedicalPages() {
   await prisma.setting.create({ data: { key: flag, value: new Date().toISOString() } });
 }
 
+/** Prices of 4 products, checked as the exact same model in Moroccan shops (30/12/2026).
+ *  Only products still "Prix à confirmer" (or the untouched demo OMRON price) are changed;
+ *  the status is never changed. Prices can be edited later in the admin. */
+async function setMatchedPricesV1() {
+  const flag = "prices:matched:v1";
+  if (await prisma.setting.findUnique({ where: { key: flag } })) return;
+  const prices: [string, number][] = [
+    ["tensiometre-brassard-omron-m3-comfort", 850],
+    ["oxymetre-de-pouls-beurer-po-30", 330],
+    ["thermometre-multifonction-beurer-ft-65", 380],
+    ["tensiometre-spengler-lian-nano-adulte", 700],
+  ];
+  for (const [slug, price] of prices) {
+    const p = await prisma.product.findUnique({ where: { slug }, select: { id: true, price: true, priceOnRequest: true } });
+    if (!p) {
+      console.log(`Price ${slug}: product not found, skipped`);
+      continue;
+    }
+    const demo = slug === "tensiometre-brassard-omron-m3-comfort" && Number(p.price) === 899;
+    if (!p.priceOnRequest && !demo) {
+      console.log(`Price ${slug}: already priced in the admin, left as it is`);
+      continue;
+    }
+    await prisma.product.update({ where: { id: p.id }, data: { price, salePrice: null, priceOnRequest: false } });
+    console.log(`Price ${slug}: ${price} MAD`);
+  }
+  await prisma.setting.create({ data: { key: flag, value: new Date().toISOString() } });
+}
+
 async function main() {
   // Admin account. Without SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD, "admin" / "admin" is created,
   // but only while the site has no admin account at all (it never overwrites an existing one).
@@ -549,6 +578,7 @@ Avant de commander, vérifiez que la taille du brassard correspond à votre tour
   await importCabinetPage();
   await updateCabinetPageV2();
   await importMaterielMedicalPages();
+  await setMatchedPricesV1();
 }
 
 main()
